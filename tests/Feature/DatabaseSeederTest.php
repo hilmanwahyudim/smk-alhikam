@@ -1,0 +1,33 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Achievement;
+use App\Models\ActivityPhoto;
+use App\Models\Major;
+use App\Models\NewsPost;
+use App\Models\SchoolSetting;
+use App\Models\Teacher;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class DatabaseSeederTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_seeder_populates_school_settings_and_dummy_content(): void
+    {
+        $this->seed();
+
+        $setting = SchoolSetting::current();
+        $this->assertSame('SMK AL HIKAM', $setting->name);
+        $this->assertSame('https://ujiancbt.smk-alhikam.me', $setting->cbt_url);
+        $this->assertSame('https://elarning.smk-alhikam.me', $setting->elearning_url);
+        $this->assertGreaterThanOrEqual(2, Major::count());
+        $this->assertGreaterThanOrEqual(4, ActivityPhoto::count());
+        $this->assertGreaterThanOrEqual(3, Achievement::count());
+        $this->assertGreaterThanOrEqual(4, NewsPost::published()->count());
+        $this->assertGreaterThanOrEqual(4, Teacher::count());
+        $this->assertDatabaseHas('users', ['email' => 'admin@smk-alhikam.me']);
+    }
+}

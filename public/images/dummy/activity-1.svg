@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#134E4A"/>
+  <circle cx="650" cy="120" r="140" fill="#0F766E" fill-opacity="0.6"/>
+  <rect x="72" y="96" width="656" height="308" rx="24" fill="#0F172A" fill-opacity="0.72" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="116" y="236" fill="#CCFBF1" font-family="sans-serif" font-size="34" font-weight="700">Kegiatan Sekolah</text>
+  <text x="116" y="278" fill="#99F6E4" font-family="sans-serif" font-size="20">SMK AL HIKAM - Dokumentasi Resmi</text>
+</svg>

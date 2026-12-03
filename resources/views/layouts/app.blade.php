@@ -3,9 +3,9 @@
     $navLinks = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => 'Profil & Jurusan', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
-        ['label' => 'Prestasi & Galeri', 'href' => url('/prestasi'), 'active' => request()->is('prestasi*')],
-        ['label' => 'Berita & Pengumuman', 'href' => url('/berita'), 'active' => request()->is('berita*')],
-        ['label' => 'Guru', 'href' => url('/guru'), 'active' => request()->is('guru*')],
+        ['label' => 'Prestasi & Galeri', 'href' => route('showcase.index'), 'active' => request()->routeIs('showcase.index')],
+        ['label' => 'Berita & Pengumuman', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
+        ['label' => 'Guru', 'href' => route('teachers.index'), 'active' => request()->routeIs('teachers.index')],
     ];
 @endphp
 <!DOCTYPE html>

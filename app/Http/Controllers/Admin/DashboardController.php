@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Achievement;
+use App\Models\ActivityPhoto;
+use App\Models\Major;
+use App\Models\NewsPost;
+use App\Models\SchoolSetting;
+use App\Models\Teacher;
+use Illuminate\View\View;
+
+class DashboardController extends Controller
+{
+    public function __invoke(): View
+    {
+        return view('admin.dashboard', [
+            'schoolSetting' => SchoolSetting::current(),
+            'stats' => [
+                'majors' => Major::count(),
+                'activities' => ActivityPhoto::count(),
+                'achievements' => Achievement::count(),
+                'news_published' => NewsPost::published()->count(),
+                'news_draft' => NewsPost::where('status', 'draft')->count(),
+                'teachers' => Teacher::count(),
+            ],
+            'recentNews' => NewsPost::query()->latest('id')->take(5)->get(),
+        ]);
+    }
+}

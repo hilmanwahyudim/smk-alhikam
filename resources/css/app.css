@@ -58,3 +58,43 @@
     background-clip: text;
     color: transparent;
 }
+
+/* Glassmorphism V22 Admin Utilities */
+.glass-v22-bg {
+    background-color: #050914;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(99, 102, 241, 0.16), transparent 38%),
+        radial-gradient(circle at 74% 84%, rgba(16, 185, 129, 0.12), transparent 42%);
+}
+
+.glass-v22-panel {
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.48));
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 24px 60px -20px rgba(2, 6, 23, 0.9);
+}
+
+.glass-v22-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.45));
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-v22-input {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #f8fafc;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-v22-input:focus {
+    outline: none;
+    border-color: rgba(34, 211, 238, 0.75);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}

@@ -1,7 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\AchievementController as AdminAchievementController;
+use App\Http\Controllers\Admin\ActivityPhotoController as AdminActivityPhotoController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MajorController as AdminMajorController;
+use App\Http\Controllers\Admin\NewsPostController as AdminNewsPostController;
+use App\Http\Controllers\Admin\SchoolSettingController as AdminSchoolSettingController;
+use App\Http\Controllers\Admin\TeacherController as AdminTeacherController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ProfileController;
@@ -24,5 +30,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('/settings', [AdminSchoolSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [AdminSchoolSettingController::class, 'update'])->name('settings.update');
+
+        Route::resource('majors', AdminMajorController::class)->except(['show']);
+        Route::resource('activities', AdminActivityPhotoController::class)->except(['show']);
+        Route::resource('achievements', AdminAchievementController::class)->except(['show']);
+        Route::resource('news', AdminNewsPostController::class)->except(['show']);
+        Route::resource('teachers', AdminTeacherController::class)->except(['show']);
     });
 });

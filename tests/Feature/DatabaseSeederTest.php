@@ -23,7 +23,8 @@ class DatabaseSeederTest extends TestCase
         $this->assertSame('SMK AL HIKAM', $setting->name);
         $this->assertSame('https://ujiancbt.smk-alhikam.me', $setting->cbt_url);
         $this->assertSame('https://elarning.smk-alhikam.me', $setting->elearning_url);
-        $this->assertGreaterThanOrEqual(2, Major::count());
+        $this->assertSame(1, Major::count());
+        $this->assertDatabaseHas('majors', ['code' => 'PPLG']);
         $this->assertGreaterThanOrEqual(4, ActivityPhoto::count());
         $this->assertGreaterThanOrEqual(3, Achievement::count());
         $this->assertGreaterThanOrEqual(4, NewsPost::published()->count());

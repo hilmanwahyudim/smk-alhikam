@@ -20,6 +20,8 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('https://ujiancbt.smk-alhikam.me')
             ->assertSee('https://elarning.smk-alhikam.me')
             ->assertSee('data-parallax')
+            ->assertSee('Info PPDB')
+            ->assertSee('1 Jurusan')
             ->assertSee('PPLG');
     }
 

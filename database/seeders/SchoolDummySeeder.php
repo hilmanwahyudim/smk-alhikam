@@ -54,29 +54,9 @@ class SchoolDummySeeder extends Seeder
                 'is_featured' => true,
                 'sort_order' => 1,
             ],
-            [
-                'name' => 'Teknik Jaringan Komputer dan Telekomunikasi',
-                'code' => 'TJKT',
-                'slug' => 'tjkt',
-                'summary' => 'Membekali siswa dalam administrasi server, jaringan komputer, fiber optik, dan keamanan infrastruktur cloud.',
-                'description' => 'Program Keahlian TJKT mempelajari perancangan jaringan LAN/WAN, konfigurasi router dan switch, administrasi server Linux, serta dasar-dasar keamanan siber.',
-                'career_prospects' => "Network Engineer\nSystem Administrator\nIT Support Specialist\nCloud Infrastructure Technician",
-                'image_path' => '/images/dummy/major-tkj.svg',
-                'is_featured' => false,
-                'sort_order' => 2,
-            ],
-            [
-                'name' => 'Desain Komunikasi Visual',
-                'code' => 'DKV',
-                'slug' => 'dkv',
-                'summary' => 'Mengasah kreativitas siswa dalam desain grafis, fotografi, videografi, dan produksi konten media digital.',
-                'description' => 'Program Keahlian DKV memadukan prinsip desain visual dengan perangkat lunak kreatif modern untuk kebutuhan branding, publikasi digital, dan multimedia.',
-                'career_prospects' => "Graphic Designer\nBrand Identity Specialist\nMotion Designer\nDigital Content Creator",
-                'image_path' => '/images/dummy/activity-1.svg',
-                'is_featured' => false,
-                'sort_order' => 3,
-            ],
         ];
+
+        Major::query()->whereNotIn('slug', ['pplg'])->delete();
 
         foreach ($majors as $major) {
             Major::query()->updateOrCreate(['slug' => $major['slug']], $major);

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Berita & Pengumuman — ' . $schoolSetting->name)
+@section('meta_description', 'Informasi resmi, info PPDB/SPMB, agenda akademik, serta kabar terbaru dari ' . $schoolSetting->name . '.')
 
 @section('content')
     <section class="relative overflow-hidden border-b border-emerald-900/10 bg-gradient-to-b from-white via-emerald-50/35 to-[#f7faf8] py-14">

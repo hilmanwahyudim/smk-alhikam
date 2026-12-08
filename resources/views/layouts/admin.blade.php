@@ -20,6 +20,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen v22-canvas text-slate-900 font-sans antialiased">
+    <div id="v22-route-progress" class="v22-route-progress" aria-hidden="true"></div>
     <div x-data="{ sidebarOpen: false }" class="min-h-screen flex gap-4 p-3 sm:p-4 lg:p-5">
         <!-- Floating Forest-Emerald Sidebar V22 -->
         <aside
@@ -108,7 +109,7 @@
                 </div>
             </header>
 
-            <main class="flex-1 space-y-5">
+            <main data-v22-main class="flex-1 space-y-5">
                 @if (session('status'))
                     <div class="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
                         {{ session('status') }}

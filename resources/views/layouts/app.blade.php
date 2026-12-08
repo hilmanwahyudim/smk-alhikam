@@ -17,18 +17,18 @@
     <meta name="description" content="@yield('meta_description', $schoolSetting->tagline)">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-500/20 selection:text-sky-900 flex flex-col">
+<body class="min-h-screen overflow-x-clip bg-[#f7faf8] text-slate-800 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-950 flex flex-col">
     <!-- Top Portal Bar (Siswa & Guru Aktif) -->
-    <div class="relative z-50 border-b border-slate-800 bg-slate-900 text-slate-200">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-8">
-            <div class="flex items-center gap-3 text-slate-300">
-                <span class="inline-flex items-center gap-1.5 font-mono text-sky-300">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <div class="relative z-50 border-b border-emerald-900/70 bg-emerald-950 text-emerald-100">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+            <div class="flex items-center gap-3 text-emerald-200/90">
+                <span class="inline-flex items-center gap-1.5 font-mono text-amber-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                     PORTAL DIGITAL SISWA
                 </span>
                 @if ($schoolSetting->founded_year)
-                    <span class="hidden sm:inline text-slate-600">|</span>
-                    <span class="hidden sm:inline text-slate-400">Sekolah Menengah Kejuruan &bull; Est. {{ $schoolSetting->founded_year }}</span>
+                    <span class="hidden sm:inline text-emerald-700">|</span>
+                    <span class="hidden sm:inline text-emerald-200/75">Sekolah Menengah Kejuruan &bull; Est. {{ $schoolSetting->founded_year }}</span>
                 @endif
             </div>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -36,7 +36,7 @@
                     href="{{ $schoolSetting->cbt_url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/15 px-3 py-1 font-semibold text-sky-200 transition hover:bg-sky-500/25 hover:text-white"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-0.5 font-semibold text-emerald-100 transition hover:bg-emerald-500/30 hover:text-white"
                 >
                     <span>Portal Ujian CBT</span>
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -47,7 +47,7 @@
                     href="{{ $schoolSetting->elearning_url }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-0.5 font-semibold text-amber-100 transition hover:bg-amber-500/30 hover:text-white"
                 >
                     <span>Portal E-Learning</span>
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -59,22 +59,22 @@
     </div>
 
     <!-- Main Navbar -->
-    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-lg">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/95 backdrop-blur-lg">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                 @if ($schoolSetting->logo_path)
                     <img
                         src="{{ $schoolSetting->logo_path }}"
                         alt="Logo {{ $schoolSetting->name }}"
-                        class="h-10 w-10 rounded-xl border border-sky-200 bg-slate-900 p-1 object-contain transition group-hover:border-sky-400"
+                        class="h-10 w-10 rounded-xl border border-emerald-200 bg-emerald-950 p-1 object-contain transition group-hover:border-emerald-500"
                     >
                 @endif
                 <div>
-                    <span class="block text-base font-extrabold tracking-tight text-slate-900 group-hover:text-sky-700 transition">
+                    <span class="block text-base font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-800 transition">
                         {{ $schoolSetting->name }}
                     </span>
-                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-sky-600">
-                        Sekolah Vokasi PPLG
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                        Akhlak Mulia &bull; Vokasi PPLG
                     </span>
                 </div>
             </a>
@@ -83,14 +83,14 @@
                 @foreach ($navLinks as $link)
                     <a
                         href="{{ $link['href'] }}"
-                        class="rounded-lg px-3.5 py-2 text-sm font-semibold transition {{ $link['active'] ? 'bg-sky-50 text-sky-700 border border-sky-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                        class="rounded-lg px-3.5 py-2 text-sm font-semibold transition {{ $link['active'] ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'text-slate-600 hover:bg-emerald-50/60 hover:text-emerald-900' }}"
                     >
                         {{ $link['label'] }}
                     </a>
                 @endforeach
                 <a
                     href="{{ route('home') }}#ppdb"
-                    class="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-sm shadow-sky-600/20 transition hover:brightness-110"
+                    class="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm shadow-emerald-900/15 transition hover:brightness-110"
                 >
                     Info PPDB
                 </a>
@@ -101,7 +101,7 @@
                 @click="open = !open"
                 :aria-expanded="open.toString()"
                 aria-label="Toggle navigasi"
-                class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 hover:border-sky-400 hover:text-slate-900 lg:hidden"
+                class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 hover:border-emerald-500 hover:text-emerald-900 lg:hidden"
             >
                 <svg x-show="!open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -113,19 +113,19 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div x-show="open" x-transition x-cloak class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+        <div x-show="open" x-transition x-cloak class="border-t border-emerald-100 bg-white px-4 py-4 lg:hidden">
             <nav class="flex flex-col gap-1.5" aria-label="Navigasi Mobile">
                 @foreach ($navLinks as $link)
                     <a
                         href="{{ $link['href'] }}"
-                        class="rounded-lg px-3 py-2.5 text-sm font-semibold {{ $link['active'] ? 'bg-sky-50 text-sky-700' : 'text-slate-700 hover:bg-slate-100' }}"
+                        class="rounded-lg px-3 py-2.5 text-sm font-semibold {{ $link['active'] ? 'bg-emerald-50 text-emerald-800' : 'text-slate-700 hover:bg-emerald-50/60' }}"
                     >
                         {{ $link['label'] }}
                     </a>
                 @endforeach
                 <a
                     href="{{ route('home') }}#ppdb"
-                    class="mt-1 rounded-lg bg-gradient-to-r from-sky-600 to-indigo-600 px-3 py-2.5 text-center text-sm font-bold text-white"
+                    class="mt-1 rounded-lg bg-gradient-to-r from-emerald-700 to-teal-700 px-3 py-2.5 text-center text-sm font-bold text-white"
                 >
                     Info PPDB &amp; Pendaftaran
                 </a>
@@ -138,54 +138,54 @@
     </main>
 
     <!-- Footer -->
-    <footer class="mt-20 border-t border-slate-200 bg-slate-900 text-slate-300">
-        <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+    <footer class="mt-20 border-t border-emerald-900/20 bg-emerald-950 text-emerald-100/80">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
             <div>
                 <div class="flex items-center gap-3">
                     @if ($schoolSetting->logo_path)
-                        <img src="{{ $schoolSetting->logo_path }}" alt="Logo {{ $schoolSetting->name }}" class="h-9 w-9 rounded-lg border border-sky-400/30 bg-slate-800 p-1">
+                        <img src="{{ $schoolSetting->logo_path }}" alt="Logo {{ $schoolSetting->name }}" class="h-9 w-9 rounded-lg border border-emerald-400/30 bg-emerald-900 p-1">
                     @endif
                     <div>
                         <p class="font-bold text-white">{{ $schoolSetting->name }}</p>
-                        <p class="text-xs text-sky-300">Berdiri sejak {{ $schoolSetting->founded_year }}</p>
+                        <p class="text-xs text-amber-300">Berdiri sejak {{ $schoolSetting->founded_year }}</p>
                     </div>
                 </div>
-                <p class="mt-4 text-sm leading-relaxed text-slate-400">
+                <p class="mt-4 text-sm leading-relaxed text-emerald-100/70">
                     {{ $schoolSetting->tagline }}
                 </p>
             </div>
 
             <div>
-                <h3 class="text-xs font-mono uppercase tracking-widest text-sky-300">Navigasi &amp; Portal</h3>
-                <ul class="mt-4 space-y-2 text-sm text-slate-400">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-amber-300">Navigasi &amp; Portal</h3>
+                <ul class="mt-4 space-y-2 text-sm text-emerald-100/75">
                     <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
                     <li><a href="{{ route('profile') }}" class="hover:text-white transition">Profil &amp; Jurusan PPLG</a></li>
                     <li><a href="{{ route('showcase.index') }}" class="hover:text-white transition">Prestasi &amp; Galeri</a></li>
                     <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita &amp; Pengumuman</a></li>
-                    <li><a href="{{ $schoolSetting->cbt_url }}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">Portal Ujian CBT</a></li>
-                    <li><a href="{{ $schoolSetting->elearning_url }}" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline">Portal E-Learning</a></li>
+                    <li><a href="{{ $schoolSetting->cbt_url }}" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">Portal Ujian CBT</a></li>
+                    <li><a href="{{ $schoolSetting->elearning_url }}" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">Portal E-Learning</a></li>
                 </ul>
             </div>
 
             <div>
-                <h3 class="text-xs font-mono uppercase tracking-widest text-sky-300">Kontak Sekolah</h3>
-                <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+                <h3 class="text-xs font-mono uppercase tracking-widest text-amber-300">Kontak Sekolah</h3>
+                <ul class="mt-4 space-y-2.5 text-sm text-emerald-100/75">
                     @if ($schoolSetting->address)
                         <li>{{ $schoolSetting->address }}</li>
                     @endif
                     @if ($schoolSetting->phone)
-                        <li>Telp: <span class="text-slate-200">{{ $schoolSetting->phone }}</span></li>
+                        <li>Telp: <span class="text-white">{{ $schoolSetting->phone }}</span></li>
                     @endif
                     @if ($schoolSetting->email)
-                        <li>Email: <a href="mailto:{{ $schoolSetting->email }}" class="text-sky-300 hover:underline">{{ $schoolSetting->email }}</a></li>
+                        <li>Email: <a href="mailto:{{ $schoolSetting->email }}" class="text-emerald-300 hover:underline">{{ $schoolSetting->email }}</a></li>
                     @endif
                     <li class="pt-1">
-                        <a href="{{ url('/admin/login') }}" class="text-xs text-slate-500 hover:text-slate-300 transition">Login Admin CMS &rarr;</a>
+                        <a href="{{ url('/admin/login') }}" class="text-xs text-emerald-300/60 hover:text-emerald-200 transition">Login Admin CMS &rarr;</a>
                     </li>
                 </ul>
             </div>
         </div>
-        <div class="border-t border-slate-800 px-4 py-4 text-center text-xs text-slate-500">
+        <div class="border-t border-emerald-900 px-4 py-4 text-center text-xs text-emerald-200/50">
             &copy; {{ date('Y') }} {{ $schoolSetting->name }}. All rights reserved.
         </div>
     </footer>

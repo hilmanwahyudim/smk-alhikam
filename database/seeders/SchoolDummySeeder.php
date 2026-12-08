@@ -62,6 +62,8 @@ class SchoolDummySeeder extends Seeder
             Major::query()->updateOrCreate(['slug' => $major['slug']], $major);
         }
 
+        ActivityPhoto::query()->where('title', 'Pelatihan Jaringan Fiber Optik & Mikrotik')->delete();
+
         $photos = [
             [
                 'title' => 'Bootcamp Pemrograman Web Laravel Kelas XI PPLG',
@@ -78,17 +80,17 @@ class SchoolDummySeeder extends Seeder
                 'image_path' => '/images/dummy/major-pplg.svg',
             ],
             [
-                'title' => 'Pelatihan Jaringan Fiber Optik & Mikrotik',
+                'title' => 'Workshop UI/UX & Pengembangan Gim Edukasi',
                 'category' => 'Praktik Industri',
                 'activity_date' => '2026-08-19',
-                'description' => 'Praktikum instalasi dan troubleshooting jaringan skala kampus oleh siswa TJKT.',
-                'image_path' => '/images/dummy/major-tkj.svg',
+                'description' => 'Praktikum merancang antarmuka aplikasi dan prototipe gim interaktif oleh siswa kelas X dan XI PPLG.',
+                'image_path' => '/images/dummy/activity-1.svg',
             ],
             [
                 'title' => 'Pekan Kreativitas & Expo Karya Siswa',
                 'category' => 'Ekstrakurikuler',
                 'activity_date' => '2026-11-05',
-                'description' => 'Pameran aplikasi web, gim edukasi, dan karya desain visual hasil proyek akhir semester.',
+                'description' => 'Pameran aplikasi web, gim edukasi, dan karya digital siswa PPLG hasil proyek akhir semester.',
                 'image_path' => '/images/dummy/achievement-1.svg',
             ],
         ];
@@ -96,6 +98,8 @@ class SchoolDummySeeder extends Seeder
         foreach ($photos as $photo) {
             ActivityPhoto::query()->updateOrCreate(['title' => $photo['title']], $photo);
         }
+
+        Achievement::query()->where('title', 'LKS IT Network Systems Administration')->delete();
 
         $achievements = [
             [
@@ -117,13 +121,13 @@ class SchoolDummySeeder extends Seeder
                 'image_path' => '/images/dummy/major-pplg.svg',
             ],
             [
-                'title' => 'LKS IT Network Systems Administration',
+                'title' => 'Hackathon Gim Edukasi Islami Pelajar',
                 'rank' => 'Juara 1',
                 'level' => 'Kabupaten/Kota',
                 'year' => 2026,
-                'recipient' => 'Rizky Pratama (XII TJKT)',
-                'description' => 'Menjuarai konfigurasi server Linux dan routing jaringan tingkat kota.',
-                'image_path' => '/images/dummy/major-tkj.svg',
+                'recipient' => 'Rizky Pratama & Tim (XI PPLG)',
+                'description' => 'Meraih juara pertama lewat karya gim edukasi interaktif berbasis web dan mobile.',
+                'image_path' => '/images/dummy/major-pplg.svg',
             ],
         ];
 
@@ -139,8 +143,8 @@ class SchoolDummySeeder extends Seeder
                 'title' => 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028 Dibuka',
                 'slug' => 'ppdb-tahun-ajaran-2027-2028-dibuka',
                 'type' => 'announcement',
-                'excerpt' => 'Pendaftaran siswa baru SMK AL HIKAM untuk jurusan PPLG, TJKT, dan DKV resmi dibuka dengan jalur prestasi dan reguler.',
-                'content' => "SMK AL HIKAM resmi membuka Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028.\n\nCalon peserta didik dapat memilih program keahlian unggulan Pengembangan Perangkat Lunak dan Gim (PPLG), Teknik Jaringan Komputer dan Telekomunikasi (TJKT), serta Desain Komunikasi Visual (DKV).\n\nInformasi jadwal seleksi dan persyaratan berkas dapat diakses melalui sekretariat sekolah atau kanal resmi kami.",
+                'excerpt' => 'Pendaftaran siswa baru SMK AL HIKAM untuk program keahlian unggulan PPLG resmi dibuka melalui jalur prestasi dan reguler.',
+                'content' => "SMK AL HIKAM resmi membuka Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028.\n\nCalon peserta didik akan dibina secara fokus pada program keahlian unggulan Pengembangan Perangkat Lunak dan Gim (PPLG) yang memadukan praktik industri dan karakter islami.\n\nInformasi jadwal seleksi dan persyaratan berkas dapat diakses melalui sekretariat sekolah atau kanal resmi kami.",
                 'thumbnail_path' => '/images/dummy/news-1.svg',
                 'status' => 'published',
                 'published_at' => '2026-11-28 08:00:00',
@@ -170,7 +174,7 @@ class SchoolDummySeeder extends Seeder
                 'slug' => 'workshop-industry-readiness-software-engineering',
                 'type' => 'news',
                 'excerpt' => 'Membekali siswa kelas XI dan XII dengan praktik Git workflow, code review, dan kesiapan magang industri.',
-                'content' => "Sebanyak 120 siswa jurusan PPLG dan TJKT mengikuti Workshop Industry Readiness bersama praktisi teknologi.\n\nKegiatan ini bertujuan menjembatani kurikulum sekolah dengan kebutuhan nyata dunia usaha dan dunia industri (DUDI).",
+                'content' => "Siswa jurusan PPLG SMK AL HIKAM mengikuti Workshop Industry Readiness bersama praktisi teknologi.\n\nKegiatan ini bertujuan menjembatani kurikulum sekolah dengan kebutuhan nyata dunia usaha dan dunia industri (DUDI).",
                 'thumbnail_path' => '/images/dummy/activity-1.svg',
                 'status' => 'published',
                 'published_at' => '2026-11-02 13:00:00',
@@ -210,17 +214,17 @@ class SchoolDummySeeder extends Seeder
             ],
             [
                 'name' => 'Siti Nurhaliza, S.T.',
-                'position' => 'Guru Produktif TJKT',
-                'subject' => 'Administrasi Sistem Jaringan & Keamanan Siber',
-                'bio' => 'Instruktur tersertifikasi jaringan komputer yang aktif membimbing praktik lab server.',
+                'position' => 'Guru Produktif PPLG',
+                'subject' => 'Basis Data, Cloud & Keamanan Aplikasi',
+                'bio' => 'Pembimbing praktikum backend, pengelolaan basis data, dan deployment aplikasi web siswa PPLG.',
                 'photo_path' => '/images/dummy/teacher-1.svg',
                 'sort_order' => 3,
             ],
             [
                 'name' => 'Fajar Nugroho, S.Sn.',
-                'position' => 'Guru Produktif DKV',
-                'subject' => 'Desain Komunikasi Visual & UI/UX',
-                'bio' => 'Mengajar prinsip desain antarmuka, tipografi, dan produksi media digital kreatif.',
+                'position' => 'Guru Produktif PPLG',
+                'subject' => 'Desain UI/UX & Pengembangan Gim',
+                'bio' => 'Mengajar prinsip desain antarmuka aplikasi, aset visual, dan pengembangan gim edukasi interaktif.',
                 'photo_path' => '/images/dummy/teacher-1.svg',
                 'sort_order' => 4,
             ],

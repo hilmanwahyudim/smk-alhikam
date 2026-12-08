@@ -3,10 +3,10 @@
 @section('title', 'Prestasi & Galeri Kegiatan — ' . $schoolSetting->name)
 
 @section('content')
-    <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-14">
-        <div class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-50"></div>
+    <section class="relative overflow-hidden border-b border-emerald-900/10 bg-gradient-to-b from-white via-emerald-50/35 to-[#f7faf8] py-14">
+        <div class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-65"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Showcase</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Showcase</span>
             <h1 class="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Prestasi &amp; Galeri Kegiatan</h1>
             <p class="mt-3 max-w-2xl text-slate-600">
                 Rekam jejak capaian siswa {{ $schoolSetting->name }} serta dokumentasi aktivitas pembelajaran, praktik industri, dan karya teknologi.
@@ -18,21 +18,21 @@
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Hall of Fame</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Hall of Fame</span>
                 <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Daftar Prestasi Siswa</h2>
             </div>
 
             <div class="flex flex-wrap gap-2">
                 <a
                     href="{{ route('showcase.index') }}"
-                    class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ $activeLevel === '' ? 'bg-sky-600 text-white shadow-sm' : 'border border-slate-300 bg-white text-slate-700 hover:border-sky-400' }}"
+                    class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ $activeLevel === '' ? 'bg-emerald-700 text-white shadow-sm' : 'border border-slate-300 bg-white text-slate-700 hover:border-emerald-500' }}"
                 >
                     Semua Tingkat
                 </a>
                 @foreach ($levels as $level)
                     <a
                         href="{{ route('showcase.index', ['level' => $level]) }}"
-                        class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ $activeLevel === $level ? 'bg-sky-600 text-white shadow-sm' : 'border border-slate-300 bg-white text-slate-700 hover:border-sky-400' }}"
+                        class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition {{ $activeLevel === $level ? 'bg-emerald-700 text-white shadow-sm' : 'border border-slate-300 bg-white text-slate-700 hover:border-emerald-500' }}"
                     >
                         {{ $level }}
                     </a>
@@ -50,7 +50,7 @@
                             class="h-44 w-full object-cover border-b border-slate-200"
                         >
                     @else
-                        <div class="flex h-44 w-full items-center justify-center border-b border-slate-200 bg-gradient-to-br from-amber-50 via-white to-sky-50">
+                        <div class="flex h-44 w-full items-center justify-center border-b border-emerald-100 bg-gradient-to-br from-amber-50 via-white to-emerald-50">
                             <span class="font-mono text-sm font-bold uppercase tracking-widest text-amber-700">
                                 {{ $achievement->rank }}
                             </span>
@@ -64,7 +64,7 @@
                             <span class="font-mono text-slate-500">{{ $achievement->year }}</span>
                         </div>
                         <h3 class="mt-3 text-lg font-bold text-slate-900">{{ $achievement->title }}</h3>
-                        <p class="mt-1 text-sm font-semibold text-sky-700">{{ $achievement->rank }}</p>
+                        <p class="mt-1 text-sm font-semibold text-emerald-700">{{ $achievement->rank }}</p>
                         @if ($achievement->recipient)
                             <p class="mt-1 text-xs text-slate-500">Peraih: {{ $achievement->recipient }}</p>
                         @endif
@@ -92,10 +92,10 @@
             }
         }"
         @keydown.escape.window="lightboxOpen = false"
-        class="border-t border-slate-200 bg-white py-14"
+        class="border-t border-emerald-900/10 bg-white py-14"
     >
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Gallery</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Gallery</span>
             <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Galeri Foto Kegiatan</h2>
 
             <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -111,18 +111,18 @@
                         })"
                         class="school-card school-card-hover group overflow-hidden rounded-2xl text-left"
                     >
-                        <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <div class="relative h-52 overflow-hidden bg-emerald-950">
                             <img
                                 src="{{ $photo->image_path }}"
                                 alt="{{ $photo->title }}"
                                 class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                             >
-                            <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800 shadow-xs">
+                            <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-950 shadow-xs">
                                 {{ $photo->category }}
                             </span>
                         </div>
                         <div class="p-4">
-                            <h3 class="font-bold text-slate-900 group-hover:text-sky-700 transition">{{ $photo->title }}</h3>
+                            <h3 class="font-bold text-slate-900 group-hover:text-emerald-800 transition">{{ $photo->title }}</h3>
                             @if ($photo->activity_date)
                                 <p class="mt-1 font-mono text-xs text-slate-500">{{ $photo->activity_date->translatedFormat('d M Y') }}</p>
                             @endif
@@ -155,10 +155,10 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
-                <img :src="activePhoto.image" :alt="activePhoto.title" class="max-h-[70vh] w-full bg-slate-900 object-contain">
+                <img :src="activePhoto.image" :alt="activePhoto.title" class="max-h-[70vh] w-full bg-emerald-950 object-contain">
                 <div class="p-5">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
-                        <span x-text="activePhoto.category" class="rounded-full bg-sky-100 px-2.5 py-0.5 font-semibold text-sky-800"></span>
+                        <span x-text="activePhoto.category" class="rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800"></span>
                         <span x-show="activePhoto.date" x-text="activePhoto.date" class="font-mono text-slate-500"></span>
                     </div>
                     <h3 x-text="activePhoto.title" class="mt-2 text-lg font-bold text-slate-900"></h3>

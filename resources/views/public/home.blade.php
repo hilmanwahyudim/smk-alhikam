@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $schoolSetting->name . ' — Sekolah Vokasi Fokus PPLG')
+@section('title', $schoolSetting->name . ' — Sekolah Vokasi Berakhlak Mulia & Fokus PPLG')
 @section('meta_description', $schoolSetting->tagline)
 
 @section('content')
@@ -13,35 +13,35 @@
     @endphp
 
     <!-- Hero Promosi Sekolah & PPDB -->
-    <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-sky-50/50 to-slate-50">
+    <section class="relative overflow-hidden border-b border-emerald-900/10 bg-gradient-to-b from-white via-emerald-50/45 to-[#f7faf8]">
         <!-- Parallax Decorative Layers -->
         <div
             data-parallax
             data-parallax-speed="0.14"
             data-parallax-mode="scroll"
-            class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-70"
+            class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-80"
             aria-hidden="true"
         ></div>
         <div
             data-parallax
             data-parallax-speed="-0.2"
             data-parallax-mode="scroll"
-            class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-sky-200/50 blur-[90px]"
+            class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-emerald-200/45 blur-[90px]"
             aria-hidden="true"
         ></div>
         <div
             data-parallax
             data-parallax-speed="0.24"
             data-parallax-mode="scroll"
-            class="pointer-events-none absolute top-16 -right-24 h-96 w-96 rounded-full bg-indigo-200/45 blur-[100px]"
+            class="pointer-events-none absolute top-16 -right-24 h-96 w-96 rounded-full bg-amber-100/60 blur-[100px]"
             aria-hidden="true"
         ></div>
 
-        <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8">
-            <div class="lg:col-span-7">
-                <div class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-700">
-                    <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                    Berdiri Sejak {{ $schoolSetting->founded_year }} &bull; Fokus Keahlian PPLG
+        <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-12 sm:px-6 sm:py-18 lg:grid-cols-12 lg:px-8">
+            <div class="min-w-0 lg:col-span-7">
+                <div class="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                    <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                    Berdiri Sejak {{ $schoolSetting->founded_year }} &bull; Berakhlak Mulia &amp; Fokus PPLG
                 </div>
 
                 <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
@@ -52,13 +52,13 @@
                 </h1>
 
                 <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                    {{ \Illuminate\Support\Str::limit($schoolSetting->history, 220) }}
+                    {{ \Illuminate\Support\Str::words($schoolSetting->history, 28) }}
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center gap-3.5">
                     <a
                         href="#ppdb"
-                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition hover:brightness-110"
+                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:brightness-110"
                     >
                         <span>Info PPDB &amp; Pendaftaran</span>
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -67,27 +67,27 @@
                     </a>
                     <a
                         href="{{ route('profile') }}"
-                        class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-sky-400 hover:text-sky-700"
+                        class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-6 py-3.5 text-sm font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-500 hover:bg-emerald-50/40"
                     >
                         Kenali Jurusan PPLG
                     </a>
                     <a
                         href="{{ route('showcase.index') }}"
-                        class="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-sky-700 hover:text-sky-800"
+                        class="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-semibold text-emerald-700 hover:text-emerald-900"
                     >
                         Lihat Prestasi Siswa &rarr;
                     </a>
                 </div>
             </div>
 
-            <!-- Kartu Fokus Jurusan Tunggal PPLG -->
-            <div class="lg:col-span-5" data-parallax data-parallax-speed="-0.1" data-parallax-mode="scroll">
+            <!-- Kartu Fokus Jurusan Tunggal PPLG + Pembinaan Karakter -->
+            <div class="min-w-0 lg:col-span-5" data-parallax data-parallax-speed="-0.1" data-parallax-mode="scroll">
                 <div class="glass-card rounded-3xl p-6 sm:p-7">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-                        <span class="inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-800">
-                            Program Keahlian Tunggal
+                    <div class="flex items-center justify-between border-b border-emerald-100 pb-4">
+                        <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-900">
+                            Program Keahlian Unggulan
                         </span>
-                        <span class="font-mono text-xs font-semibold text-indigo-600">
+                        <span class="rounded-lg bg-amber-100 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-800">
                             {{ $primaryMajor?->code ?? 'PPLG' }}
                         </span>
                     </div>
@@ -98,15 +98,15 @@
                                 <img
                                     src="{{ $primaryMajor->image_path }}"
                                     alt="{{ $primaryMajor->name }}"
-                                    class="h-16 w-16 rounded-2xl border border-sky-200 bg-slate-900 object-cover p-1.5 shrink-0"
+                                    class="h-16 w-16 rounded-2xl border border-emerald-200 bg-emerald-950 object-cover p-1.5 shrink-0"
                                 >
                             @endif
                             <div>
                                 <h2 class="text-lg font-extrabold leading-snug text-slate-900">
                                     {{ $primaryMajor->name }}
                                 </h2>
-                                <p class="mt-0.5 text-xs font-medium text-slate-500">
-                                    Kurikulum Vokasi Berbasis Proyek Industri
+                                <p class="mt-0.5 text-xs font-medium text-emerald-700">
+                                    Vokasi Berbasis Proyek Industri &amp; Adab Islami
                                 </p>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                         @if (count($careerList) > 0)
                             <div class="mt-4 flex flex-wrap gap-1.5">
                                 @foreach (array_slice($careerList, 0, 4) as $career)
-                                    <span class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">
+                                    <span class="rounded-lg border border-emerald-100 bg-emerald-50/60 px-2.5 py-1 text-xs font-medium text-emerald-900">
                                         {{ $career }}
                                     </span>
                                 @endforeach
@@ -126,14 +126,14 @@
                         @endif
                     @endif
 
-                    <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-200 pt-5">
-                        <div class="rounded-2xl bg-sky-50/80 p-3.5">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-sky-700">Tahun Berdiri</span>
-                            <p class="mt-1 text-2xl font-extrabold text-slate-900">{{ $schoolSetting->founded_year }}</p>
+                    <div class="mt-6 grid grid-cols-2 gap-3 border-t border-emerald-100 pt-5">
+                        <div class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-3.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Pembinaan Karakter</span>
+                            <p class="mt-1 text-sm font-bold text-slate-900">Adab, Disiplin &amp; Amanah</p>
                         </div>
-                        <div class="rounded-2xl bg-indigo-50/80 p-3.5">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Fokus Jurusan</span>
-                            <p class="mt-1 text-2xl font-extrabold text-slate-900">100% {{ $primaryMajor?->code ?? 'PPLG' }}</p>
+                        <div class="rounded-2xl border border-amber-200/70 bg-amber-50/70 p-3.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Metode Belajar</span>
+                            <p class="mt-1 text-sm font-bold text-slate-900">100% Praktik Proyek</p>
                         </div>
                     </div>
                 </div>
@@ -144,23 +144,23 @@
     <!-- Statistik & Keunggulan Sekolah -->
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="school-card rounded-2xl p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-sky-600">Tahun Berdiri</p>
+            <div class="school-card rounded-2xl border-t-2 border-t-emerald-600 p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tahun Berdiri</p>
                 <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $schoolSetting->founded_year }}</p>
                 <p class="mt-1 text-xs text-slate-500">Berpengalaman mendidik generasi vokasi</p>
             </div>
-            <div class="school-card rounded-2xl p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Konsistensi</p>
+            <div class="school-card rounded-2xl border-t-2 border-t-teal-600 p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Konsistensi</p>
                 <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $yearsConsistent }}+ Tahun</p>
                 <p class="mt-1 text-xs text-slate-500">Pembelajaran adaptif mengikuti industri</p>
             </div>
-            <div class="school-card rounded-2xl p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Fokus Jurusan</p>
+            <div class="school-card rounded-2xl border-t-2 border-t-emerald-700 p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Fokus Jurusan</p>
                 <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $majors->count() }} Jurusan</p>
                 <p class="mt-1 text-xs text-slate-500">Spesialis {{ $primaryMajor?->code ?? 'PPLG' }} tanpa terpecah fokus</p>
             </div>
-            <div class="school-card rounded-2xl p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Prestasi Siswa</p>
+            <div class="school-card rounded-2xl border-t-2 border-t-amber-500 p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Prestasi Siswa</p>
                 <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $achievements->count() }}+</p>
                 <p class="mt-1 text-xs text-slate-500">Capaian kompetisi tingkat kota hingga nasional</p>
             </div>
@@ -169,21 +169,21 @@
         <!-- 3 Pilar Keunggulan -->
         <div class="mt-10 grid gap-6 md:grid-cols-3">
             <div class="school-card school-card-hover rounded-2xl p-6">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 font-bold text-sky-700">01</span>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 font-bold text-emerald-800">01</span>
                 <h3 class="mt-4 text-lg font-bold text-slate-900">Fokus Penuh di Bidang PPLG</h3>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600">
                     Seluruh sumber daya lab, guru produktif, dan pendampingan diarahkan khusus mencetak talenta rekayasa perangkat lunak dan gim.
                 </p>
             </div>
             <div class="school-card school-card-hover rounded-2xl p-6">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 font-bold text-indigo-700">02</span>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 font-bold text-amber-800">02</span>
                 <h3 class="mt-4 text-lg font-bold text-slate-900">Karakter Islami &amp; Disiplin</h3>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600">
                     Memadukan kecakapan teknologi modern dengan pembinaan akhlak mulia, etos kerja amanah, dan budaya kolaborasi.
                 </p>
             </div>
             <div class="school-card school-card-hover rounded-2xl p-6">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 font-bold text-emerald-700">03</span>
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 font-bold text-teal-800">03</span>
                 <h3 class="mt-4 text-lg font-bold text-slate-900">Siap Kerja, Kuliah &amp; Berkarya</h3>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600">
                     Siswa lulus dengan portofolio proyek nyata, pengalaman praktik industri, serta kesiapan melanjutkan studi atau berkarier di dunia IT.
@@ -194,11 +194,11 @@
 
     <!-- Spotlight Jurusan PPLG -->
     @if ($primaryMajor)
-        <section class="border-y border-slate-200 bg-white py-14">
+        <section class="border-y border-emerald-900/10 bg-white py-14">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="grid items-center gap-10 lg:grid-cols-12">
-                    <div class="lg:col-span-7">
-                        <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Program Keahlian</span>
+                <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                    <div class="min-w-0 lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Program Keahlian</span>
                         <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
                             {{ $primaryMajor->name }} ({{ $primaryMajor->code }})
                         </h2>
@@ -208,22 +208,22 @@
                         <div class="mt-6">
                             <a
                                 href="{{ route('profile') }}"
-                                class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-sky-700"
+                                class="inline-flex items-center gap-2 rounded-xl bg-emerald-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
                             >
                                 Pelajari Profil &amp; Kurikulum Lengkap &rarr;
                             </a>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5">
-                        <div class="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-indigo-50/70 p-6">
-                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                    <div class="min-w-0 lg:col-span-5">
+                        <div class="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-amber-50/50 p-6">
+                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-950">
                                 Prospek Karier Lulusan
                             </h3>
                             <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
                                 @forelse ($careerList as $career)
-                                    <li class="flex items-center gap-2.5 rounded-xl bg-white/90 px-3.5 py-2.5 shadow-xs border border-slate-200/80">
-                                        <span class="h-2 w-2 rounded-full bg-sky-600"></span>
+                                    <li class="flex items-center gap-2.5 rounded-xl border border-emerald-100 bg-white/95 px-3.5 py-2.5 shadow-xs">
+                                        <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
                                         <span class="font-semibold">{{ $career }}</span>
                                     </li>
                                 @empty
@@ -239,15 +239,15 @@
 
     <!-- Prestasi & Galeri Kegiatan -->
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid gap-12 lg:grid-cols-2">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
             <!-- Prestasi -->
-            <div>
+            <div class="min-w-0">
                 <div class="flex items-end justify-between">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Rekam Jejak</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Rekam Jejak</span>
                         <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Prestasi Siswa</h2>
                     </div>
-                    <a href="{{ route('showcase.index') }}" class="text-sm font-semibold text-sky-700 hover:text-sky-800">
+                    <a href="{{ route('showcase.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
                         Semua Prestasi &rarr;
                     </a>
                 </div>
@@ -262,7 +262,7 @@
                                     <span class="font-mono text-slate-500">{{ $achievement->year }}</span>
                                 </div>
                                 <h3 class="mt-2 font-bold text-slate-900">{{ $achievement->title }}</h3>
-                                <p class="mt-1 text-sm font-semibold text-sky-700">{{ $achievement->rank }}</p>
+                                <p class="mt-1 text-sm font-semibold text-emerald-700">{{ $achievement->rank }}</p>
                                 @if ($achievement->recipient)
                                     <p class="mt-1 text-xs text-slate-500">Peraih: {{ $achievement->recipient }}</p>
                                 @endif
@@ -275,31 +275,31 @@
             </div>
 
             <!-- Galeri Kegiatan -->
-            <div>
+            <div class="min-w-0">
                 <div class="flex items-end justify-between">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Aktivitas Sekolah</span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Aktivitas Sekolah</span>
                         <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Galeri Kegiatan</h2>
                     </div>
-                    <a href="{{ route('showcase.index') }}" class="text-sm font-semibold text-sky-700 hover:text-sky-800">
+                    <a href="{{ route('showcase.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
                         Lihat Galeri &rarr;
                     </a>
                 </div>
                 <div class="mt-6 grid gap-4 sm:grid-cols-2">
                     @forelse ($activityPhotos as $photo)
                         <a href="{{ route('showcase.index') }}" class="school-card school-card-hover overflow-hidden rounded-2xl group block">
-                            <div class="relative h-36 overflow-hidden bg-slate-900">
+                            <div class="relative h-36 overflow-hidden bg-emerald-950">
                                 <img
                                     src="{{ $photo->image_path }}"
                                     alt="{{ $photo->title }}"
                                     class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                 >
-                                <span class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800 shadow-xs">
+                                <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-950 shadow-xs">
                                     {{ $photo->category }}
                                 </span>
                             </div>
                             <div class="p-4">
-                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-sky-700 transition">
+                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
                                     {{ $photo->title }}
                                 </h3>
                             </div>
@@ -313,14 +313,14 @@
     </section>
 
     <!-- Berita & Pengumuman Terbaru -->
-    <section class="border-y border-slate-200 bg-white py-14">
+    <section class="border-y border-emerald-900/10 bg-white py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-sky-600">Pusat Informasi</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Pusat Informasi</span>
                     <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Berita &amp; Pengumuman</h2>
                 </div>
-                <a href="{{ route('news.index') }}" class="text-sm font-semibold text-sky-700 hover:text-sky-800">
+                <a href="{{ route('news.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
                     Semua Berita &rarr;
                 </a>
             </div>
@@ -330,7 +330,7 @@
                     <article class="school-card school-card-hover rounded-2xl p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between text-xs">
-                                <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $post->type === 'announcement' ? 'bg-indigo-100 text-indigo-800' : 'bg-sky-100 text-sky-800' }}">
+                                <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $post->type === 'announcement' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
                                     {{ $post->type === 'announcement' ? 'Pengumuman' : 'Berita' }}
                                 </span>
                                 @if ($post->published_at)
@@ -338,7 +338,7 @@
                                 @endif
                             </div>
                             <h3 class="mt-3 text-lg font-bold text-slate-900">
-                                <a href="{{ route('news.show', $post->slug) }}" class="hover:text-sky-700 transition">
+                                <a href="{{ route('news.show', $post->slug) }}" class="hover:text-emerald-800 transition">
                                     {{ $post->title }}
                                 </a>
                             </h3>
@@ -346,7 +346,7 @@
                         </div>
                         <a
                             href="{{ route('news.show', $post->slug) }}"
-                            class="mt-5 inline-flex items-center text-sm font-semibold text-sky-700 hover:text-sky-800"
+                            class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-900"
                         >
                             Baca selengkapnya &rarr;
                         </a>
@@ -362,10 +362,10 @@
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Tenaga Pendidik</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Tenaga Pendidik</span>
                 <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Guru &amp; Pembimbing</h2>
             </div>
-            <a href="{{ route('teachers.index') }}" class="text-sm font-semibold text-sky-700 hover:text-sky-800">
+            <a href="{{ route('teachers.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
                 Lihat Semua Guru &rarr;
             </a>
         </div>
@@ -381,15 +381,15 @@
                 @endphp
                 <div class="school-card rounded-2xl p-5 flex items-center gap-4">
                     @if ($teacher->photo_path)
-                        <img src="{{ $teacher->photo_path }}" alt="{{ $teacher->name }}" class="h-14 w-14 rounded-2xl border border-slate-200 object-cover bg-slate-100 shrink-0">
+                        <img src="{{ $teacher->photo_path }}" alt="{{ $teacher->name }}" class="h-14 w-14 rounded-2xl border border-emerald-100 object-cover bg-slate-100 shrink-0">
                     @else
-                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 font-mono text-base font-extrabold text-sky-800">
+                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 font-mono text-base font-extrabold text-emerald-900">
                             {{ $initials ?: 'GR' }}
                         </div>
                     @endif
                     <div class="min-w-0">
                         <h3 class="truncate font-bold text-slate-900">{{ $teacher->name }}</h3>
-                        <p class="truncate text-xs font-semibold text-sky-700">{{ $teacher->position }}</p>
+                        <p class="truncate text-xs font-semibold text-emerald-700">{{ $teacher->position }}</p>
                         @if ($teacher->subject)
                             <p class="truncate text-xs text-slate-500">{{ $teacher->subject }}</p>
                         @endif
@@ -402,35 +402,69 @@
     </section>
 
     <!-- Banner Ajakan PPDB & Kontak -->
+    @php
+        $waDigits = preg_replace('/\D+/', '', (string) $schoolSetting->phone);
+        if (str_starts_with($waDigits, '0')) {
+            $waDigits = '62' . substr($waDigits, 1);
+        }
+        $waUrl = $waDigits !== ''
+            ? 'https://wa.me/' . $waDigits . '?text=' . rawurlencode('Assalamualaikum, saya ingin bertanya informasi PPDB Jurusan PPLG ' . $schoolSetting->name . '.')
+            : null;
+    @endphp
     <section id="ppdb" class="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
-        <div class="rounded-3xl bg-gradient-to-r from-sky-700 via-indigo-700 to-slate-900 p-8 sm:p-12 text-white shadow-xl">
-            <div class="grid items-center gap-8 lg:grid-cols-12">
-                <div class="lg:col-span-8">
-                    <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-100">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 p-8 sm:p-12 text-white shadow-xl">
+            <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true"></div>
+            <div class="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-8">
+                    <span class="inline-block rounded-full border border-amber-300/30 bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
                         Penerimaan Peserta Didik Baru (PPDB)
                     </span>
                     <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">
                         Siap Bergabung di Jurusan PPLG {{ $schoolSetting->name }}?
                     </h2>
-                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-sky-100 sm:text-base">
+                    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-emerald-100 sm:text-base">
                         Dapatkan informasi jadwal pendaftaran, syarat masuk, dan konsultasi langsung bersama panitia PPDB kami.
                     </p>
-                    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-sky-100">
+                    <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                        <div class="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs">
+                            <span class="font-bold text-amber-300">1. Konsultasi &amp; Daftar</span>
+                            <p class="mt-0.5 text-emerald-100/90">Hubungi panitia atau lengkapi berkas awal</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs">
+                            <span class="font-bold text-amber-300">2. Wawancara Minat</span>
+                            <p class="mt-0.5 text-emerald-100/90">Pemetaan minat belajar PPLG &amp; adab</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs">
+                            <span class="font-bold text-amber-300">3. Daftar Ulang</span>
+                            <p class="mt-0.5 text-emerald-100/90">Penetapan kelas &amp; orientasi siswa baru</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-emerald-100/90">
                         @if ($schoolSetting->phone)
-                            <span>Telp / Info: <strong>{{ $schoolSetting->phone }}</strong></span>
+                            <span>Telp / Info: <strong class="text-white">{{ $schoolSetting->phone }}</strong></span>
                         @endif
                         @if ($schoolSetting->email)
-                            <span>Email: <strong>{{ $schoolSetting->email }}</strong></span>
+                            <span>Email: <strong class="text-white">{{ $schoolSetting->email }}</strong></span>
                         @endif
                         @if ($schoolSetting->address)
-                            <span>Alamat: <strong>{{ $schoolSetting->address }}</strong></span>
+                            <span>Alamat: <strong class="text-white">{{ $schoolSetting->address }}</strong></span>
                         @endif
                     </div>
                 </div>
-                <div class="lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+                <div class="min-w-0 lg:col-span-4 flex flex-wrap gap-3 lg:justify-end">
+                    @if ($waUrl)
+                        <a
+                            href="{{ $waUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-300"
+                        >
+                            Chat WhatsApp PPDB
+                        </a>
+                    @endif
                     <a
                         href="{{ route('news.index', ['type' => 'announcement']) }}"
-                        class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-md transition hover:bg-sky-50"
+                        class="inline-flex items-center justify-center rounded-xl {{ $waUrl ? 'border border-white/30 bg-white/10 text-white hover:bg-white/20' : 'bg-amber-400 text-emerald-950 shadow-md hover:bg-amber-300' }} px-5 py-3 text-sm font-bold transition"
                     >
                         Lihat Pengumuman PPDB
                     </a>
@@ -439,7 +473,7 @@
                             href="mailto:{{ $schoolSetting->email }}"
                             class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
                         >
-                            Hubungi Sekolah
+                            Email Sekolah
                         </a>
                     @endif
                 </div>

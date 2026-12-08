@@ -5,13 +5,13 @@
 
 @section('content')
     <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-        <a href="{{ route('news.index') }}" class="inline-flex items-center text-sm font-semibold text-sky-700 hover:text-sky-800">
+        <a href="{{ route('news.index') }}" class="inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-900">
             &larr; Kembali ke Berita &amp; Pengumuman
         </a>
 
         <header class="mt-6">
             <div class="flex flex-wrap items-center gap-3 text-xs">
-                <span class="rounded-full px-3 py-1 font-semibold {{ $post->type === 'announcement' ? 'bg-indigo-100 text-indigo-800' : 'bg-sky-100 text-sky-800' }}">
+                <span class="rounded-full px-3 py-1 font-semibold {{ $post->type === 'announcement' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
                     {{ $post->type === 'announcement' ? 'Pengumuman' : 'Berita' }}
                 </span>
                 @if ($post->published_at)
@@ -42,13 +42,13 @@
     </article>
 
     @if ($relatedPosts->isNotEmpty())
-        <section class="border-t border-slate-200 bg-white py-12">
+        <section class="border-t border-emerald-900/10 bg-white py-12">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <h2 class="text-xl font-extrabold text-slate-900">Kabar Lainnya</h2>
                 <div class="mt-6 grid gap-6 md:grid-cols-3">
                     @foreach ($relatedPosts as $related)
                         <a href="{{ route('news.show', $related->slug) }}" class="school-card school-card-hover rounded-2xl p-5 block">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                                 {{ $related->type === 'announcement' ? 'Pengumuman' : 'Berita' }}
                             </span>
                             <h3 class="mt-2 font-bold text-slate-900">{{ $related->title }}</h3>

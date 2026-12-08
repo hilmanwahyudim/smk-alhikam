@@ -21,8 +21,11 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('https://elarning.smk-alhikam.me')
             ->assertSee('data-parallax')
             ->assertSee('Info PPDB')
+            ->assertSee('Chat WhatsApp PPDB')
             ->assertSee('1 Jurusan')
-            ->assertSee('PPLG');
+            ->assertSee('PPLG')
+            ->assertDontSee('TJKT')
+            ->assertDontSee('DKV');
     }
 
     public function test_profile_page_renders_history_vision_mission_and_majors(): void

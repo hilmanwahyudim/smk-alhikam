@@ -3,10 +3,10 @@
 @section('title', 'Profil Guru & Tenaga Pendidik — ' . $schoolSetting->name)
 
 @section('content')
-    <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-14">
-        <div class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-50"></div>
+    <section class="relative overflow-hidden border-b border-emerald-900/10 bg-gradient-to-b from-white via-emerald-50/35 to-[#f7faf8] py-14">
+        <div class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-65"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Tenaga Pendidik</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Tenaga Pendidik</span>
             <h1 class="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">Profil Guru &amp; Tenaga Pendidik</h1>
             <p class="mt-3 max-w-2xl text-slate-600">
                 Tim pengajar dan praktisi {{ $schoolSetting->name }} yang mendampingi siswa menguasai kompetensi PPLG dan karakter.
@@ -33,13 +33,13 @@
                                 class="h-16 w-16 rounded-2xl border border-slate-200 object-cover bg-slate-100"
                             >
                         @else
-                            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 font-mono text-lg font-extrabold text-sky-800">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 font-mono text-lg font-extrabold text-emerald-900">
                                 {{ $initials ?: 'GR' }}
                             </div>
                         @endif
                         <div>
                             <h2 class="text-lg font-bold text-slate-900">{{ $teacher->name }}</h2>
-                            <p class="text-sm font-semibold text-sky-700">{{ $teacher->position }}</p>
+                            <p class="text-sm font-semibold text-emerald-700">{{ $teacher->position }}</p>
                             @if ($teacher->subject)
                                 <p class="text-xs font-mono text-slate-500">{{ $teacher->subject }}</p>
                             @endif

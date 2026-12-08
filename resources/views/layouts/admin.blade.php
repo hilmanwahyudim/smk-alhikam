@@ -27,20 +27,20 @@
             class="v22-sidebar fixed inset-y-3 left-3 z-40 w-64 rounded-3xl flex flex-col justify-between p-4 transition-transform duration-200 lg:static lg:inset-auto"
         >
             <div>
-                <div class="flex items-center justify-between border-b border-emerald-200/10 pb-4 px-1">
+                <div class="flex items-center justify-between border-b border-white/30 pb-4 px-1">
                     <div class="flex items-center gap-2.5">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6abcd2]/20 text-[#6abcd2] font-extrabold text-sm">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/30 text-[#0a2229] font-extrabold text-sm">
                             //
                         </div>
                         <div class="min-w-0">
-                            <span class="block truncate text-sm font-extrabold tracking-wide text-white">{{ $schoolSetting->name }}</span>
-                            <span class="block font-mono text-[10px] uppercase tracking-widest text-[#6abcd2]">Dashboard V22</span>
+                            <span class="block truncate text-sm font-extrabold tracking-wide text-[#0a2229]">{{ $schoolSetting->name }}</span>
+                            <span class="block font-mono text-[10px] uppercase tracking-widest text-white">Dashboard V22</span>
                         </div>
                     </div>
                     <button
                         type="button"
                         @click="sidebarOpen = false"
-                        class="rounded-lg border border-white/10 p-1.5 text-emerald-100 lg:hidden"
+                        class="rounded-lg border border-white/40 p-1.5 text-[#0a2229] lg:hidden"
                         aria-label="Tutup sidebar"
                     >
                         &times;
@@ -51,7 +51,7 @@
                     @foreach ($menuItems as $item)
                         <a
                             href="{{ $item['href'] }}"
-                            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-semibold transition {{ $item['active'] ? 'bg-[#6abcd2] text-[#09181d] shadow-lg shadow-[#6abcd2]/25' : 'text-slate-200/80 hover:bg-white/10 hover:text-white' }}"
+                            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-bold transition {{ $item['active'] ? 'bg-white text-[#0a2229] shadow-md' : 'text-[#0a2229]/85 hover:bg-white/25 hover:text-[#0a2229]' }}"
                         >
                             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}" />
@@ -62,12 +62,12 @@
                 </nav>
             </div>
 
-            <div class="border-t border-emerald-200/10 pt-4 space-y-2">
+            <div class="border-t border-white/30 pt-4 space-y-2">
                 <a
                     href="{{ route('home') }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="block rounded-2xl border border-emerald-300/20 bg-white/5 px-3.5 py-2 text-center text-xs font-semibold text-emerald-100 hover:bg-white/10 transition"
+                    class="block rounded-2xl border border-white/50 bg-white/35 px-3.5 py-2 text-center text-xs font-bold text-[#0a2229] hover:bg-white/60 transition"
                 >
                     Lihat Website Publik &nearr;
                 </a>
@@ -75,7 +75,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="w-full rounded-2xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 transition"
+                        class="w-full rounded-2xl border border-rose-200 bg-rose-50/90 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-white transition"
                     >
                         Keluar
                     </button>

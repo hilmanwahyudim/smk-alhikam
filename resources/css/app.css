@@ -76,65 +76,72 @@
     color: transparent;
 }
 
-/* Dashboard V22 Admin Utilities (#6abcd2 Sky-Teal Theme) */
+/* Dashboard V22 Admin Utilities (#6abcd2 Soft Sky Theme) */
 .glass-v22-bg,
 .v22-canvas {
-    background-color: #edf5f7;
+    background-color: #eef6f8;
     background-image:
-        radial-gradient(circle at 8% 15%, rgba(106, 188, 210, 0.38), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(251, 191, 146, 0.22), transparent 38%),
-        radial-gradient(circle at 65% 88%, rgba(106, 188, 210, 0.24), transparent 42%);
+        radial-gradient(circle at 8% 15%, rgba(106, 188, 210, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(251, 191, 146, 0.18), transparent 38%),
+        radial-gradient(circle at 65% 88%, rgba(106, 188, 210, 0.2), transparent 42%);
 }
 
 .v22-sidebar {
-    background: linear-gradient(180deg, #0e242b 0%, #09181d 100%);
-    border: 1px solid rgba(106, 188, 210, 0.22);
-    box-shadow: 0 24px 50px -22px rgba(9, 24, 29, 0.65);
+    background: linear-gradient(180deg, #6abcd2 0%, #56abc4 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 20px 44px -22px rgba(14, 58, 72, 0.35);
 }
 
 .v22-dark-card {
-    background: linear-gradient(135deg, #0e242b 0%, #0b1c22 100%);
-    border: 1px solid rgba(106, 188, 210, 0.2);
-    box-shadow: 0 18px 40px -22px rgba(9, 24, 29, 0.55);
+    background: linear-gradient(135deg, #6abcd2 0%, #58aec7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 18px 36px -22px rgba(14, 58, 72, 0.32);
 }
 
 .v22-bento-card {
     background: #ffffff;
-    border: 1px solid rgba(14, 36, 43, 0.08);
-    box-shadow: 0 12px 32px -20px rgba(14, 36, 43, 0.16);
+    border: 1px solid rgba(106, 188, 210, 0.25);
+    box-shadow: 0 12px 32px -20px rgba(14, 58, 72, 0.14);
 }
 
 .v22-cream-panel {
-    background: #f4f8f9;
-    border: 1px solid rgba(14, 36, 43, 0.08);
-    box-shadow: 0 12px 32px -20px rgba(14, 36, 43, 0.14);
+    background: #f5f9fa;
+    border: 1px solid rgba(106, 188, 210, 0.25);
+    box-shadow: 0 12px 32px -20px rgba(14, 58, 72, 0.12);
 }
 
 .glass-v22-panel {
-    background: linear-gradient(155deg, rgba(14, 36, 43, 0.96), rgba(9, 24, 29, 0.94));
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid rgba(106, 188, 210, 0.24);
-    box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-        0 24px 60px -24px rgba(9, 24, 29, 0.55);
+    background: linear-gradient(155deg, rgba(106, 188, 210, 0.92), rgba(90, 174, 199, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 20px 48px -24px rgba(14, 58, 72, 0.32);
+    color: #0a2229;
+}
+
+.glass-v22-panel label,
+.glass-v22-panel h1,
+.glass-v22-panel h2,
+.glass-v22-panel h3,
+.glass-v22-panel th,
+.glass-v22-panel td,
+.glass-v22-panel p {
+    color: #0a2229;
 }
 
 .glass-v22-card {
-    background: linear-gradient(145deg, rgba(18, 46, 55, 0.88), rgba(10, 26, 32, 0.9));
-    border: 1px solid rgba(106, 188, 210, 0.2);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #0a2229;
 }
 
 .glass-v22-input {
-    background: rgba(9, 24, 29, 0.72);
-    border: 1px solid rgba(106, 188, 210, 0.28);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(10, 34, 41, 0.18);
+    color: #0f172a;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-v22-input:focus {
     outline: none;
-    border-color: #6abcd2;
-    box-shadow: 0 0 0 3px rgba(106, 188, 210, 0.22);
+    border-color: #0e4a5c;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
 }

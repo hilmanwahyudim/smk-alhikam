@@ -15,14 +15,14 @@
     <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <!-- Left Bento Workspace (8/12) -->
         <div class="min-w-0 space-y-5 xl:col-span-8">
-            <!-- Top Dark Forest Banner (Hero V22) -->
-            <div class="v22-dark-card rounded-3xl p-6 text-white">
+            <!-- Top Banner (Soft #6abcd2 V22) -->
+            <div class="v22-dark-card rounded-3xl p-6 text-[#0a2229]">
                 <div class="flex flex-wrap items-center justify-between gap-5">
                     <div class="max-w-lg">
                         <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
-                            Kelola Website <span class="italic font-serif text-[#6abcd2]">lebih mudah</span> bersama CMS
+                            Kelola Website <span class="italic font-serif text-white">lebih mudah</span> bersama CMS
                         </h2>
-                        <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/75">
+                        <p class="mt-1.5 text-xs leading-relaxed text-[#0a2229]/85">
                             Perbarui informasi SPMB 2027-2028, berita sekolah, prestasi santri, galeri kegiatan, serta data guru secara langsung.
                         </p>
                     </div>
@@ -30,7 +30,7 @@
                     <div class="flex flex-wrap items-center gap-3">
                         <a
                             href="{{ route('admin.news.create') }}"
-                            class="inline-flex items-center gap-2 rounded-full bg-[#f3a26d] px-4 py-2 text-xs font-extrabold text-[#10241c] shadow-md transition hover:brightness-105"
+                            class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#0a2229] shadow-md transition hover:bg-slate-50"
                         >
                             <span>+ Tambah Berita</span>
                         </a>
@@ -39,11 +39,11 @@
                                 @php
                                     $init = collect(explode(' ', trim($t->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
                                 @endphp
-                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0e242b] bg-[#6abcd2] text-[10px] font-extrabold text-[#09181d]" title="{{ $t->name }}">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#6abcd2] bg-white text-[10px] font-extrabold text-[#0a2229]" title="{{ $t->name }}">
                                     {{ $init ?: 'GR' }}
                                 </span>
                             @endforeach
-                            <span class="inline-flex h-8 items-center rounded-full border border-emerald-300/25 bg-white/10 px-2.5 text-[11px] font-semibold text-emerald-100">
+                            <span class="inline-flex h-8 items-center rounded-full border border-white/50 bg-white/30 px-2.5 text-[11px] font-bold text-[#0a2229]">
                                 {{ $stats['teachers'] }} guru
                             </span>
                         </div>
@@ -134,7 +134,7 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-extrabold text-slate-900">Statistik Publikasi</h3>
                         <div class="flex items-center gap-1 rounded-full bg-slate-100 p-0.5 text-[11px] font-semibold">
-                            <span class="rounded-full bg-[#0e242b] px-2.5 py-0.5 text-white">Terbit</span>
+                            <span class="rounded-full bg-[#6abcd2] px-2.5 py-0.5 font-bold text-[#0a2229]">Terbit</span>
                             <span class="px-2.5 py-0.5 text-slate-600">{{ $stats['news_draft'] }} Draft</span>
                         </div>
                     </div>
@@ -147,7 +147,7 @@
                     <!-- Segmented V22 Bar -->
                     <div class="mt-3 grid grid-cols-12 gap-1">
                         @for ($i = 1; $i <= 12; $i++)
-                            <div class="h-3.5 rounded-sm {{ ($i / 12) * 100 <= $publishedPct ? 'bg-[#0e242b]' : 'bg-[#6abcd2]/30' }}"></div>
+                            <div class="h-3.5 rounded-sm {{ ($i / 12) * 100 <= $publishedPct ? 'bg-[#6abcd2]' : 'bg-[#6abcd2]/25' }}"></div>
                         @endfor
                     </div>
 
@@ -164,11 +164,11 @@
                 </div>
 
                 <div class="flex flex-col gap-4 md:col-span-5">
-                    <a href="{{ route('admin.settings.edit') }}" class="v22-dark-card flex items-center justify-between rounded-3xl p-4 text-white transition hover:brightness-110">
-                        <div class="rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-900">
+                    <a href="{{ route('admin.settings.edit') }}" class="v22-dark-card flex items-center justify-between rounded-3xl p-4 text-[#0a2229] transition hover:brightness-105">
+                        <div class="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0a2229]">
                             Pengaturan Sekolah &amp; Logo
                         </div>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#6abcd2] text-sm font-extrabold text-[#09181d]">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-sm font-extrabold text-[#0a2229]">
                             &rarr;
                         </span>
                     </a>
@@ -209,8 +209,8 @@
                 <div class="mt-3 grid grid-cols-6 gap-1.5 text-center">
                     @foreach ($weekDays as $day)
                         @php $isToday = $day->isSameDay($today); @endphp
-                        <div class="rounded-2xl py-2 text-xs {{ $isToday ? 'bg-[#0e242b] text-white shadow-md' : 'bg-white/70 text-slate-600' }}">
-                            <span class="block text-[10px] {{ $isToday ? 'text-[#6abcd2]' : 'text-slate-400' }}">{{ $day->translatedFormat('D') }}</span>
+                        <div class="rounded-2xl py-2 text-xs {{ $isToday ? 'bg-[#6abcd2] text-[#0a2229] shadow-md' : 'bg-white/80 text-slate-600' }}">
+                            <span class="block text-[10px] {{ $isToday ? 'text-[#0a2229]/75' : 'text-slate-400' }}">{{ $day->translatedFormat('D') }}</span>
                             <span class="mt-0.5 block font-extrabold">{{ $day->format('d') }}</span>
                         </div>
                     @endforeach
@@ -258,7 +258,7 @@
                             </div>
                             <a
                                 href="{{ route('admin.news.edit', $item) }}"
-                                class="shrink-0 rounded-full bg-[#0e242b] px-3 py-1 text-[10px] font-bold text-white transition hover:bg-[#1a3e49]"
+                                class="shrink-0 rounded-full bg-[#6abcd2] px-3 py-1 text-[10px] font-bold text-[#0a2229] transition hover:brightness-95"
                             >
                                 Edit
                             </a>

@@ -529,10 +529,19 @@
 
                 <div class="min-w-0 lg:col-span-4 flex flex-col justify-center gap-3">
                     <a
+                        href="{{ route('spmb.create') }}"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-emerald-950 shadow-md transition hover:bg-amber-300"
+                    >
+                        <span>Daftar Online di Website</span>
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                    <a
                         href="https://bit.ly/pendaftaran-smkalhikam"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-300"
+                        class="inline-flex items-center justify-center rounded-xl border border-amber-300/40 bg-amber-400/15 px-5 py-2.5 text-sm font-bold text-amber-200 transition hover:bg-amber-400/25"
                     >
                         Formulir Pendaftaran Online &nearr;
                     </a>

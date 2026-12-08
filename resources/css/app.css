@@ -110,11 +110,12 @@
     box-shadow: 0 12px 32px -20px rgba(14, 58, 72, 0.12);
 }
 
-.glass-v22-panel {
-    background: linear-gradient(155deg, rgba(106, 188, 210, 0.92), rgba(90, 174, 199, 0.94));
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 20px 48px -24px rgba(14, 58, 72, 0.32);
-    color: #0a2229;
+.glass-v22-panel,
+.glass-v22-card {
+    background: #ffffff;
+    border: 1px solid rgba(106, 188, 210, 0.28);
+    box-shadow: 0 12px 32px -20px rgba(14, 58, 72, 0.14);
+    color: #0f172a;
 }
 
 .glass-v22-panel label,
@@ -123,25 +124,72 @@
 .glass-v22-panel h3,
 .glass-v22-panel th,
 .glass-v22-panel td,
-.glass-v22-panel p {
-    color: #0a2229;
+.glass-v22-panel p,
+.glass-v22-panel .text-white,
+.glass-v22-card h1,
+.glass-v22-card h2,
+.glass-v22-card h3,
+.glass-v22-card p,
+.glass-v22-card .text-white {
+    color: #0f172a;
 }
 
-.glass-v22-card {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    color: #0a2229;
+.glass-v22-panel .text-slate-200,
+.glass-v22-panel .text-slate-300,
+.glass-v22-card .text-slate-200,
+.glass-v22-card .text-slate-300 {
+    color: #475569;
+}
+
+.glass-v22-panel .text-slate-400,
+.glass-v22-card .text-slate-400 {
+    color: #64748b;
+}
+
+.glass-v22-panel .text-cyan-300,
+.glass-v22-card .text-cyan-300 {
+    color: #0e7490;
+}
+
+.glass-v22-panel .text-rose-300,
+.glass-v22-card .text-rose-300 {
+    color: #be123c;
+}
+
+.glass-v22-panel .text-emerald-300,
+.glass-v22-card .text-emerald-300 {
+    color: #047857;
+}
+
+.glass-v22-panel .text-amber-300,
+.glass-v22-card .text-amber-300 {
+    color: #b45309;
+}
+
+.glass-v22-panel thead {
+    background-color: #f8fafc;
+}
+
+.glass-v22-panel .border-white\/10,
+.glass-v22-panel .border-white\/15,
+.glass-v22-card .border-white\/10 {
+    border-color: #e2e8f0;
+}
+
+.glass-v22-panel .divide-white\/10 > :not(:last-child) {
+    border-color: #f1f5f9;
 }
 
 .glass-v22-input {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(10, 34, 41, 0.18);
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
     color: #0f172a;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .glass-v22-input:focus {
     outline: none;
-    border-color: #0e4a5c;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+    background: #ffffff;
+    border-color: #6abcd2;
+    box-shadow: 0 0 0 3px rgba(106, 188, 210, 0.25);
 }

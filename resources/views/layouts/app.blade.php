@@ -2,7 +2,8 @@
     $schoolSetting = $schoolSetting ?? \App\Models\SchoolSetting::current();
     $navLinks = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Profil & Jurusan', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
+        ['label' => 'Profil', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
+        ['label' => 'Akademik', 'href' => route('academic'), 'active' => request()->routeIs('academic')],
         ['label' => 'Prestasi & Galeri', 'href' => route('showcase.index'), 'active' => request()->routeIs('showcase.index')],
         ['label' => 'Berita & Info SPMB', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
         ['label' => 'Guru', 'href' => route('teachers.index'), 'active' => request()->routeIs('teachers.index')],

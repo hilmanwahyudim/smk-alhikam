@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AcademicController;
 use App\Http\Controllers\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Admin\ActivityPhotoController as AdminActivityPhotoController;
 use App\Http\Controllers\Admin\AuthController;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/profil', ProfileController::class)->name('profile');
+Route::get('/akademik', AcademicController::class)->name('academic');
 Route::get('/prestasi-galeri', ShowcaseController::class)->name('showcase.index');
 Route::redirect('/prestasi', '/prestasi-galeri');
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');

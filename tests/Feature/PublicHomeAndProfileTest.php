@@ -21,6 +21,8 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('https://elarning.smk-alhikam.me')
             ->assertSee('data-parallax')
             ->assertSee('Info SPMB')
+            ->assertSee('Akademik')
+            ->assertDontSee('Profil &amp; Jurusan', false)
             ->assertSee('Berita &amp; Pengumuman', false)
             ->assertSee('Informasi Untuk')
             ->assertSee('Orang Tua / Wali Santri')
@@ -42,5 +44,13 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee((string) $setting->founded_year)
             ->assertSee($setting->vision)
             ->assertSee('PPLG');
+
+        $this->get('/akademik')
+            ->assertOk()
+            ->assertSee('Program Akademik')
+            ->assertSee('Kurikulum Kepesantrenan')
+            ->assertSee('PPLG')
+            ->assertSee('MPLB')
+            ->assertSee('Agribisnis Ternak');
     }
 }

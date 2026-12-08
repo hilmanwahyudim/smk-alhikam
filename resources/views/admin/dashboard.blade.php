@@ -85,8 +85,14 @@
             </div>
         </div>
 
-        <!-- Row 1: 4 Stat Cards -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <!-- Row 1: 5 Stat Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <a href="{{ route('admin.spmb.index') }}" class="v22-bento-card rounded-3xl p-5 transition hover:-translate-y-0.5 ring-1 ring-[#6abcd2]/40">
+                <p class="text-xs font-semibold text-[#0e7490]">Pendaftar SPMB</p>
+                <p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{{ $stats['spmb_registrations'] }}</p>
+                <p class="mt-1 text-[11px] text-slate-500">{{ $stats['spmb_pending'] }} menunggu verifikasi</p>
+            </a>
+
             <a href="{{ route('admin.news.index') }}" class="v22-bento-card rounded-3xl p-5 transition hover:-translate-y-0.5">
                 <p class="text-xs font-semibold text-slate-500">Berita &amp; Pengumuman</p>
                 <p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{{ $stats['news_published'] }}</p>

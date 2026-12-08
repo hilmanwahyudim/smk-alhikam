@@ -18,7 +18,24 @@
     <meta name="description" content="@yield('meta_description', $schoolSetting->tagline)">
     @php
         $faviconUrl = $schoolSetting->logo_path ?: asset('images/dummy/logo-smk-alhikam.svg');
+        $defaultOgImage = $schoolSetting->logo_path
+            ? url($schoolSetting->logo_path)
+            : asset('images/dummy/logo-smk-alhikam.svg');
+        $ogTitle = trim($__env->yieldContent('og_title'))
+            ?: trim($__env->yieldContent('title', $schoolSetting->name));
+        $ogDescription = trim($__env->yieldContent('og_description'))
+            ?: trim($__env->yieldContent('meta_description', $schoolSetting->tagline));
     @endphp
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="@yield('og_site_name', $schoolSetting->name)">
+    <meta property="og:title" content="{!! $ogTitle !!}">
+    <meta property="og:description" content="{!! $ogDescription !!}">
+    <meta property="og:url" content="@yield('og_url', url()->current())">
+    <meta property="og:image" content="@yield('og_image', $defaultOgImage)">
+    <meta name="twitter:card" content="@yield('twitter_card', 'summary_large_image')">
+    <meta name="twitter:title" content="{!! $ogTitle !!}">
+    <meta name="twitter:description" content="{!! $ogDescription !!}">
+    <meta name="twitter:image" content="@yield('og_image', $defaultOgImage)">
     <link rel="icon" href="{{ $faviconUrl }}">
     <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -2,6 +2,10 @@
 
 @section('title', $post->title . ' — ' . $schoolSetting->name)
 @section('meta_description', $post->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($post->content), 150))
+@section('og_type', 'article')
+@if ($post->thumbnail_path)
+    @section('og_image', url($post->thumbnail_path))
+@endif
 
 @section('content')
     <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">

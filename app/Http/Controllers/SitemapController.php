@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\NewsPost;
+use Illuminate\Http\Response;
+
+class SitemapController extends Controller
+{
+    public function __invoke(): Response
+    {
+        $staticUrls = [
+            ['loc' => route('home'), 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['loc' => route('profile'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => route('academic'), 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => route('showcase.index'), 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['loc' => route('news.index'), 'changefreq' => 'daily', 'priority' => '0.9'],
+            ['loc' => route('teachers.index'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ];
+
+        $posts = NewsPost::published()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get(['slug', 'published_at', 'updated_at']);
+
+        return response()
+            ->view('sitemap', [
+                'staticUrls' => $staticUrls,
+                'posts' => $posts,
+            ], 200)
+            ->header('Content-Type', 'application/xml');
+    }
+}

@@ -32,7 +32,7 @@ class SchoolSettingController extends Controller
             'email' => ['nullable', 'email', 'max:120'],
             'cbt_url' => ['required', 'url', 'max:255'],
             'elearning_url' => ['required', 'url', 'max:255'],
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
             'spmb_title' => ['nullable', 'string', 'max:255'],
             'spmb_wave_1' => ['nullable', 'string', 'max:500'],
             'spmb_wave_2' => ['nullable', 'string', 'max:500'],

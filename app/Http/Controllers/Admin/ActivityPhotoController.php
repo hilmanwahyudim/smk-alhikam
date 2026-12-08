@@ -32,7 +32,7 @@ class ActivityPhotoController extends Controller
             'category' => ['required', 'string', 'max:80'],
             'activity_date' => ['nullable', 'date'],
             'description' => ['nullable', 'string'],
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
 
         $validated['image_path'] = ImageUploader::upload($request->file('image'), 'activities');
@@ -59,7 +59,7 @@ class ActivityPhotoController extends Controller
             'category' => ['required', 'string', 'max:80'],
             'activity_date' => ['nullable', 'date'],
             'description' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
 
         if ($request->hasFile('image')) {

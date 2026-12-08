@@ -67,7 +67,7 @@
                     <img
                         src="{{ $schoolSetting->logo_path }}"
                         alt="Logo {{ $schoolSetting->name }}"
-                        class="h-10 w-10 rounded-xl border border-emerald-200 bg-emerald-950 p-1 object-contain transition group-hover:border-emerald-500"
+                        class="h-10 w-10 object-contain transition group-hover:scale-105"
                     >
                 @endif
                 <div>
@@ -144,7 +144,7 @@
             <div>
                 <div class="flex items-center gap-3">
                     @if ($schoolSetting->logo_path)
-                        <img src="{{ $schoolSetting->logo_path }}" alt="Logo {{ $schoolSetting->name }}" class="h-9 w-9 rounded-lg border border-emerald-400/30 bg-emerald-900 p-1">
+                        <img src="{{ $schoolSetting->logo_path }}" alt="Logo {{ $schoolSetting->name }}" class="h-9 w-9 object-contain">
                     @endif
                     <div>
                         <p class="font-bold text-white">{{ $schoolSetting->name }}</p>

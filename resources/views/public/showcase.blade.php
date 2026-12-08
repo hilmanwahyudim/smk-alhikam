@@ -12,6 +12,43 @@
             <p class="mt-3 max-w-2xl text-slate-600">
                 Rekam jejak capaian siswa {{ $schoolSetting->name }} serta dokumentasi aktivitas pembelajaran, praktik industri, dan karya teknologi.
             </p>
+
+            <!-- Compact Preview Card: Etalase Karya Siswa -->
+            <div class="mt-7 glass-card rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                            Etalase Portofolio
+                        </span>
+                        <h2 class="mt-1.5 text-lg font-extrabold text-slate-900">
+                            Etalase Karya Siswa PPLG, MPLB &amp; Agribisnis Ternak
+                        </h2>
+                        <p class="mt-1 text-sm text-slate-600">
+                            Jelajahi proyek aplikasi, arsip perkantoran digital, dan inovasi agribisnis karya nyata santri {{ $schoolSetting->name }}.
+                        </p>
+                        @if (isset($studentWorks) && $studentWorks->isNotEmpty())
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                @foreach ($studentWorks as $work)
+                                    <span class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-100 bg-emerald-50/80 px-2.5 py-1 text-xs font-semibold text-emerald-900">
+                                        @if ($work->major)
+                                            <span class="font-mono text-[10px] font-bold text-amber-700">{{ $work->major->code }}</span>
+                                        @endif
+                                        <span>{{ $work->title }}</span>
+                                    </span>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                    <a
+                        href="{{ route('works.index') }}"
+                        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-emerald-900/15 transition hover:brightness-110"
+                    >
+                        <span>Lihat Karya Siswa</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 

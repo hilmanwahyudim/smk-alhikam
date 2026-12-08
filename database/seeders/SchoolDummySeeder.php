@@ -7,6 +7,7 @@ use App\Models\ActivityPhoto;
 use App\Models\Major;
 use App\Models\NewsPost;
 use App\Models\SchoolSetting;
+use App\Models\StudentWork;
 use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -341,6 +342,54 @@ class SchoolDummySeeder extends Seeder
 
         foreach ($teachers as $teacher) {
             Teacher::query()->updateOrCreate(['name' => $teacher['name']], $teacher);
+        }
+
+        $majorsBySlug = Major::query()->pluck('id', 'slug');
+
+        $studentWorks = [
+            [
+                'title' => 'Aplikasi Manajemen Hafalan & Absensi Santri',
+                'slug' => 'aplikasi-manajemen-hafalan-absensi-santri',
+                'major_id' => $majorsBySlug['pplg'] ?? null,
+                'student_name' => 'Ahmad Fauzan & Tim XII PPLG',
+                'class_year' => 'XII PPLG / 2026',
+                'summary' => 'Aplikasi web untuk pencatatan setoran tahfidz, muroja\'ah harian, serta rekap kehadiran santri asrama secara terintegrasi.',
+                'description' => 'Dikembangkan oleh santri konsentrasi keahlian PPLG SMK Plus Al-Hikam untuk memudahkan musyrif dan wali santri memantau capaian hafalan Al-Qur\'an, target juz, serta kedisiplinan absensi harian di lingkungan Pondok Pesantren Al-Hikamussalafiyyah.',
+                'image_path' => '/images/dummy/major-pplg.svg',
+                'project_url' => 'https://smk-alhikam.me',
+                'is_featured' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Sistem Arsip Digital Surat Menyurat Sekolah',
+                'slug' => 'sistem-arsip-digital-surat-menyurat-sekolah',
+                'major_id' => $majorsBySlug['mplb'] ?? null,
+                'student_name' => 'Siti Rahmawati & Tim XII MPLB',
+                'class_year' => 'XII MPLB / 2026',
+                'summary' => 'Tata kelola penomoran otomatis, indeks klasifikasi arsip, dan disposisi surat masuk-keluar sekolah berbasis katalog digital.',
+                'description' => 'Karya terapan siswa konsentrasi Manajemen Perkantoran & Layanan Bisnis (MPLB) yang menyusun standar operasional administrasi tata naskah dinas sekolah, pencarian arsip cepat, serta rekap laporan surat bulanan.',
+                'image_path' => '/images/dummy/activity-1.svg',
+                'project_url' => null,
+                'is_featured' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'Monitoring Pakan & Ternak Berbasis Catatan Digital',
+                'slug' => 'monitoring-pakan-ternak-berbasis-catatan-digital',
+                'major_id' => $majorsBySlug['agribisnis-ternak'] ?? null,
+                'student_name' => 'Rizki Maulana & Tim XII AT',
+                'class_year' => 'XII Agribisnis Ternak / 2026',
+                'summary' => 'Pencatatan digital jadwal ransum pakan, pertumbuhan bobot ternak, serta pemantauan kesehatan kandang praktik sekolah.',
+                'description' => 'Dirancang oleh santri konsentrasi Agribisnis Ternak untuk mendukung efisiensi pengelolaan kandang praktik melalui pencatatan rasio konversi pakan (FCR), jadwal vaksinasi, dan evaluasi hasil panen secara berkala.',
+                'image_path' => '/images/dummy/news-1.svg',
+                'project_url' => null,
+                'is_featured' => false,
+                'sort_order' => 3,
+            ],
+        ];
+
+        foreach ($studentWorks as $work) {
+            StudentWork::query()->updateOrCreate(['slug' => $work['slug']], $work);
         }
     }
 }

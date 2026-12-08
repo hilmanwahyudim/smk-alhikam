@@ -242,6 +242,12 @@
                                 'external' => false,
                             ],
                             [
+                                'label' => 'Etalase Karya Siswa',
+                                'sub' => 'Portofolio proyek PPLG, MPLB & Agribisnis Ternak',
+                                'href' => route('works.index'),
+                                'external' => false,
+                            ],
+                            [
                                 'label' => 'Pimpinan, Ustadz & Guru',
                                 'sub' => 'Pengasuh pesantren & guru kejuruan',
                                 'href' => route('teachers.index'),

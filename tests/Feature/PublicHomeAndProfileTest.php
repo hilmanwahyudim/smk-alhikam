@@ -16,19 +16,19 @@ class PublicHomeAndProfileTest extends TestCase
 
         $response = $this->get('/');
         $response->assertOk()
-            ->assertSee('SMK AL HIKAM')
+            ->assertSee('SMK PLUS AL-HIKAM')
             ->assertSee('https://ujiancbt.smk-alhikam.me')
             ->assertSee('https://elarning.smk-alhikam.me')
             ->assertSee('data-parallax')
-            ->assertSee('Info PPDB')
+            ->assertSee('Info SPMB')
             ->assertSee('Data &amp; Fakta', false)
             ->assertSee('Informasi Untuk')
-            ->assertSee('Orang Tua / Wali Siswa')
-            ->assertSee('Chat WhatsApp PPDB')
-            ->assertSee('1 Jurusan')
+            ->assertSee('Orang Tua / Wali Santri')
+            ->assertSee('69955220')
+            ->assertSee('3 Jurusan')
             ->assertSee('PPLG')
-            ->assertDontSee('TJKT')
-            ->assertDontSee('DKV');
+            ->assertSee('MPLB')
+            ->assertSee('Agribisnis Ternak');
     }
 
     public function test_profile_page_renders_history_vision_mission_and_majors(): void

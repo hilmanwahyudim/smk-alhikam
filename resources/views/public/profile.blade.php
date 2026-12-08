@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profil & Jurusan PPLG — ' . $schoolSetting->name)
+@section('title', 'Profil, Keasramaan & Jurusan — ' . $schoolSetting->name)
 @section('meta_description', $schoolSetting->vision)
 
 @section('content')
@@ -22,7 +22,7 @@
 
         <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
             <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
-                Profil Sekolah &bull; Est. {{ $schoolSetting->founded_year }}
+                Terakreditasi &ldquo;B&rdquo; &bull; NPSN 69955220 &bull; Est. {{ $schoolSetting->founded_year }}
             </span>
             <h1 class="mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl lg:text-5xl">
                 Mengenal {{ $schoolSetting->name }}
@@ -64,6 +64,35 @@
                             </li>
                         @endforeach
                     </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Wajib Mondok, Kurikulum Kepesantrenan & Keasramaan -->
+    <section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="school-card rounded-2xl p-6">
+                <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Program Wajib Mondok</p>
+                <h3 class="mt-2 text-lg font-bold text-slate-900">Pendidikan Formal &amp; Pesantren</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                    Seluruh siswa/i menempati asrama Pondok Pesantren Al-Hikamussalafiyyah dengan program Tahfidz Al-Qur&rsquo;an (Buku 9 Cara Cepat Menghafal Al-Qur&rsquo;an), Tahsin, Muroja&rsquo;ah, dan Kitab Kuning.
+                </p>
+            </div>
+            <div class="school-card rounded-2xl p-6">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-700">Kurikulum Kepesantrenan</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    @foreach (['Tahfidz Al-Qur\'an', 'Nahwu Shorof', 'Qawaidul Fiqih', 'Tarikh Tasyri\'', 'Ulumul Qur\'an wal Hadits', 'Ahlussunnah wal Jama\'ah', 'Tauhid & Fiqih', 'Akhlak'] as $kitab)
+                        <span class="rounded-lg border border-amber-200/70 bg-amber-50/70 px-2.5 py-1 text-xs font-medium text-slate-800">{{ $kitab }}</span>
+                    @endforeach
+                </div>
+            </div>
+            <div class="school-card rounded-2xl p-6">
+                <p class="text-xs font-bold uppercase tracking-widest text-teal-700">Kegiatan Keasramaan</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    @foreach (['Tahsin Al-Qur\'an', 'Khitobah', 'Simaan Al-Qur\'an', 'Majelis Dzikir', 'Majelis Al Barzanji', 'Bahtsul Masail', 'Ziarah Maqbarah', 'Manaqib'] as $asrama)
+                        <span class="rounded-lg border border-emerald-200/70 bg-emerald-50/70 px-2.5 py-1 text-xs font-medium text-slate-800">{{ $asrama }}</span>
+                    @endforeach
                 </div>
             </div>
         </div>

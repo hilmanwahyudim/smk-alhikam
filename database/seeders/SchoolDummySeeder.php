@@ -19,22 +19,25 @@ class SchoolDummySeeder extends Seeder
         User::query()->updateOrCreate(
             ['email' => 'admin@smk-alhikam.me'],
             [
-                'name' => 'Administrator SMK AL HIKAM',
+                'name' => 'Administrator SMK PLUS AL-HIKAM',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
         );
 
+        // Bersihkan entri setting lama agar hanya ada satu profil resmi SMK PLUS AL-HIKAM
+        SchoolSetting::query()->where('name', 'SMK AL HIKAM')->update(['name' => 'SMK PLUS AL-HIKAM']);
+
         SchoolSetting::query()->updateOrCreate(
-            ['name' => 'SMK AL HIKAM'],
+            ['name' => 'SMK PLUS AL-HIKAM'],
             [
-                'tagline' => 'Unggul dalam Teknologi, Berakhlak Mulia',
-                'founded_year' => 2012,
-                'history' => 'Didirikan pada tahun 2012, SMK AL HIKAM hadir untuk menjawab kebutuhan pendidikan vokasi yang memadukan penguasaan rekayasa perangkat lunak modern dengan pembinaan karakter islami. Sejak awal berdiri, sekolah ini terus bermitra dengan industri teknologi dan mengembangkan ekosistem belajar digital.',
-                'vision' => 'Menjadi Sekolah Menengah Kejuruan unggul yang melahirkan talenta teknologi kompeten, inovatif, dan berakhlak mulia.',
-                'mission' => "1. Menyelenggarakan pembelajaran berbasis proyek nyata dan standar industri.\n2. Membina karakter siswa yang disiplin, amanah, dan kolaboratif.\n3. Mengintegrasikan platform digital CBT dan E-Learning dalam proses belajar mengajar.",
-                'address' => 'Jl. Pendidikan No. 45, Kota Malang, Jawa Timur',
-                'phone' => '(0341) 555-0192',
+                'tagline' => 'PANJI TEKNO KARYA — Pandai Mengaji, Pandai Berteknologi, Terampil Berkarya',
+                'founded_year' => 2016,
+                'history' => 'SMK Plus Al-Hikam (NPSN 69955220, Terakreditasi "B" No. SK 477/BAN-SM/SK/2023) berada di bawah naungan Yayasan Pendidikan Islam Mohammad Aliyuddin Pondok Pesantren Al-Hikamussalafiyyah Sumedang. Dengan Program Wajib Mondok, sekolah mengintegrasikan pendidikan formal kejuruan (PPLG, Manajemen Perkantoran & Layanan Bisnis, serta Agribisnis Ternak) dengan pembinaan kepesantrenan seperti Tahfidz Al-Qur\'an, Tahsin, Muroja\'ah, dan Kitab Kuning.',
+                'vision' => 'Terbentuknya generasi yang berilmu amaliah, beramal ilmiah, berakhlak karimah, berjiwa qur\'ani, bertaqwa dan berwawasan global.',
+                'mission' => "1. Mendidik santri untuk memiliki kecakapan dalam ilmu sosial, ilmu pasti dan ilmu agama islam.\n2. Menanamkan nilai-nilai agama islam secara baik dan benar, sehingga tertanam secara mendalam dalam diri pribadi dan tercermin dalam sikap akhlaqul karimah.\n3. Menanamkan dan melestarikan Al-Qur'an baik hafalan, pemahaman maupun pengalaman sehingga selalu dapat mengikuti dan menyikapi perkembangan zaman.",
+                'address' => 'Jl. Sukamantri No. 85, Kec. Tanjungkerta, Kab. Sumedang, Jawa Barat 45354 (Komplek 2 PP. Al-Hikamussalafiyyah)',
+                'phone' => '+62 821 1787 2516',
                 'email' => 'info@smk-alhikam.me',
                 'logo_path' => '/images/dummy/logo-smk-alhikam.svg',
                 'cbt_url' => 'https://ujiancbt.smk-alhikam.me',
@@ -44,53 +47,81 @@ class SchoolDummySeeder extends Seeder
 
         $majors = [
             [
-                'name' => 'Pengembangan Perangkat Lunak dan Gim',
+                'name' => 'Pengembangan Perangkat Lunak & GIM',
                 'code' => 'PPLG',
                 'slug' => 'pplg',
-                'summary' => 'Kompetensi keahlian unggulan yang berfokus pada rekayasa web, aplikasi mobile, basis data, dan pengembangan gim interaktif.',
-                'description' => 'Program Keahlian PPLG SMK AL HIKAM membekali siswa dengan keterampilan full-stack web development, mobile app development, UI/UX design, serta arsitektur cloud dan pengujian perangkat lunak berbasis proyek industri.',
-                'career_prospects' => "Full-Stack Web Developer\nMobile Application Developer\nUI/UX Designer\nSoftware Quality Assurance\nGame Developer",
+                'summary' => 'Konsentrasi keahlian di bidang rekayasa web, aplikasi mobile, UI/UX design, basis data, IoT Smart Home, dan gim interaktif.',
+                'description' => 'Program keahlian PPLG SMK Plus Al-Hikam membekali santri dengan keterampilan pemrograman web, aplikasi mobile, desain UI/UX, serta pelatihan kompetensi berkala dan praktik kerja lapangan berbasis industri teknologi.',
+                'career_prospects' => "Full-Stack Web Developer\nMobile Application Developer\nUI/UX Designer\nIoT & Smart Home Technician\nGame Developer",
                 'image_path' => '/images/dummy/major-pplg.svg',
                 'is_featured' => true,
                 'sort_order' => 1,
             ],
+            [
+                'name' => 'Manajemen Perkantoran & Layanan Bisnis',
+                'code' => 'MPLB',
+                'slug' => 'mplb',
+                'summary' => 'Konsentrasi keahlian administrasi perkantoran modern, tata kelola arsip digital, layanan pelanggan, dan manajemen bisnis.',
+                'description' => 'Program keahlian MPLB mempersiapkan santri menjadi tenaga administrasi profesional yang terampil mengoperasikan sistem perkantoran digital, korespondensi bisnis, dan pelayanan prima.',
+                'career_prospects' => "Staf Administrasi Perkantoran\nSekretaris & Asisten Eksekutif\nCustomer Service & Front Office\nArsiparis Digital\nWirausaha Jasa Bisnis",
+                'image_path' => '/images/dummy/activity-1.svg',
+                'is_featured' => false,
+                'sort_order' => 2,
+            ],
+            [
+                'name' => 'Agribisnis Ternak',
+                'code' => 'AT',
+                'slug' => 'agribisnis-ternak',
+                'summary' => 'Konsentrasi keahlian budidaya ternak unggas dan ruminansia, manajemen pakan, kesehatan hewan, serta wirausaha agribisnis.',
+                'description' => 'Program keahlian Agribisnis Ternak membekali santri dengan praktik langsung pengelolaan peternakan modern, pengendalian mutu pakan dan kandang, serta kemandirian ekonomi berbasis agribisnis.',
+                'career_prospects' => "Teknisi Budidaya Peternakan\nManajer Kandang & Pakan\nPengusaha Agribisnis Ternak\nPenyuluh & Quality Control Ternak",
+                'image_path' => '/images/dummy/news-1.svg',
+                'is_featured' => false,
+                'sort_order' => 3,
+            ],
         ];
 
-        Major::query()->whereNotIn('slug', ['pplg'])->delete();
+        Major::query()->whereNotIn('slug', ['pplg', 'mplb', 'agribisnis-ternak'])->delete();
 
         foreach ($majors as $major) {
             Major::query()->updateOrCreate(['slug' => $major['slug']], $major);
         }
 
-        ActivityPhoto::query()->where('title', 'Pelatihan Jaringan Fiber Optik & Mikrotik')->delete();
+        ActivityPhoto::query()->whereIn('title', [
+            'Bootcamp Pemrograman Web Laravel Kelas XI PPLG',
+            'Kunjungan Industri ke Software House Nasional',
+            'Pelatihan Jaringan Fiber Optik & Mikrotik',
+            'Workshop UI/UX & Pengembangan Gim Edukasi',
+            'Pekan Kreativitas & Expo Karya Siswa',
+        ])->delete();
 
         $photos = [
             [
-                'title' => 'Bootcamp Pemrograman Web Laravel Kelas XI PPLG',
-                'category' => 'Akademik',
+                'title' => 'Tahfidz Al-Qur\'an & Setoran Hafalan',
+                'category' => 'Keasramaan',
                 'activity_date' => '2026-10-14',
-                'description' => 'Siswa PPLG mengikuti sesi coding intensif membangun aplikasi manajemen sekolah bersama mentor industri.',
+                'description' => 'Program Wajib Mondok dengan metode pembelajaran hafalan Al-Qur\'an terarah dan efektif (Buku 9 Cara Cepat Menghafal Al-Qur\'an).',
                 'image_path' => '/images/dummy/activity-1.svg',
             ],
             [
-                'title' => 'Kunjungan Industri ke Software House Nasional',
-                'category' => 'Praktik Industri',
+                'title' => 'Pembelajaran Kitab Kuning & Majelis Simaan',
+                'category' => 'Keasramaan',
                 'activity_date' => '2026-09-22',
-                'description' => 'Pengenalan alur kerja tim engineering, version control, dan agile sprint di perusahaan mitra.',
+                'description' => 'Kajian Nahwu Shorof, Fiqih, Tauhid, serta Majelis Simaan Al-Qur\'an rutin di lingkungan Pondok Pesantren Al-Hikamussalafiyyah.',
+                'image_path' => '/images/dummy/news-1.svg',
+            ],
+            [
+                'title' => 'Sidang Laporan PKL, Fiber Optik & IoT Smart Home',
+                'category' => 'Praktik Industri',
+                'activity_date' => '2026-10-28',
+                'description' => 'Presentasi laporan Praktik Kerja Lapangan dan praktik kompetensi kejuruan teknologi bersama pembimbing.',
                 'image_path' => '/images/dummy/major-pplg.svg',
             ],
             [
-                'title' => 'Workshop UI/UX & Pengembangan Gim Edukasi',
-                'category' => 'Praktik Industri',
-                'activity_date' => '2026-08-19',
-                'description' => 'Praktikum merancang antarmuka aplikasi dan prototipe gim interaktif oleh siswa kelas X dan XI PPLG.',
-                'image_path' => '/images/dummy/activity-1.svg',
-            ],
-            [
-                'title' => 'Pekan Kreativitas & Expo Karya Siswa',
-                'category' => 'Ekstrakurikuler',
+                'title' => 'Praktikum Agribisnis Ternak & Ekstrakurikuler Pramuka',
+                'category' => 'Kejuruan & Ekskul',
                 'activity_date' => '2026-11-05',
-                'description' => 'Pameran aplikasi web, gim edukasi, dan karya digital siswa PPLG hasil proyek akhir semester.',
+                'description' => 'Kegiatan praktik langsung peternakan serta pembinaan karakter kedisiplinan melalui ekstrakurikuler Pramuka.',
                 'image_path' => '/images/dummy/achievement-1.svg',
             ],
         ];
@@ -99,35 +130,67 @@ class SchoolDummySeeder extends Seeder
             ActivityPhoto::query()->updateOrCreate(['title' => $photo['title']], $photo);
         }
 
-        Achievement::query()->where('title', 'LKS IT Network Systems Administration')->delete();
+        Achievement::query()->whereIn('title', [
+            'Lomba Kompetensi Siswa (LKS) Web Technologies',
+            'Kompetisi Aplikasi Mobile Inovatif Pelajar',
+            'LKS IT Network Systems Administration',
+            'Hackathon Gim Edukasi Islami Pelajar',
+        ])->delete();
 
         $achievements = [
             [
-                'title' => 'Lomba Kompetensi Siswa (LKS) Web Technologies',
+                'title' => 'Olimpiade PAI Nasional (OPLAIN)',
                 'rank' => 'Juara 1',
-                'level' => 'Provinsi',
-                'year' => 2026,
-                'recipient' => 'Ahmad Fauzan (XII PPLG)',
-                'description' => 'Meraih peringkat pertama bidang Web Technologies tingkat Provinsi Jawa Timur.',
+                'level' => 'Nasional',
+                'year' => 2025,
+                'recipient' => 'Santri SMK Plus Al-Hikam',
+                'description' => 'Meraih peringkat pertama pada ajang Olimpiade Pendidikan Agama Islam tingkat Nasional.',
                 'image_path' => '/images/dummy/achievement-1.svg',
             ],
             [
-                'title' => 'Kompetisi Aplikasi Mobile Inovatif Pelajar',
-                'rank' => 'Juara 2',
+                'title' => 'Indonesian Student Achievement Olympiad',
+                'rank' => 'Medali Emas & Perak',
                 'level' => 'Nasional',
                 'year' => 2025,
-                'recipient' => 'Tim Dev Al Hikam (PPLG)',
-                'description' => 'Mengembangkan aplikasi manajemen bank sampah sekolah berbasis Android dan web.',
+                'recipient' => 'Tim Olimpiade SMK Plus Al-Hikam',
+                'description' => 'Meraih Medali Emas dan Medali Perak pada ajang Indonesian Student Achievement Olympiad tingkat Nasional.',
+                'image_path' => '/images/dummy/achievement-1.svg',
+            ],
+            [
+                'title' => 'Lomba Menulis Sastra Tingkat Nasional',
+                'rank' => 'Juara 1',
+                'level' => 'Nasional',
+                'year' => 2025,
+                'recipient' => 'Santri SMK Plus Al-Hikam',
+                'description' => 'Meraih Juara 1 kategori karya sastra pelajar tingkat Nasional.',
+                'image_path' => '/images/dummy/news-1.svg',
+            ],
+            [
+                'title' => 'Lomba UI/UX Design PT. Telkom Indonesia',
+                'rank' => 'Delegasi & Prestasi Kejuruan',
+                'level' => 'Provinsi',
+                'year' => 2025,
+                'recipient' => 'Siswa Konsentrasi PPLG',
+                'description' => 'Berpartisipasi aktif dan mengukir prestasi pada kompetisi desain antarmuka UI/UX di PT. Telkom Indonesia.',
                 'image_path' => '/images/dummy/major-pplg.svg',
             ],
             [
-                'title' => 'Hackathon Gim Edukasi Islami Pelajar',
-                'rank' => 'Juara 1',
+                'title' => 'Paduan Suara & Badminton O2SN',
+                'rank' => 'Juara 2 & Juara 3',
                 'level' => 'Kabupaten/Kota',
-                'year' => 2026,
-                'recipient' => 'Rizky Pratama & Tim (XI PPLG)',
-                'description' => 'Meraih juara pertama lewat karya gim edukasi interaktif berbasis web dan mobile.',
-                'image_path' => '/images/dummy/major-pplg.svg',
+                'year' => 2025,
+                'recipient' => 'Kontingen Kab. Sumedang',
+                'description' => 'Meraih Juara 2 Paduan Suara dan Juara 3 Badminton O2SN tingkat Kabupaten Sumedang.',
+                'image_path' => '/images/dummy/activity-1.svg',
+            ],
+            [
+                'title' => 'MSQ Tingkat Kecamatan Tanjungkerta',
+                'rank' => 'Juara 2',
+                'level' => 'Kabupaten/Kota',
+                'year' => 2025,
+                'recipient' => 'Tim MSQ SMK Plus Al-Hikam',
+                'description' => 'Meraih Juara 2 Musabaqah Syarhil Qur\'an (MSQ) tingkat Kecamatan Tanjungkerta.',
+                'image_path' => '/images/dummy/achievement-1.svg',
             ],
         ];
 
@@ -138,46 +201,52 @@ class SchoolDummySeeder extends Seeder
             );
         }
 
+        NewsPost::query()->whereIn('slug', [
+            'ppdb-tahun-ajaran-2027-2028-dibuka',
+            'siswa-pplg-raih-juara-1-lks-web-technologies',
+            'workshop-industry-readiness-software-engineering',
+        ])->delete();
+
         $posts = [
             [
-                'title' => 'Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028 Dibuka',
-                'slug' => 'ppdb-tahun-ajaran-2027-2028-dibuka',
+                'title' => 'SPMB Tahun Ajaran 2027-2028 SMK Plus Al-Hikam Resmi Dibuka',
+                'slug' => 'spmb-tahun-ajaran-2027-2028-resmi-dibuka',
                 'type' => 'announcement',
-                'excerpt' => 'Pendaftaran siswa baru SMK AL HIKAM untuk program keahlian unggulan PPLG resmi dibuka melalui jalur prestasi dan reguler.',
-                'content' => "SMK AL HIKAM resmi membuka Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028.\n\nCalon peserta didik akan dibina secara fokus pada program keahlian unggulan Pengembangan Perangkat Lunak dan Gim (PPLG) yang memadukan praktik industri dan karakter islami.\n\nInformasi jadwal seleksi dan persyaratan berkas dapat diakses melalui sekretariat sekolah atau kanal resmi kami.",
+                'excerpt' => 'Sistem Penerimaan Murid Baru (SPMB) Tahun Ajaran 2027-2028 dibuka dalam 3 gelombang untuk konsentrasi keahlian PPLG, MPLB, dan Agribisnis Ternak.',
+                'content' => "SMK Plus Al-Hikam (Terakreditasi \"B\" • NPSN 69955220) membuka Sistem Penerimaan Murid Baru (SPMB) Tahun Ajaran 2027-2028.\n\nJadwal Pendaftaran & Tes Seleksi:\n- Gelombang 1: 01 November 2026 s.d. 31 Januari 2027 (Tes Seleksi: 01 Februari 2027, 08.00 WIB s.d. selesai)\n- Gelombang 2: 02 Februari 2027 s.d. 28 April 2027 (Tes Seleksi: 28 April 2027, 08.00 WIB s.d. selesai)\n- Gelombang 3: 29 April 2027 s.d. 01 Juni 2027 (Tes Seleksi: 01 Juni 2027, 08.00 WIB s.d. selesai)\n\nSyarat Pendaftaran (Fotocopy berkas masing-masing 2 lembar): Mengisi formulir pendaftaran (bit.ly/pendaftaran-smkalhikam), Fc. Akta Kelahiran, Fc. Kartu Keluarga, Fc. KTP Orang Tua, Fc. Ijazah dilegalisir, Fc. NISN, dan Fc. Rapor Semester Akhir dilegalisir.\n\nNarahubung: M Taufik H, S.Pd (+62 821 1787 2516) dan Amelisa (+62 813 1862 7177).",
                 'thumbnail_path' => '/images/dummy/news-1.svg',
                 'status' => 'published',
                 'published_at' => '2026-11-28 08:00:00',
             ],
             [
-                'title' => 'Siswa PPLG SMK AL HIKAM Raih Juara 1 LKS Web Technologies Provinsi',
-                'slug' => 'siswa-pplg-raih-juara-1-lks-web-technologies',
+                'title' => 'Program Wajib Mondok & Tahfidz Al-Qur\'an di PP. Al-Hikamussalafiyyah',
+                'slug' => 'program-wajib-mondok-dan-tahfidz-al-quran',
                 'type' => 'news',
-                'excerpt' => 'Prestasi membanggakan diraih oleh siswa kelas XII PPLG dalam ajang Lomba Kompetensi Siswa tingkat provinsi.',
-                'content' => "Alhamdulillah, delegasi jurusan PPLG SMK AL HIKAM berhasil meraih Juara 1 pada cabang lomba Web Technologies di ajang LKS tingkat provinsi.\n\nPenilaian meliputi perancangan antarmuka responsif, pengembangan REST API, keamanan aplikasi, serta ketepatan waktu pengerjaan studi kasus industri.",
-                'thumbnail_path' => '/images/dummy/achievement-1.svg',
+                'excerpt' => 'Seluruh siswa/i SMK Plus Al-Hikam menempati asrama Pondok Pesantren Al-Hikamussalafiyyah untuk pembinaan Tahfidz, Tahsin, Muroja\'ah, dan Kitab Kuning.',
+                'content' => "SMK Plus Al-Hikam mengintegrasikan pendidikan formal kejuruan dengan Program Wajib Mondok di Pondok Pesantren Al-Hikamussalafiyyah Sumedang.\n\nProgram unggulan kepesantrenan meliputi Tahfidz Al-Qur'an (didukung Buku 9 Cara Cepat Menghafal Al-Qur'an karya KH. Sa'dulloh, SQ.), Tahsin, Muroja'ah, Kitab Kuning, Khitobah, Simaan Al-Qur'an, Majelis Dzikir, Majelis Al Barzanji, dan Bahtsul Masail.",
+                'thumbnail_path' => '/images/dummy/activity-1.svg',
                 'status' => 'published',
                 'published_at' => '2026-11-20 10:30:00',
+            ],
+            [
+                'title' => 'Program Beasiswa Prestasi, Tahfidz & Afirmasi Pendidikan',
+                'slug' => 'program-beasiswa-prestasi-tahfidz-afirmasi',
+                'type' => 'announcement',
+                'excerpt' => 'Tersedia program beasiswa bagi calon murid berprestasi akademik, hafalan Al-Qur\'an, dan afirmasi pendidikan.',
+                'content' => "Sebagai bentuk komitmen mencetak generasi Qur'ani yang terampil berkarya, SMK Plus Al-Hikam menyediakan 3 jalur beasiswa:\n1. Beasiswa Prestasi Akademik\n2. Beasiswa Tahfidz Al-Qur'an\n3. Beasiswa Afirmasi Pendidikan\n\nInformasi ketentuan beasiswa dapat dikonsultasikan langsung di Kantor SMK Plus Al-Hikam (Komplek 2 PP. Al-Hikamussalafiyyah) setiap hari pukul 08.00–16.00 WIB.",
+                'thumbnail_path' => '/images/dummy/achievement-1.svg',
+                'status' => 'published',
+                'published_at' => '2026-11-18 09:00:00',
             ],
             [
                 'title' => 'Jadwal Pelaksanaan Ujian Berbasis Komputer (CBT) Semester Ganjil',
                 'slug' => 'jadwal-ujian-cbt-semester-ganjil',
                 'type' => 'announcement',
                 'excerpt' => 'Seluruh siswa diharapkan memastikan akun portal ujian CBT aktif sebelum pelaksanaan penilaian akhir semester.',
-                'content' => "Penilaian Akhir Semester Ganjil akan dilaksanakan menggunakan platform Ujian CBT SMK AL HIKAM.\n\nSiswa diimbau melakukan uji coba login terlebih dahulu melalui portal https://ujiancbt.smk-alhikam.me sesuai jadwal masing-masing kelas.",
+                'content' => "Penilaian Akhir Semester Ganjil akan dilaksanakan menggunakan platform Ujian CBT SMK Plus Al-Hikam.\n\nSiswa diimbau melakukan uji coba login terlebih dahulu melalui portal https://ujiancbt.smk-alhikam.me sesuai jadwal masing-masing kelas.",
                 'thumbnail_path' => '/images/dummy/news-1.svg',
                 'status' => 'published',
                 'published_at' => '2026-11-15 07:30:00',
-            ],
-            [
-                'title' => 'Workshop Industry Readiness Bersama Praktisi Software Engineering',
-                'slug' => 'workshop-industry-readiness-software-engineering',
-                'type' => 'news',
-                'excerpt' => 'Membekali siswa kelas XI dan XII dengan praktik Git workflow, code review, dan kesiapan magang industri.',
-                'content' => "Siswa jurusan PPLG SMK AL HIKAM mengikuti Workshop Industry Readiness bersama praktisi teknologi.\n\nKegiatan ini bertujuan menjembatani kurikulum sekolah dengan kebutuhan nyata dunia usaha dan dunia industri (DUDI).",
-                'thumbnail_path' => '/images/dummy/activity-1.svg',
-                'status' => 'published',
-                'published_at' => '2026-11-02 13:00:00',
             ],
             [
                 'title' => 'Rencana Kalender Akademik Semester Genap (Draf Internal)',
@@ -195,38 +264,77 @@ class SchoolDummySeeder extends Seeder
             NewsPost::query()->updateOrCreate(['slug' => $post['slug']], $post);
         }
 
+        Teacher::query()->whereIn('name', [
+            'Drs. H. Abdullah Karim, M.Pd.',
+            'Rizki Ramadhan, S.Kom., M.T.',
+            'Siti Nurhaliza, S.T.',
+            'Fajar Nugroho, S.Sn.',
+        ])->delete();
+
         $teachers = [
             [
-                'name' => 'Drs. H. Abdullah Karim, M.Pd.',
-                'position' => 'Kepala Sekolah',
-                'subject' => 'Manajemen Pendidikan & Kepemimpinan',
-                'bio' => 'Memimpin pengembangan kurikulum vokasi berbasis karakter dan kemitraan industri sejak 2018.',
+                'name' => 'KH. Muhammad Aliyuddin',
+                'position' => 'Sesepuh Pesantren',
+                'subject' => 'Pondok Pesantren Al-Hikamussalafiyyah',
+                'bio' => 'Sesepuh Pondok Pesantren Al-Hikamussalafiyyah yang membimbing nilai keislaman dan karakter santri.',
                 'photo_path' => '/images/dummy/teacher-1.svg',
                 'sort_order' => 1,
             ],
             [
-                'name' => 'Rizki Ramadhan, S.Kom., M.T.',
-                'position' => 'Ketua Kompetensi Keahlian PPLG',
-                'subject' => 'Pemrograman Web & Arsitektur Perangkat Lunak',
-                'bio' => 'Praktisi rekayasa perangkat lunak dan pembimbing tim LKS Web Technologies SMK AL HIKAM.',
+                'name' => 'KH. Sa\'dulloh, SQ.',
+                'position' => 'Pimpinan Pesantren',
+                'subject' => 'Tahfidz Al-Qur\'an (Metode 9 Cara Cepat)',
+                'bio' => 'Pimpinan Pondok Pesantren Al-Hikamussalafiyyah sekaligus penulis Buku 9 Cara Cepat Menghafal Al-Qur\'an.',
                 'photo_path' => '/images/dummy/teacher-1.svg',
                 'sort_order' => 2,
             ],
             [
-                'name' => 'Siti Nurhaliza, S.T.',
-                'position' => 'Guru Produktif PPLG',
-                'subject' => 'Basis Data, Cloud & Keamanan Aplikasi',
-                'bio' => 'Pembimbing praktikum backend, pengelolaan basis data, dan deployment aplikasi web siswa PPLG.',
+                'name' => 'M Ali Nurdin, S.Psi.I., M.Pd',
+                'position' => 'Kepala Sekolah',
+                'subject' => 'Manajemen Pendidikan & Kepemimpinan',
+                'bio' => 'Kepala SMK Plus Al-Hikam yang mengarahkan integrasi pendidikan vokasi dan kepesantrenan.',
                 'photo_path' => '/images/dummy/teacher-1.svg',
                 'sort_order' => 3,
             ],
             [
-                'name' => 'Fajar Nugroho, S.Sn.',
-                'position' => 'Guru Produktif PPLG',
-                'subject' => 'Desain UI/UX & Pengembangan Gim',
-                'bio' => 'Mengajar prinsip desain antarmuka aplikasi, aset visual, dan pengembangan gim edukasi interaktif.',
+                'name' => 'Irfan Tuhaebi, S.E',
+                'position' => 'Wk. Bid. Kurikulum',
+                'subject' => 'Pengembangan Kurikulum Kejuruan',
+                'bio' => 'Mengelola penyelarasan kurikulum nasional dan kurikulum kepesantrenan di SMK Plus Al-Hikam.',
                 'photo_path' => '/images/dummy/teacher-1.svg',
                 'sort_order' => 4,
+            ],
+            [
+                'name' => 'Sarif Hidayatulloh, S.Pd.I',
+                'position' => 'Wk. Bid. Hubin',
+                'subject' => 'Hubungan Industri & PKL',
+                'bio' => 'Membina kemitraan dunia usaha/industri dan pelaksanaan Praktik Kerja Lapangan (PKL) siswa.',
+                'photo_path' => '/images/dummy/teacher-1.svg',
+                'sort_order' => 5,
+            ],
+            [
+                'name' => 'Abdul Haris Herdiana, S.Pd.',
+                'position' => 'Kepala Jurusan',
+                'subject' => 'Konsentrasi Keahlian',
+                'bio' => 'Membimbing pengembangan kompetensi kejuruan dan kesiapan kerja lulusan.',
+                'photo_path' => '/images/dummy/teacher-1.svg',
+                'sort_order' => 6,
+            ],
+            [
+                'name' => 'M Taufik Hidayah, S.Pd.',
+                'position' => 'Kepala Tata Usaha & Panitia SPMB',
+                'subject' => 'Administrasi & Layanan SPMB',
+                'bio' => 'Koordinator tata usaha dan narahubung resmi Sistem Penerimaan Murid Baru (SPMB).',
+                'photo_path' => '/images/dummy/teacher-1.svg',
+                'sort_order' => 7,
+            ],
+            [
+                'name' => 'M Basry Gaffar, S.Kom',
+                'position' => 'Tenaga Pendidik Produktif',
+                'subject' => 'Pengembangan Perangkat Lunak & GIM',
+                'bio' => 'Pengajar kejuruan bidang rekayasa perangkat lunak dan teknologi informasi.',
+                'photo_path' => '/images/dummy/teacher-1.svg',
+                'sort_order' => 8,
             ],
         ];
 

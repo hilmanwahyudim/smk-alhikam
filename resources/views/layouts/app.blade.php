@@ -2,9 +2,9 @@
     $schoolSetting = $schoolSetting ?? \App\Models\SchoolSetting::current();
     $navLinks = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => 'Profil & PPLG', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
+        ['label' => 'Profil & Jurusan', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
         ['label' => 'Prestasi & Galeri', 'href' => route('showcase.index'), 'active' => request()->routeIs('showcase.index')],
-        ['label' => 'Berita & Info PPDB', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
+        ['label' => 'Berita & Info SPMB', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
         ['label' => 'Guru', 'href' => route('teachers.index'), 'active' => request()->routeIs('teachers.index')],
     ];
 @endphp
@@ -28,7 +28,7 @@
                 </span>
                 @if ($schoolSetting->founded_year)
                     <span class="hidden sm:inline text-emerald-700">|</span>
-                    <span class="hidden sm:inline text-emerald-200/75">Sekolah Menengah Kejuruan &bull; Est. {{ $schoolSetting->founded_year }}</span>
+                    <span class="hidden sm:inline text-emerald-200/75">Terakreditasi &ldquo;B&rdquo; &bull; NPSN 69955220</span>
                 @endif
             </div>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -74,7 +74,7 @@
                         {{ $schoolSetting->name }}
                     </span>
                     <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-                        Akhlak Mulia &bull; Vokasi PPLG
+                        Panji Tekno Karya &bull; Terakreditasi &ldquo;B&rdquo;
                     </span>
                 </div>
             </a>
@@ -89,10 +89,10 @@
                     </a>
                 @endforeach
                 <a
-                    href="{{ route('home') }}#ppdb"
+                    href="{{ route('home') }}#spmb"
                     class="ml-2 inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-2 text-sm font-bold text-white shadow-sm shadow-emerald-900/15 transition hover:brightness-110"
                 >
-                    Info PPDB
+                    Info SPMB
                 </a>
             </nav>
 
@@ -124,10 +124,10 @@
                     </a>
                 @endforeach
                 <a
-                    href="{{ route('home') }}#ppdb"
+                    href="{{ route('home') }}#spmb"
                     class="mt-1 rounded-lg bg-gradient-to-r from-emerald-700 to-teal-700 px-3 py-2.5 text-center text-sm font-bold text-white"
                 >
-                    Info PPDB &amp; Pendaftaran
+                    Info SPMB &amp; Pendaftaran
                 </a>
             </nav>
         </div>
@@ -159,7 +159,7 @@
                 <h3 class="text-xs font-mono uppercase tracking-widest text-amber-300">Navigasi &amp; Portal</h3>
                 <ul class="mt-4 space-y-2 text-sm text-emerald-100/75">
                     <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
-                    <li><a href="{{ route('profile') }}" class="hover:text-white transition">Profil &amp; Jurusan PPLG</a></li>
+                    <li><a href="{{ route('profile') }}" class="hover:text-white transition">Profil &amp; Konsentrasi Keahlian</a></li>
                     <li><a href="{{ route('showcase.index') }}" class="hover:text-white transition">Prestasi &amp; Galeri</a></li>
                     <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita &amp; Pengumuman</a></li>
                     <li><a href="{{ $schoolSetting->cbt_url }}" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">Portal Ujian CBT</a></li>

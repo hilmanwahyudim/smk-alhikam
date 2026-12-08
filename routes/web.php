@@ -29,6 +29,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/password', [AuthController::class, 'showPasswordForm'])->name('password.edit');
+        Route::put('/password', [AuthController::class, 'updatePassword'])->name('password.update');
         Route::get('/', DashboardController::class)->name('dashboard');
 
         Route::get('/settings', [AdminSchoolSettingController::class, 'edit'])->name('settings.edit');

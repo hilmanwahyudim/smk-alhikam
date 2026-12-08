@@ -8,6 +8,7 @@
         ['label' => 'Prestasi', 'href' => Route::has('admin.achievements.index') ? route('admin.achievements.index') : '#', 'active' => request()->routeIs('admin.achievements.*')],
         ['label' => 'Berita & Pengumuman', 'href' => Route::has('admin.news.index') ? route('admin.news.index') : '#', 'active' => request()->routeIs('admin.news.*')],
         ['label' => 'Profil Guru', 'href' => Route::has('admin.teachers.index') ? route('admin.teachers.index') : '#', 'active' => request()->routeIs('admin.teachers.*')],
+        ['label' => 'Ubah Kata Sandi', 'href' => Route::has('admin.password.edit') ? route('admin.password.edit') : '#', 'active' => request()->routeIs('admin.password.*')],
     ];
 @endphp
 <!DOCTYPE html>

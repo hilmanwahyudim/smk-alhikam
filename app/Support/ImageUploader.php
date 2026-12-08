@@ -35,11 +35,21 @@ class ImageUploader
      */
     public static function delete(?string $path): void
     {
-        if (! $path || ! str_starts_with($path, '/uploads/')) {
+        if (! $path || ! str_starts_with($path, '/uploads/') || str_contains($path, '..')) {
             return;
         }
 
-        $fullPath = public_path(ltrim($path, '/'));
+        $uploadsRoot = realpath(public_path('uploads'));
+        $fullPath = realpath(public_path(ltrim($path, '/')));
+
+        if (! $uploadsRoot || ! $fullPath) {
+            return;
+        }
+
+        $normalizedRoot = rtrim($uploadsRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        if (! str_starts_with($fullPath, $normalizedRoot)) {
+            return;
+        }
 
         if (File::isFile($fullPath)) {
             File::delete($fullPath);

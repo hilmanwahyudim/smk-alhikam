@@ -47,4 +47,41 @@ class AdminAuthAndDashboardTest extends TestCase
         $this->post('/admin/logout')->assertRedirect('/admin/login');
         $this->get('/admin')->assertRedirect('/admin/login');
     }
+
+    public function test_admin_can_change_password_and_security_headers_are_present(): void
+    {
+        $this->seed();
+        $user = User::where('email', 'admin@smk-alhikam.me')->firstOrFail();
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+        $this->get('/admin/password')->assertRedirect('/admin/login');
+
+        $this->actingAs($user)
+            ->put('/admin/password', [
+                'current_password' => 'wrong-current',
+                'password' => 'NewSecret123',
+                'password_confirmation' => 'NewSecret123',
+            ])
+            ->assertSessionHasErrors('current_password');
+
+        $this->actingAs($user)
+            ->put('/admin/password', [
+                'current_password' => 'password',
+                'password' => 'NewSecret123',
+                'password_confirmation' => 'NewSecret123',
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->post('/admin/logout')->assertRedirect('/admin/login');
+
+        $this->post('/admin/login', [
+            'email' => $user->email,
+            'password' => 'NewSecret123',
+        ])->assertRedirect('/admin');
+    }
 }

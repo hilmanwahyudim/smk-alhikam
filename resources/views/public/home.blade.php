@@ -130,147 +130,150 @@
         </div>
     </section>
 
-    <!-- Berita & Pengumuman Terbaru (Prioritas Atas) -->
-    <section class="border-b border-emerald-900/10 bg-white py-12">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Pusat Informasi</span>
-                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Berita &amp; Pengumuman</h2>
+    <!-- 5 Keunggulan SMK PLUS AL-HIKAM -->
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Keunggulan Sekolah</span>
+            <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">5 Pilar Keunggulan {{ $schoolSetting->name }}</h2>
+        </div>
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            @foreach ([
+                ['01', 'Tahfidz Al-Qur\'an', 'Pembelajaran hafalan terarah dengan Buku 9 Cara Cepat Menghafal Al-Qur\'an.'],
+                ['02', 'Lingkungan Pesantren', 'Program Wajib Mondok di asrama Pondok Pesantren Al-Hikamussalafiyyah.'],
+                ['03', 'Ilmu Dunia & Akhirat', 'Keseimbangan penguasaan kompetensi vokasi modern dan ilmu agama Islam.'],
+                ['04', 'Kejuruan Kompetensi', '3 konsentrasi keahlian: PPLG, MPLB, dan Agribisnis Ternak.'],
+                ['05', 'Pelatihan Berkala', 'Pembekalan kompetensi industri, PKL, dan pelatihan keahlian rutin.'],
+            ] as [$num, $title, $desc])
+                <div class="school-card school-card-hover rounded-2xl p-5">
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 font-bold text-sm text-emerald-800">{{ $num }}</span>
+                    <h3 class="mt-3 text-base font-bold text-slate-900">{{ $title }}</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{{ $desc }}</p>
                 </div>
-                <a href="{{ route('news.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
-                    Semua Berita &rarr;
-                </a>
-            </div>
-
-            <div class="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
-                @forelse ($newsPosts as $post)
-                    <article class="school-card school-card-hover rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $post->type === 'announcement' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
-                                    {{ $post->type === 'announcement' ? 'Pengumuman' : 'Berita' }}
-                                </span>
-                                @if ($post->published_at)
-                                    <span class="font-mono text-slate-500">{{ $post->published_at->translatedFormat('d M Y') }}</span>
-                                @endif
-                            </div>
-                            <h3 class="mt-3 text-lg font-bold text-slate-900">
-                                <a href="{{ route('news.show', $post->slug) }}" class="hover:text-emerald-800 transition">
-                                    {{ $post->title }}
-                                </a>
-                            </h3>
-                            <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $post->excerpt }}</p>
-                        </div>
-                        <a
-                            href="{{ route('news.show', $post->slug) }}"
-                            class="mt-5 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-900"
-                        >
-                            Baca selengkapnya &rarr;
-                        </a>
-                    </article>
-                @empty
-                    <p class="text-sm text-slate-500">Belum ada berita terbit.</p>
-                @endforelse
-            </div>
+            @endforeach
         </div>
     </section>
 
-    <!-- Informasi Untuk + 5 Keunggulan -->
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div>
-            <div class="rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-800 px-5 py-3 text-center shadow-sm">
-                <h2 class="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
-                    Informasi Untuk
-                </h2>
-            </div>
-
-            @php
-                $audienceLinks = [
-                    [
-                        'label' => 'Calon Murid (SPMB 2027-2028)',
-                        'sub' => 'Jadwal Gelombang 1–3, syarat berkas & link daftar',
-                        'href' => '#spmb',
-                        'external' => false,
-                    ],
-                    [
-                        'label' => 'Orang Tua / Wali Santri',
-                        'sub' => 'Data & fakta, visi-misi, Program Wajib Mondok',
-                        'href' => route('profile'),
-                        'external' => false,
-                    ],
-                    [
-                        'label' => 'Siswa Aktif — Portal Ujian CBT',
-                        'sub' => 'Akses langsung ujian berbasis komputer',
-                        'href' => $schoolSetting->cbt_url,
-                        'external' => true,
-                    ],
-                    [
-                        'label' => 'Siswa Aktif — Portal E-Learning',
-                        'sub' => 'Materi pelajaran, tugas & pembelajaran digital',
-                        'href' => $schoolSetting->elearning_url,
-                        'external' => true,
-                    ],
-                    [
-                        'label' => 'Prestasi & Galeri Kegiatan',
-                        'sub' => 'OPLAIN, ISAO Nasional, PKL, Tahfidz & Kitab Kuning',
-                        'href' => route('showcase.index'),
-                        'external' => false,
-                    ],
-                    [
-                        'label' => 'Pimpinan, Ustadz & Tenaga Pendidik',
-                        'sub' => 'Pengasuh pesantren & jajaran guru kejuruan',
-                        'href' => route('teachers.index'),
-                        'external' => false,
-                    ],
-                ];
-            @endphp
-
-            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($audienceLinks as $item)
-                    <a
-                        href="{{ $item['href'] }}"
-                        @if ($item['external']) target="_blank" rel="noopener noreferrer" @endif
-                        class="school-card school-card-hover group flex items-center gap-3.5 rounded-xl px-4 py-3.5"
-                    >
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-700 group-hover:text-white">
-                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </span>
-                        <div class="min-w-0 flex-1 border-l border-emerald-100 pl-3.5">
-                            <p class="truncate text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
-                                {{ $item['label'] }}
-                            </p>
-                            <p class="truncate text-xs text-slate-500">
-                                {{ $item['sub'] }}
-                            </p>
+    <!-- Berita & Pengumuman (2/3) + Informasi Untuk (1/3) -->
+    <section class="border-t border-emerald-900/10 bg-white py-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <!-- Kiri (2/3): Berita & Pengumuman -->
+                <div class="min-w-0 lg:col-span-8">
+                    <div class="flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Pusat Informasi</span>
+                            <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">Berita &amp; Pengumuman</h2>
                         </div>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-
-        <!-- 5 Keunggulan SMK PLUS AL-HIKAM -->
-        <div class="mt-12">
-            <div class="text-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Keunggulan Sekolah</span>
-                <h2 class="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">5 Pilar Keunggulan {{ $schoolSetting->name }}</h2>
-            </div>
-            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                @foreach ([
-                    ['01', 'Tahfidz Al-Qur\'an', 'Pembelajaran hafalan terarah dengan Buku 9 Cara Cepat Menghafal Al-Qur\'an.'],
-                    ['02', 'Lingkungan Pesantren', 'Program Wajib Mondok di asrama Pondok Pesantren Al-Hikamussalafiyyah.'],
-                    ['03', 'Ilmu Dunia & Akhirat', 'Keseimbangan penguasaan kompetensi vokasi modern dan ilmu agama Islam.'],
-                    ['04', 'Kejuruan Kompetensi', '3 konsentrasi keahlian: PPLG, MPLB, dan Agribisnis Ternak.'],
-                    ['05', 'Pelatihan Berkala', 'Pembekalan kompetensi industri, PKL, dan pelatihan keahlian rutin.'],
-                ] as [$num, $title, $desc])
-                    <div class="school-card school-card-hover rounded-2xl p-5">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 font-bold text-sm text-emerald-800">{{ $num }}</span>
-                        <h3 class="mt-3 text-base font-bold text-slate-900">{{ $title }}</h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{{ $desc }}</p>
+                        <a href="{{ route('news.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
+                            Semua Berita &rarr;
+                        </a>
                     </div>
-                @endforeach
+
+                    <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        @forelse ($newsPosts as $post)
+                            <article class="school-card school-card-hover rounded-2xl p-5 flex flex-col justify-between {{ $loop->first ? 'sm:col-span-2' : '' }}">
+                                <div>
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $post->type === 'announcement' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
+                                            {{ $post->type === 'announcement' ? 'Pengumuman' : 'Berita' }}
+                                        </span>
+                                        @if ($post->published_at)
+                                            <span class="font-mono text-slate-500">{{ $post->published_at->translatedFormat('d M Y') }}</span>
+                                        @endif
+                                    </div>
+                                    <h3 class="mt-3 text-base font-bold text-slate-900 sm:text-lg">
+                                        <a href="{{ route('news.show', $post->slug) }}" class="hover:text-emerald-800 transition">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $post->excerpt }}</p>
+                                </div>
+                                <a
+                                    href="{{ route('news.show', $post->slug) }}"
+                                    class="mt-4 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-900"
+                                >
+                                    Baca selengkapnya &rarr;
+                                </a>
+                            </article>
+                        @empty
+                            <p class="text-sm text-slate-500">Belum ada berita terbit.</p>
+                        @endforelse
+                    </div>
+                </div>
+
+                <!-- Kanan (1/3): Informasi Untuk -->
+                <div class="min-w-0 lg:col-span-4">
+                    <div class="rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-800 px-5 py-3 text-center shadow-sm">
+                        <h2 class="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+                            Informasi Untuk
+                        </h2>
+                    </div>
+
+                    @php
+                        $audienceLinks = [
+                            [
+                                'label' => 'Calon Murid (SPMB 2027-2028)',
+                                'sub' => 'Jadwal Gelombang 1–3 & syarat berkas',
+                                'href' => '#spmb',
+                                'external' => false,
+                            ],
+                            [
+                                'label' => 'Orang Tua / Wali Santri',
+                                'sub' => 'Data & fakta, visi-misi, Wajib Mondok',
+                                'href' => route('profile'),
+                                'external' => false,
+                            ],
+                            [
+                                'label' => 'Siswa Aktif — Portal Ujian CBT',
+                                'sub' => 'Akses langsung ujian berbasis komputer',
+                                'href' => $schoolSetting->cbt_url,
+                                'external' => true,
+                            ],
+                            [
+                                'label' => 'Siswa Aktif — Portal E-Learning',
+                                'sub' => 'Materi pelajaran & pembelajaran digital',
+                                'href' => $schoolSetting->elearning_url,
+                                'external' => true,
+                            ],
+                            [
+                                'label' => 'Prestasi & Galeri Kegiatan',
+                                'sub' => 'OPLAIN, ISAO Nasional, PKL & Tahfidz',
+                                'href' => route('showcase.index'),
+                                'external' => false,
+                            ],
+                            [
+                                'label' => 'Pimpinan, Ustadz & Guru',
+                                'sub' => 'Pengasuh pesantren & guru kejuruan',
+                                'href' => route('teachers.index'),
+                                'external' => false,
+                            ],
+                        ];
+                    @endphp
+
+                    <div class="mt-4 space-y-2.5">
+                        @foreach ($audienceLinks as $item)
+                            <a
+                                href="{{ $item['href'] }}"
+                                @if ($item['external']) target="_blank" rel="noopener noreferrer" @endif
+                                class="school-card school-card-hover group flex items-center gap-3 rounded-xl px-3.5 py-3"
+                            >
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-700 group-hover:text-white">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </span>
+                                <div class="min-w-0 flex-1 border-l border-emerald-100 pl-3">
+                                    <p class="truncate text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                                        {{ $item['label'] }}
+                                    </p>
+                                    <p class="truncate text-xs text-slate-500">
+                                        {{ $item['sub'] }}
+                                    </p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
             </div>
         </div>
     </section>

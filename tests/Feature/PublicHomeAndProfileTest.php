@@ -53,4 +53,42 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('MPLB')
             ->assertSee('Agribisnis Ternak');
     }
+
+    public function test_profile_and_footer_render_google_maps_embed_and_links(): void
+    {
+        $this->seed();
+        $setting = SchoolSetting::current();
+        $encodedAddress = rawurlencode(trim((string) $setting->address));
+        $expectedSearchUrl = 'https://www.google.com/maps/search/?api=1&query='.$encodedAddress;
+        $expectedEmbedUrl = 'https://maps.google.com/maps?q='.$encodedAddress.'&t=&z=15&ie=UTF8&iwloc=&output=embed';
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Lihat Peta di Google Maps')
+            ->assertSee($expectedSearchUrl);
+
+        $this->get('/profil')
+            ->assertOk()
+            ->assertSee('Lokasi Sekolah')
+            ->assertSee($setting->address)
+            ->assertSee('Buka di Google Maps')
+            ->assertSee('Lihat Peta di Google Maps')
+            ->assertSee($expectedSearchUrl)
+            ->assertSee($expectedEmbedUrl)
+            ->assertSee('loading="lazy"', false)
+            ->assertSee('referrerpolicy="no-referrer-when-downgrade"', false);
+    }
+
+    public function test_google_maps_section_and_footer_link_are_hidden_when_address_is_empty(): void
+    {
+        $this->seed();
+        $setting = SchoolSetting::current();
+        $setting->update(['address' => '']);
+
+        $this->get('/profil')
+            ->assertOk()
+            ->assertDontSee('Buka di Google Maps')
+            ->assertDontSee('Lihat Peta di Google Maps')
+            ->assertDontSee('maps.google.com/maps');
+    }
 }

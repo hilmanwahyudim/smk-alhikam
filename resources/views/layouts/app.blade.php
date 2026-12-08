@@ -1,5 +1,9 @@
 @php
     $schoolSetting = $schoolSetting ?? \App\Models\SchoolSetting::current();
+    $schoolAddress = trim((string) $schoolSetting->address);
+    $schoolMapsUrl = $schoolAddress !== ''
+        ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($schoolAddress)
+        : null;
     $navLinks = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => 'Profil', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
@@ -177,8 +181,22 @@
             <div>
                 <h3 class="text-xs font-mono uppercase tracking-widest text-amber-300">Kontak Sekolah</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-emerald-100/75">
-                    @if ($schoolSetting->address)
-                        <li>{{ $schoolSetting->address }}</li>
+                    @if ($schoolMapsUrl)
+                        <li class="space-y-1.5">
+                            <p>{{ $schoolAddress }}</p>
+                            <a
+                                href="{{ $schoolMapsUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 transition hover:text-amber-200 hover:underline"
+                            >
+                                <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Lihat Peta di Google Maps</span>
+                            </a>
+                        </li>
                     @endif
                     @if ($schoolSetting->phone)
                         <li>Telp: <span class="text-white">{{ $schoolSetting->phone }}</span></li>

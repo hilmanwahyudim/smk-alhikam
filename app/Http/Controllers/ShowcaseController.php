@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Achievement;
 use App\Models\ActivityPhoto;
 use App\Models\SchoolSetting;
+use App\Models\StudentWork;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -31,12 +32,19 @@ class ShowcaseController extends Controller
             ->orderByDesc('id')
             ->get();
 
+        $studentWorks = StudentWork::query()
+            ->with('major')
+            ->ordered()
+            ->limit(3)
+            ->get();
+
         return view('public.showcase', [
             'schoolSetting' => SchoolSetting::current(),
             'achievements' => $achievements,
             'levels' => $levels,
             'activeLevel' => $activeLevel,
             'photos' => $photos,
+            'studentWorks' => $studentWorks,
         ]);
     }
 }

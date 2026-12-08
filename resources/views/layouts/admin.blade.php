@@ -6,6 +6,7 @@
         ['label' => 'Jurusan', 'href' => Route::has('admin.majors.index') ? route('admin.majors.index') : '#', 'active' => request()->routeIs('admin.majors.*'), 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
         ['label' => 'Galeri Kegiatan', 'href' => Route::has('admin.activities.index') ? route('admin.activities.index') : '#', 'active' => request()->routeIs('admin.activities.*'), 'icon' => 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'],
         ['label' => 'Prestasi', 'href' => Route::has('admin.achievements.index') ? route('admin.achievements.index') : '#', 'active' => request()->routeIs('admin.achievements.*'), 'icon' => 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'],
+        ['label' => 'Karya Siswa', 'href' => Route::has('admin.works.index') ? route('admin.works.index') : '#', 'active' => request()->routeIs('admin.works.*'), 'icon' => 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
         ['label' => 'Berita & Pengumuman', 'href' => Route::has('admin.news.index') ? route('admin.news.index') : '#', 'active' => request()->routeIs('admin.news.*'), 'icon' => 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z'],
         ['label' => 'Profil Guru', 'href' => Route::has('admin.teachers.index') ? route('admin.teachers.index') : '#', 'active' => request()->routeIs('admin.teachers.*'), 'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'],
         ['label' => 'Ubah Kata Sandi', 'href' => Route::has('admin.password.edit') ? route('admin.password.edit') : '#', 'active' => request()->routeIs('admin.password.*'), 'icon' => 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'],
@@ -123,9 +124,9 @@
             </header>
 
             <main data-motion-main class="flex-1 space-y-5">
-                @if (session('status'))
+                @if ($flashMessage = session('status') ?? session('success'))
                     <div class="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
-                        {{ session('status') }}
+                        {{ $flashMessage }}
                     </div>
                 @endif
 

@@ -5,6 +5,7 @@
         ['label' => 'Profil', 'href' => route('profile'), 'active' => request()->routeIs('profile')],
         ['label' => 'Akademik', 'href' => route('academic'), 'active' => request()->routeIs('academic')],
         ['label' => 'Prestasi & Galeri', 'href' => route('showcase.index'), 'active' => request()->routeIs('showcase.index')],
+        ['label' => 'Karya Siswa', 'href' => route('works.index'), 'active' => request()->routeIs('works.*')],
         ['label' => 'Berita & Info SPMB', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
         ['label' => 'Guru', 'href' => route('teachers.index'), 'active' => request()->routeIs('teachers.index')],
     ];
@@ -168,6 +169,7 @@
                     <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
                     <li><a href="{{ route('profile') }}" class="hover:text-white transition">Profil &amp; Konsentrasi Keahlian</a></li>
                     <li><a href="{{ route('showcase.index') }}" class="hover:text-white transition">Prestasi &amp; Galeri</a></li>
+                    <li><a href="{{ route('works.index') }}" class="hover:text-white transition">Etalase Karya Siswa</a></li>
                     <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita &amp; Pengumuman</a></li>
                     <li><a href="{{ $schoolSetting->cbt_url }}" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">Portal Ujian CBT</a></li>
                     <li><a href="{{ $schoolSetting->elearning_url }}" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">Portal E-Learning</a></li>

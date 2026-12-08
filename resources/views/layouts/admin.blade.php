@@ -17,6 +17,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard V22') — {{ $schoolSetting->name }}</title>
+    @php
+        $faviconUrl = $schoolSetting->logo_path ?: asset('images/dummy/logo-smk-alhikam.svg');
+    @endphp
+    <link rel="icon" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen v22-canvas text-slate-900 font-sans antialiased">
@@ -30,9 +35,17 @@
             <div>
                 <div class="flex items-center justify-between border-b border-white/30 pb-4 px-1">
                     <div class="flex items-center gap-2.5">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/30 text-[#0a2229] font-extrabold text-sm">
-                            //
-                        </div>
+                        @if ($schoolSetting->logo_path)
+                            <img
+                                src="{{ $schoolSetting->logo_path }}"
+                                alt="Logo {{ $schoolSetting->name }}"
+                                class="h-9 w-9 shrink-0 rounded-xl bg-white/80 object-contain p-1 shadow-xs"
+                            >
+                        @else
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/30 text-[#0a2229] font-extrabold text-sm">
+                                //
+                            </div>
+                        @endif
                         <div class="min-w-0">
                             <span class="block truncate text-sm font-extrabold tracking-wide text-[#0a2229]">{{ $schoolSetting->name }}</span>
                             <span class="block font-mono text-[10px] uppercase tracking-widest text-white">Dashboard V22</span>

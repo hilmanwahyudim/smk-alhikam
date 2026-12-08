@@ -16,6 +16,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', $schoolSetting->name) — {{ $schoolSetting->tagline }}</title>
     <meta name="description" content="@yield('meta_description', $schoolSetting->tagline)">
+    @php
+        $faviconUrl = $schoolSetting->logo_path ?: asset('images/dummy/logo-smk-alhikam.svg');
+    @endphp
+    <link rel="icon" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen public-motion overflow-x-clip bg-[#f7faf8] text-slate-800 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-950 flex flex-col">

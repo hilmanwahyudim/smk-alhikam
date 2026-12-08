@@ -25,7 +25,9 @@ class DashboardController extends Controller
                 'news_draft' => NewsPost::where('status', 'draft')->count(),
                 'teachers' => Teacher::count(),
             ],
-            'recentNews' => NewsPost::query()->latest('id')->take(5)->get(),
+            'recentNews' => NewsPost::query()->latest('id')->take(4)->get(),
+            'recentTeachers' => Teacher::query()->orderBy('sort_order')->take(6)->get(),
+            'recentActivities' => ActivityPhoto::query()->latest('id')->take(3)->get(),
         ]);
     }
 }

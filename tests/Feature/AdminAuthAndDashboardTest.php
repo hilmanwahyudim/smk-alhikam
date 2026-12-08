@@ -42,7 +42,7 @@ class AdminAuthAndDashboardTest extends TestCase
             'password' => 'password',
         ])->assertRedirect('/admin');
 
-        $this->get('/admin')->assertOk()->assertSee('Glassmorphism');
+        $this->get('/admin')->assertOk()->assertSee('Dashboard V22');
 
         $this->post('/admin/logout')->assertRedirect('/admin/login');
         $this->get('/admin')->assertRedirect('/admin/login');

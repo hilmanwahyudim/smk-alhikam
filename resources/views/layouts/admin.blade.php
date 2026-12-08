@@ -1,65 +1,73 @@
 @php
     $schoolSetting = $schoolSetting ?? \App\Models\SchoolSetting::current();
     $menuItems = [
-        ['label' => 'Dashboard', 'href' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard')],
-        ['label' => 'Pengaturan Sekolah', 'href' => Route::has('admin.settings.edit') ? route('admin.settings.edit') : '#', 'active' => request()->routeIs('admin.settings.*')],
-        ['label' => 'Jurusan', 'href' => Route::has('admin.majors.index') ? route('admin.majors.index') : '#', 'active' => request()->routeIs('admin.majors.*')],
-        ['label' => 'Galeri Kegiatan', 'href' => Route::has('admin.activities.index') ? route('admin.activities.index') : '#', 'active' => request()->routeIs('admin.activities.*')],
-        ['label' => 'Prestasi', 'href' => Route::has('admin.achievements.index') ? route('admin.achievements.index') : '#', 'active' => request()->routeIs('admin.achievements.*')],
-        ['label' => 'Berita & Pengumuman', 'href' => Route::has('admin.news.index') ? route('admin.news.index') : '#', 'active' => request()->routeIs('admin.news.*')],
-        ['label' => 'Profil Guru', 'href' => Route::has('admin.teachers.index') ? route('admin.teachers.index') : '#', 'active' => request()->routeIs('admin.teachers.*')],
-        ['label' => 'Ubah Kata Sandi', 'href' => Route::has('admin.password.edit') ? route('admin.password.edit') : '#', 'active' => request()->routeIs('admin.password.*')],
+        ['label' => 'Dashboard', 'href' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z'],
+        ['label' => 'Pengaturan Sekolah', 'href' => Route::has('admin.settings.edit') ? route('admin.settings.edit') : '#', 'active' => request()->routeIs('admin.settings.*'), 'icon' => 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z'],
+        ['label' => 'Jurusan', 'href' => Route::has('admin.majors.index') ? route('admin.majors.index') : '#', 'active' => request()->routeIs('admin.majors.*'), 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
+        ['label' => 'Galeri Kegiatan', 'href' => Route::has('admin.activities.index') ? route('admin.activities.index') : '#', 'active' => request()->routeIs('admin.activities.*'), 'icon' => 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'],
+        ['label' => 'Prestasi', 'href' => Route::has('admin.achievements.index') ? route('admin.achievements.index') : '#', 'active' => request()->routeIs('admin.achievements.*'), 'icon' => 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'],
+        ['label' => 'Berita & Pengumuman', 'href' => Route::has('admin.news.index') ? route('admin.news.index') : '#', 'active' => request()->routeIs('admin.news.*'), 'icon' => 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z'],
+        ['label' => 'Profil Guru', 'href' => Route::has('admin.teachers.index') ? route('admin.teachers.index') : '#', 'active' => request()->routeIs('admin.teachers.*'), 'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z'],
+        ['label' => 'Ubah Kata Sandi', 'href' => Route::has('admin.password.edit') ? route('admin.password.edit') : '#', 'active' => request()->routeIs('admin.password.*'), 'icon' => 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'],
     ];
 @endphp
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Admin CMS') — {{ $schoolSetting->name }}</title>
+    <title>@yield('title', 'Dashboard V22') — {{ $schoolSetting->name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen glass-v22-bg text-slate-100 font-sans antialiased">
-    <div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
-        <!-- Sidebar Desktop & Mobile -->
+<body class="min-h-screen v22-canvas text-slate-900 font-sans antialiased">
+    <div x-data="{ sidebarOpen: false }" class="min-h-screen flex gap-4 p-3 sm:p-4 lg:p-5">
+        <!-- Floating Forest-Emerald Sidebar V22 -->
         <aside
-            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-            class="glass-v22-panel fixed inset-y-0 left-0 z-40 w-68 flex flex-col justify-between p-5 transition-transform duration-200 lg:static"
+            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-[115%] lg:translate-x-0'"
+            class="v22-sidebar fixed inset-y-3 left-3 z-40 w-64 rounded-3xl flex flex-col justify-between p-4 transition-transform duration-200 lg:static lg:inset-auto"
         >
             <div>
-                <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                    <div>
-                        <span class="block text-sm font-extrabold tracking-wide text-white">{{ $schoolSetting->name }}</span>
-                        <span class="block font-mono text-[11px] uppercase tracking-widest text-cyan-300">CMS Glassmorphism V22</span>
+                <div class="flex items-center justify-between border-b border-emerald-200/10 pb-4 px-1">
+                    <div class="flex items-center gap-2.5">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-300/15 text-emerald-300 font-extrabold text-sm">
+                            //
+                        </div>
+                        <div class="min-w-0">
+                            <span class="block truncate text-sm font-extrabold tracking-wide text-white">{{ $schoolSetting->name }}</span>
+                            <span class="block font-mono text-[10px] uppercase tracking-widest text-amber-300">Dashboard V22</span>
+                        </div>
                     </div>
                     <button
                         type="button"
                         @click="sidebarOpen = false"
-                        class="rounded-lg border border-white/10 p-1.5 text-slate-300 lg:hidden"
+                        class="rounded-lg border border-white/10 p-1.5 text-emerald-100 lg:hidden"
                         aria-label="Tutup sidebar"
                     >
                         &times;
                     </button>
                 </div>
 
-                <nav class="mt-6 space-y-1.5" aria-label="Menu Admin">
+                <nav class="mt-5 space-y-1.5" aria-label="Menu Admin">
                     @foreach ($menuItems as $item)
                         <a
                             href="{{ $item['href'] }}"
-                            class="flex items-center rounded-xl px-3.5 py-2.5 text-sm font-medium transition {{ $item['active'] ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 shadow-lg shadow-cyan-500/10' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}"
+                            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-semibold transition {{ $item['active'] ? 'bg-[#7be3b5] text-[#0b1914] shadow-lg shadow-emerald-400/20' : 'text-emerald-100/75 hover:bg-white/10 hover:text-white' }}"
                         >
-                            {{ $item['label'] }}
+                            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}" />
+                            </svg>
+                            <span class="truncate">{{ $item['label'] }}</span>
                         </a>
                     @endforeach
                 </nav>
             </div>
 
-            <div class="border-t border-white/10 pt-4 space-y-2">
+            <div class="border-t border-emerald-200/10 pt-4 space-y-2">
                 <a
                     href="{{ route('home') }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="block rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-center text-xs font-semibold text-slate-200 hover:border-cyan-400/40 hover:text-cyan-200 transition"
+                    class="block rounded-2xl border border-emerald-300/20 bg-white/5 px-3.5 py-2 text-center text-xs font-semibold text-emerald-100 hover:bg-white/10 transition"
                 >
                     Lihat Website Publik &nearr;
                 </a>
@@ -67,7 +75,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="w-full rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 transition"
+                        class="w-full rounded-2xl border border-rose-400/30 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 transition"
                     >
                         Keluar
                     </button>
@@ -76,38 +84,40 @@
         </aside>
 
         <!-- Main Workspace -->
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="glass-v22-panel sticky top-0 z-30 flex items-center justify-between border-x-0 border-t-0 px-4 py-3.5 sm:px-8">
+        <div class="flex-1 flex flex-col min-w-0 gap-4">
+            <header class="v22-bento-card sticky top-3 z-30 flex items-center justify-between rounded-2xl px-4 py-3 sm:px-6">
                 <div class="flex items-center gap-3">
                     <button
                         type="button"
                         @click="sidebarOpen = true"
-                        class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-sm text-slate-200 lg:hidden"
+                        class="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-700 lg:hidden"
                         aria-label="Buka menu"
                     >
                         &#9776;
                     </button>
-                    <h1 class="text-base font-bold text-white sm:text-lg">@yield('page_title', 'Dashboard')</h1>
+                    <div>
+                        <h1 class="text-base font-extrabold text-slate-900 sm:text-lg">@yield('page_title', 'Dashboard V22')</h1>
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-3 text-xs text-slate-300">
-                    <span class="hidden sm:inline font-mono text-cyan-300">{{ auth()->user()?->email }}</span>
-                    <span class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">
+                <div class="flex items-center gap-2.5 text-xs">
+                    <span class="hidden sm:inline font-mono text-slate-500">{{ auth()->user()?->email }}</span>
+                    <span class="rounded-full bg-emerald-100 px-3 py-1 font-bold text-emerald-900">
                         Admin
                     </span>
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-8 space-y-6">
-                @if (session('success'))
-                    <div class="glass-v22-card rounded-2xl border-emerald-400/40 bg-emerald-500/15 px-4 py-3 text-sm text-emerald-200">
-                        {{ session('success') }}
+            <main class="flex-1 space-y-5">
+                @if (session('status'))
+                    <div class="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
+                        {{ session('status') }}
                     </div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="glass-v22-card rounded-2xl border-rose-400/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
-                        <p class="font-semibold">Terdapat kesalahan pada input:</p>
+                    <div class="rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                        <p class="font-semibold">Terdapat kesalahan input:</p>
                         <ul class="mt-1 list-disc list-inside space-y-0.5 text-xs">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>

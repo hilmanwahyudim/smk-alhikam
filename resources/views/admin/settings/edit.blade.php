@@ -54,7 +54,7 @@
                 <textarea id="mission" name="mission" rows="4" required class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm">{{ old('mission', $schoolSetting->mission) }}</textarea>
             </div>
             <div class="md:col-span-2">
-                <label for="logo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Logo Sekolah (Opsional — JPG, PNG, WebP, maks 2MB)</label>
+                <label for="logo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Logo Sekolah (Opsional — JPG, PNG, WebP, maks 8MB)</label>
                 <input id="logo" type="file" name="logo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2 text-sm">
                 @if ($schoolSetting->logo_path)
                     <img src="{{ $schoolSetting->logo_path }}" alt="Logo saat ini" class="mt-3 h-14 rounded-xl border border-white/15 bg-slate-900 p-1.5 object-contain">

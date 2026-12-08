@@ -83,7 +83,7 @@ class AchievementController extends Controller
             'year' => ['required', 'integer', 'min:1990', 'max:2100'],
             'recipient' => ['nullable', 'string', 'max:150'],
             'description' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
     }
 }

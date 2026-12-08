@@ -84,7 +84,7 @@ class TeacherController extends Controller
             'subject' => ['nullable', 'string', 'max:120'],
             'bio' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
     }
 }

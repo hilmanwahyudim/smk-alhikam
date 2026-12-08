@@ -95,7 +95,7 @@ class MajorController extends Controller
             'description' => ['required', 'string'],
             'career_prospects' => ['nullable', 'string'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
         ]);
     }
 }

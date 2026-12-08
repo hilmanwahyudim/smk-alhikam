@@ -191,4 +191,40 @@ class AdminCmsCrudTest extends TestCase
             ->assertRedirect('/admin/teachers');
         $this->assertDatabaseMissing('teachers', ['id' => $teacher->id]);
     }
+
+    public function test_large_uploaded_image_is_resized_to_max_1600px_preserving_aspect_ratio(): void
+    {
+        if (! extension_loaded('gd')) {
+            $this->markTestSkipped('GD extension is required for image resize verification.');
+        }
+
+        $largeImage = UploadedFile::fake()->image('kegiatan-besar.jpg', 2400, 1800);
+
+        $this->actingAs($this->admin)->post('/admin/activities', [
+            'title' => 'Upacara Besar Sekolah',
+            'category' => 'Kesiswaan',
+            'activity_date' => '2026-12-02',
+            'description' => 'Foto resolusi tinggi dari kamera HP.',
+            'image' => $largeImage,
+        ])->assertRedirect('/admin/activities');
+
+        $photo = ActivityPhoto::where('title', 'Upacara Besar Sekolah')->firstOrFail();
+        $storedFile = public_path(ltrim($photo->image_path, '/'));
+
+        try {
+            $this->assertStringStartsWith('/uploads/activities/', $photo->image_path);
+            $this->assertFileExists($storedFile);
+
+            $dimensions = getimagesize($storedFile);
+            $this->assertNotFalse($dimensions);
+            [$width, $height] = $dimensions;
+
+            $this->assertLessThanOrEqual(1600, $width);
+            $this->assertLessThanOrEqual(1600, $height);
+            $this->assertSame(1600, $width);
+            $this->assertSame(1200, $height);
+        } finally {
+            $this->actingAs($this->admin)->delete('/admin/activities/' . $photo->id);
+        }
+    }
 }

@@ -141,28 +141,129 @@
         </div>
     </section>
 
-    <!-- Statistik & Keunggulan Sekolah -->
+    <!-- Data & Fakta + Informasi Untuk (Inspirasi UIN Jakarta, disesuaikan untuk SMK AL HIKAM) -->
     <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="school-card rounded-2xl border-t-2 border-t-emerald-600 p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tahun Berdiri</p>
-                <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $schoolSetting->founded_year }}</p>
-                <p class="mt-1 text-xs text-slate-500">Berpengalaman mendidik generasi vokasi</p>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <!-- Kiri: Data & Fakta Sekolah -->
+            <div class="min-w-0 lg:col-span-7 flex flex-col">
+                <div class="rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-800 px-5 py-3 text-center shadow-sm">
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+                        Data &amp; Fakta {{ $schoolSetting->name }}
+                    </h2>
+                </div>
+
+                <div class="mt-4 grid flex-1 grid-cols-2 gap-3.5 sm:grid-cols-3">
+                    <div class="school-card rounded-2xl border-t-2 border-t-emerald-600 p-4 sm:p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Tahun Berdiri</p>
+                        <p class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $schoolSetting->founded_year }}</p>
+                        <p class="mt-1 text-xs text-slate-500">Mendidik generasi vokasi</p>
+                    </div>
+                    <div class="school-card rounded-2xl border-t-2 border-t-teal-600 p-4 sm:p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Konsistensi</p>
+                        <p class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $yearsConsistent }}+ Tahun</p>
+                        <p class="mt-1 text-xs text-slate-500">Kurikulum adaptif industri</p>
+                    </div>
+                    <div class="school-card rounded-2xl border-t-2 border-t-emerald-700 p-4 sm:p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Fokus Jurusan</p>
+                        <p class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $majors->count() }} Jurusan</p>
+                        <p class="mt-1 text-xs text-slate-500">Spesialis {{ $primaryMajor?->code ?? 'PPLG' }}</p>
+                    </div>
+                    <div class="school-card rounded-2xl border-t-2 border-t-amber-500 p-4 sm:p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Prestasi Siswa</p>
+                        <p class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $achievements->count() }}+</p>
+                        <p class="mt-1 text-xs text-slate-500">Kota hingga nasional</p>
+                    </div>
+                    <div class="school-card rounded-2xl border-t-2 border-t-emerald-600 p-4 sm:p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Tenaga Pendidik</p>
+                        <p class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $teachers->count() }}+</p>
+                        <p class="mt-1 text-xs text-slate-500">Guru &amp; pembimbing aktif</p>
+                    </div>
+                    <div class="school-card rounded-2xl border-t-2 border-t-teal-600 p-4 sm:p-5">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Dokumentasi</p>
+                        <p class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ $activityPhotos->count() }}+</p>
+                        <p class="mt-1 text-xs text-slate-500">Galeri praktik &amp; karya</p>
+                    </div>
+                </div>
             </div>
-            <div class="school-card rounded-2xl border-t-2 border-t-teal-600 p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Konsistensi</p>
-                <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $yearsConsistent }}+ Tahun</p>
-                <p class="mt-1 text-xs text-slate-500">Pembelajaran adaptif mengikuti industri</p>
-            </div>
-            <div class="school-card rounded-2xl border-t-2 border-t-emerald-700 p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Fokus Jurusan</p>
-                <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $majors->count() }} Jurusan</p>
-                <p class="mt-1 text-xs text-slate-500">Spesialis {{ $primaryMajor?->code ?? 'PPLG' }} tanpa terpecah fokus</p>
-            </div>
-            <div class="school-card rounded-2xl border-t-2 border-t-amber-500 p-5">
-                <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Prestasi Siswa</p>
-                <p class="mt-2 text-3xl font-extrabold text-slate-900">{{ $achievements->count() }}+</p>
-                <p class="mt-1 text-xs text-slate-500">Capaian kompetisi tingkat kota hingga nasional</p>
+
+            <!-- Kanan: Informasi Untuk (Pintasan Per Peran) -->
+            <div class="min-w-0 lg:col-span-5">
+                <div class="rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-800 px-5 py-3 text-center shadow-sm">
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+                        Informasi Untuk
+                    </h2>
+                </div>
+
+                @php
+                    $audienceLinks = [
+                        [
+                            'label' => 'Calon Siswa (Info PPDB)',
+                            'sub' => 'Jadwal, alur daftar & konsultasi jurusan PPLG',
+                            'href' => '#ppdb',
+                            'external' => false,
+                        ],
+                        [
+                            'label' => 'Orang Tua / Wali Siswa',
+                            'sub' => 'Profil sekolah, visi-misi islami & prospek lulusan',
+                            'href' => route('profile'),
+                            'external' => false,
+                        ],
+                        [
+                            'label' => 'Siswa Aktif — Portal Ujian CBT',
+                            'sub' => 'Akses langsung ujian berbasis komputer',
+                            'href' => $schoolSetting->cbt_url,
+                            'external' => true,
+                        ],
+                        [
+                            'label' => 'Siswa Aktif — Portal E-Learning',
+                            'sub' => 'Materi pelajaran, tugas & proyek kelas',
+                            'href' => $schoolSetting->elearning_url,
+                            'external' => true,
+                        ],
+                        [
+                            'label' => 'Prestasi & Galeri Kegiatan',
+                            'sub' => 'Capaian LKS, bootcamp & karya siswa PPLG',
+                            'href' => route('showcase.index'),
+                            'external' => false,
+                        ],
+                        [
+                            'label' => 'Guru & Tenaga Pendidik',
+                            'sub' => 'Profil pimpinan & pengajar produktif',
+                            'href' => route('teachers.index'),
+                            'external' => false,
+                        ],
+                        [
+                            'label' => 'Pengumuman & Berita Resmi',
+                            'sub' => 'Agenda akademik & kabar terbaru sekolah',
+                            'href' => route('news.index'),
+                            'external' => false,
+                        ],
+                    ];
+                @endphp
+
+                <div class="mt-4 space-y-2.5">
+                    @foreach ($audienceLinks as $item)
+                        <a
+                            href="{{ $item['href'] }}"
+                            @if ($item['external']) target="_blank" rel="noopener noreferrer" @endif
+                            class="school-card school-card-hover group flex items-center gap-3.5 rounded-xl px-4 py-3"
+                        >
+                            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-700 group-hover:text-white">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0 flex-1 border-l border-emerald-100 pl-3.5">
+                                <p class="truncate text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                                    {{ $item['label'] }}
+                                </p>
+                                <p class="truncate text-xs text-slate-500">
+                                    {{ $item['sub'] }}
+                                </p>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </div>
 

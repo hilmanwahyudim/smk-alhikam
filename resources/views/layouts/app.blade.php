@@ -18,7 +18,8 @@
     <meta name="description" content="@yield('meta_description', $schoolSetting->tagline)">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen overflow-x-clip bg-[#f7faf8] text-slate-800 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-950 flex flex-col">
+<body class="min-h-screen public-motion overflow-x-clip bg-[#f7faf8] text-slate-800 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-950 flex flex-col">
+    <div id="route-progress" class="v22-route-progress" aria-hidden="true"></div>
     <!-- Top Portal Bar (Siswa & Guru Aktif) -->
     <div class="relative z-50 border-b border-emerald-900/70 bg-emerald-950 text-emerald-100">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
@@ -134,7 +135,7 @@
         </div>
     </header>
 
-    <main class="flex-1">
+    <main data-motion-main class="flex-1">
         @yield('content')
     </main>
 

@@ -1,5 +1,8 @@
 export function initAdminMotion() {
-    if (!document.body.classList.contains('v22-canvas')) {
+    const isAdmin = document.body.classList.contains('v22-canvas');
+    const isPublic = document.body.classList.contains('public-motion');
+
+    if (!isAdmin && !isPublic) {
         return;
     }
 
@@ -7,10 +10,10 @@ export function initAdminMotion() {
         return;
     }
 
-    const mainEl = document.querySelector('[data-v22-main]');
-    const progressEl = document.getElementById('v22-route-progress');
+    const mainEl = document.querySelector('[data-motion-main]');
+    const progressEl = document.getElementById('route-progress');
 
-    // Tactile ripple feedback on clicks inside Admin V22
+    // Tactile ripple feedback on clicks
     document.addEventListener('pointerdown', (event) => {
         const target = event.target.closest('button, a, [role="button"]');
         if (!target || target.disabled || target.classList.contains('no-ripple')) {
@@ -42,7 +45,7 @@ export function initAdminMotion() {
         ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
     });
 
-    // Smooth page-leave transition & top progress bar on internal admin navigation
+    // Smooth page-leave transition & top progress bar on internal navigation
     document.addEventListener('click', (event) => {
         if (event.defaultPrevented || event.button !== 0) {
             return;
@@ -80,6 +83,9 @@ export function initAdminMotion() {
             return;
         }
         if (dest.href === window.location.href) {
+            return;
+        }
+        if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash !== '') {
             return;
         }
 

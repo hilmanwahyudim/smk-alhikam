@@ -49,6 +49,63 @@ class AdminCmsCrudTest extends TestCase
         $this->assertSame('Sejarah terbaru sekolah.', $setting->history);
     }
 
+    public function test_admin_can_update_spmb_settings_and_homepage_reflects_changes(): void
+    {
+        $this->actingAs($this->admin)
+            ->get('/admin/settings')
+            ->assertOk()
+            ->assertSee('spmb_title')
+            ->assertSee('spmb_wave_1')
+            ->assertSee('spmb_wa_1_number');
+
+        $response = $this->actingAs($this->admin)->put('/admin/settings', [
+            'name' => 'SMK PLUS AL-HIKAM',
+            'tagline' => 'PANJI TEKNO KARYA',
+            'founded_year' => 2016,
+            'history' => 'Sejarah sekolah.',
+            'vision' => 'Visi sekolah.',
+            'mission' => 'Misi sekolah.',
+            'address' => 'Jl. Sukamantri No. 85',
+            'phone' => '082117872516',
+            'email' => 'info@smk-alhikam.me',
+            'cbt_url' => 'https://ujiancbt.smk-alhikam.me',
+            'elearning_url' => 'https://elarning.smk-alhikam.me',
+            'spmb_title' => 'SPMB Tahun Ajaran 2028-2029 • Gelombang Baru',
+            'spmb_wave_1' => "01 Des 2027 – 28 Feb 2028\nTes Seleksi: 01 Mar 2028",
+            'spmb_wave_2' => "02 Mar – 30 Apr 2028\nTes Seleksi: 02 Mei 2028",
+            'spmb_wave_3' => "03 Mei – 20 Jun 2028\nTes Seleksi: 22 Jun 2028",
+            'spmb_requirements' => 'Fc. KK • Fc. Akta • Pas Foto 3x4 • Surat Keterangan Lulus.',
+            'spmb_form_url' => 'https://daftar.smk-alhikam.me/2028',
+            'spmb_service_hours' => 'Senin–Sabtu 07.30 – 15.30 WIB',
+            'spmb_wa_1_name' => 'Ustadz Ahmad',
+            'spmb_wa_1_number' => '0852-1122-3344',
+            'spmb_wa_2_name' => 'Ibu Siti',
+            'spmb_wa_2_number' => '+62 819-5566-7788',
+        ]);
+
+        $response->assertRedirect('/admin/settings');
+
+        $setting = SchoolSetting::current();
+        $this->assertSame('SPMB Tahun Ajaran 2028-2029 • Gelombang Baru', $setting->spmb_title);
+        $this->assertSame('https://daftar.smk-alhikam.me/2028', $setting->spmb_form_url);
+        $this->assertSame('0852-1122-3344', $setting->spmb_wa_1_number);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('SPMB Tahun Ajaran 2028-2029 • Gelombang Baru')
+            ->assertSee('01 Des 2027 – 28 Feb 2028')
+            ->assertSee('Tes Seleksi: 01 Mar 2028')
+            ->assertSee('02 Mar – 30 Apr 2028')
+            ->assertSee('03 Mei – 20 Jun 2028')
+            ->assertSee('Fc. KK • Fc. Akta • Pas Foto 3x4 • Surat Keterangan Lulus.')
+            ->assertSee('https://daftar.smk-alhikam.me/2028')
+            ->assertSee('Senin–Sabtu 07.30 – 15.30 WIB')
+            ->assertSee('WA Ustadz Ahmad (0852-1122-3344)')
+            ->assertSee('https://wa.me/6285211223344?text=', false)
+            ->assertSee('WA Ibu Siti (+62 819-5566-7788)')
+            ->assertSee('https://wa.me/6281955667788?text=', false);
+    }
+
     public function test_admin_can_crud_majors_with_unique_slugs(): void
     {
         $this->actingAs($this->admin)->post('/admin/majors', [

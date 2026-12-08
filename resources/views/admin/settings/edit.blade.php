@@ -62,6 +62,150 @@
             </div>
         </div>
 
+        <!-- Pengaturan SPMB (#6abcd2 Panel Section) -->
+        <div class="rounded-2xl border border-[#6abcd2]/45 bg-[#6abcd2]/10 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#6abcd2]/30 pb-3.5">
+                <div>
+                    <span class="inline-flex items-center rounded-full bg-[#6abcd2]/25 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0a2229]">
+                        SPMB Dinamis
+                    </span>
+                    <h2 class="mt-1.5 text-base font-extrabold text-slate-900">Informasi SPMB (Penerimaan Murid Baru)</h2>
+                    <p class="mt-0.5 text-xs text-slate-500">
+                        Tampil pada bagian SPMB di halaman beranda. Kosongkan kolom untuk menggunakan teks bawaan brosur; nomor WA otomatis dinormalisasi ke tautan <code class="font-mono text-[11px]">wa.me/62...</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid gap-5 md:grid-cols-2">
+                <div class="md:col-span-2">
+                    <label for="spmb_title" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Judul / Label SPMB</label>
+                    <input
+                        id="spmb_title"
+                        type="text"
+                        name="spmb_title"
+                        value="{{ old('spmb_title', $schoolSetting->spmbValue('spmb_title')) }}"
+                        placeholder="SPMB Tahun Ajaran 2027-2028 • Sistem Penerimaan Murid Baru"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label for="spmb_form_url" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">URL Formulir Pendaftaran Online</label>
+                    <input
+                        id="spmb_form_url"
+                        type="url"
+                        name="spmb_form_url"
+                        value="{{ old('spmb_form_url', $schoolSetting->spmbValue('spmb_form_url')) }}"
+                        placeholder="https://bit.ly/pendaftaran-smkalhikam"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label for="spmb_service_hours" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Jam Pelayanan SPMB</label>
+                    <input
+                        id="spmb_service_hours"
+                        type="text"
+                        name="spmb_service_hours"
+                        value="{{ old('spmb_service_hours', $schoolSetting->spmbValue('spmb_service_hours')) }}"
+                        placeholder="Setiap Hari 08.00 – 16.00 WIB"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+
+                <div class="md:col-span-2 grid gap-4 md:grid-cols-3">
+                    <div>
+                        <label for="spmb_wave_1" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Jadwal Gelombang 1</label>
+                        <textarea
+                            id="spmb_wave_1"
+                            name="spmb_wave_1"
+                            rows="3"
+                            placeholder="Baris 1: Periode pendaftaran&#10;Baris 2: Jadwal tes seleksi"
+                            class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                        >{{ old('spmb_wave_1', $schoolSetting->spmbValue('spmb_wave_1')) }}</textarea>
+                    </div>
+                    <div>
+                        <label for="spmb_wave_2" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Jadwal Gelombang 2</label>
+                        <textarea
+                            id="spmb_wave_2"
+                            name="spmb_wave_2"
+                            rows="3"
+                            placeholder="Baris 1: Periode pendaftaran&#10;Baris 2: Jadwal tes seleksi"
+                            class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                        >{{ old('spmb_wave_2', $schoolSetting->spmbValue('spmb_wave_2')) }}</textarea>
+                    </div>
+                    <div>
+                        <label for="spmb_wave_3" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Jadwal Gelombang 3</label>
+                        <textarea
+                            id="spmb_wave_3"
+                            name="spmb_wave_3"
+                            rows="3"
+                            placeholder="Baris 1: Periode pendaftaran&#10;Baris 2: Jadwal tes seleksi"
+                            class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                        >{{ old('spmb_wave_3', $schoolSetting->spmbValue('spmb_wave_3')) }}</textarea>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="spmb_requirements" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Syarat Pendaftaran</label>
+                    <textarea
+                        id="spmb_requirements"
+                        name="spmb_requirements"
+                        rows="3"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >{{ old('spmb_requirements', $schoolSetting->spmbValue('spmb_requirements')) }}</textarea>
+                </div>
+
+                <div>
+                    <label for="spmb_wa_1_name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Nama Narahubung WA 1</label>
+                    <input
+                        id="spmb_wa_1_name"
+                        type="text"
+                        name="spmb_wa_1_name"
+                        value="{{ old('spmb_wa_1_name', $schoolSetting->spmbValue('spmb_wa_1_name')) }}"
+                        placeholder="M Taufik H, S.Pd"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label for="spmb_wa_1_number" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Nomor WhatsApp 1</label>
+                    <input
+                        id="spmb_wa_1_number"
+                        type="text"
+                        name="spmb_wa_1_number"
+                        value="{{ old('spmb_wa_1_number', $schoolSetting->spmbValue('spmb_wa_1_number')) }}"
+                        placeholder="0821-1787-2516"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label for="spmb_wa_2_name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Nama Narahubung WA 2</label>
+                    <input
+                        id="spmb_wa_2_name"
+                        type="text"
+                        name="spmb_wa_2_name"
+                        value="{{ old('spmb_wa_2_name', $schoolSetting->spmbValue('spmb_wa_2_name')) }}"
+                        placeholder="Amelisa"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+
+                <div>
+                    <label for="spmb_wa_2_number" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Nomor WhatsApp 2</label>
+                    <input
+                        id="spmb_wa_2_number"
+                        type="text"
+                        name="spmb_wa_2_number"
+                        value="{{ old('spmb_wa_2_number', $schoolSetting->spmbValue('spmb_wa_2_number')) }}"
+                        placeholder="0813-1862-7177"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
+                    >
+                </div>
+            </div>
+        </div>
+
         <div class="flex justify-end">
             <button type="submit" class="rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition">
                 Simpan Pengaturan

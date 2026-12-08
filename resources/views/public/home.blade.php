@@ -479,14 +479,36 @@
         </div>
     </section>
 
-    <!-- Banner SPMB 2027-2028 (Jadwal Gelombang, Syarat & Narahubung WhatsApp) -->
+    <!-- Banner SPMB (Jadwal Gelombang, Syarat & Narahubung WhatsApp) -->
+    @php
+        $spmbTitle = $schoolSetting->spmbValue('spmb_title');
+        $spmbWaves = [
+            ['label' => 'Gelombang 1', 'value' => $schoolSetting->spmbValue('spmb_wave_1')],
+            ['label' => 'Gelombang 2', 'value' => $schoolSetting->spmbValue('spmb_wave_2')],
+            ['label' => 'Gelombang 3', 'value' => $schoolSetting->spmbValue('spmb_wave_3')],
+        ];
+        $spmbRequirements = $schoolSetting->spmbValue('spmb_requirements');
+        $spmbFormUrl = $schoolSetting->spmbValue('spmb_form_url');
+        $spmbServiceHours = $schoolSetting->spmbValue('spmb_service_hours');
+        $spmbWaMessage = rawurlencode('Assalamualaikum, saya ingin bertanya informasi ' . $spmbTitle . ' ' . $schoolSetting->name . '.');
+        $spmbWaContacts = [
+            [
+                'name' => $schoolSetting->spmbValue('spmb_wa_1_name'),
+                'number' => $schoolSetting->spmbValue('spmb_wa_1_number'),
+            ],
+            [
+                'name' => $schoolSetting->spmbValue('spmb_wa_2_name'),
+                'number' => $schoolSetting->spmbValue('spmb_wa_2_number'),
+            ],
+        ];
+    @endphp
     <section id="spmb" class="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
         <div id="ppdb" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 p-8 sm:p-12 text-white shadow-xl">
             <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true"></div>
             <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <div class="min-w-0 lg:col-span-8">
                     <span class="inline-block rounded-full border border-amber-300/30 bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
-                        SPMB Tahun Ajaran 2027-2028 &bull; Sistem Penerimaan Murid Baru
+                        {{ $spmbTitle }}
                     </span>
                     <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">
                         Daftar Sekarang di {{ $schoolSetting->name }}
@@ -494,33 +516,33 @@
 
                     <!-- Jadwal Gelombang 1-3 -->
                     <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        <div class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs">
-                            <span class="font-bold text-amber-300">Gelombang 1</span>
-                            <p class="mt-1 text-white font-semibold">01 Nov 2026 &ndash; 31 Jan 2027</p>
-                            <p class="mt-1 text-emerald-100/85">Tes Seleksi: 01 Feb 2027 (08.00 WIB)</p>
-                        </div>
-                        <div class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs">
-                            <span class="font-bold text-amber-300">Gelombang 2</span>
-                            <p class="mt-1 text-white font-semibold">02 Feb &ndash; 28 Apr 2027</p>
-                            <p class="mt-1 text-emerald-100/85">Tes Seleksi: 28 Apr 2027 (08.00 WIB)</p>
-                        </div>
-                        <div class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs">
-                            <span class="font-bold text-amber-300">Gelombang 3</span>
-                            <p class="mt-1 text-white font-semibold">29 Apr &ndash; 01 Jun 2027</p>
-                            <p class="mt-1 text-emerald-100/85">Tes Seleksi: 01 Jun 2027 (08.00 WIB)</p>
-                        </div>
+                        @foreach ($spmbWaves as $wave)
+                            @php
+                                $waveLines = array_values(array_filter(
+                                    array_map('trim', preg_split('/\r\n|\r|\n/', $wave['value']) ?: []),
+                                    fn (string $line) => $line !== ''
+                                ));
+                            @endphp
+                            <div class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs">
+                                <span class="font-bold text-amber-300">{{ $wave['label'] }}</span>
+                                @if (isset($waveLines[0]))
+                                    <p class="mt-1 text-white font-semibold">{{ $waveLines[0] }}</p>
+                                @endif
+                                @foreach (array_slice($waveLines, 1) as $detailLine)
+                                    <p class="mt-1 text-emerald-100/85">{{ $detailLine }}</p>
+                                @endforeach
+                            </div>
+                        @endforeach
                     </div>
 
                     <!-- Syarat Berkas -->
                     <div class="mt-4 rounded-2xl border border-white/15 bg-emerald-950/40 p-4 text-xs text-emerald-100">
                         <p class="font-bold text-amber-200">Syarat Pendaftaran (Fotocopy Berkas masing-masing 2 lembar):</p>
-                        <p class="mt-1.5 leading-relaxed">
-                            Formulir Pendaftaran &bull; Fc. Akta Kelahiran &bull; Fc. Kartu Keluarga &bull; Fc. KTP Orang Tua &bull; Fc. Ijazah dilegalisir &bull; Fc. NISN &bull; Fc. Rapor Semester Akhir dilegalisir.
-                        </p>
+                        <p class="mt-1.5 leading-relaxed whitespace-pre-line">{{ $spmbRequirements }}</p>
                     </div>
 
                     <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-emerald-100/90">
-                        <span>Pelayanan: <strong class="text-white">Setiap Hari 08.00 &ndash; 16.00 WIB</strong></span>
+                        <span>Pelayanan: <strong class="text-white">{{ $spmbServiceHours }}</strong></span>
                         @if ($schoolSetting->address)
                             <span>Alamat: <strong class="text-white">{{ $schoolSetting->address }}</strong></span>
                         @endif
@@ -528,30 +550,31 @@
                 </div>
 
                 <div class="min-w-0 lg:col-span-4 flex flex-col justify-center gap-3">
-                    <a
-                        href="https://bit.ly/pendaftaran-smkalhikam"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-300"
-                    >
-                        Formulir Pendaftaran Online &nearr;
-                    </a>
-                    <a
-                        href="https://wa.me/6282117872516?text={{ rawurlencode('Assalamualaikum, saya ingin bertanya informasi SPMB 2027-2028 SMK Plus Al-Hikam.') }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
-                    >
-                        WA M Taufik H, S.Pd (0821-1787-2516)
-                    </a>
-                    <a
-                        href="https://wa.me/6281318627177?text={{ rawurlencode('Assalamualaikum, saya ingin bertanya informasi SPMB 2027-2028 SMK Plus Al-Hikam.') }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
-                    >
-                        WA Amelisa (0813-1862-7177)
-                    </a>
+                    @if ($spmbFormUrl)
+                        <a
+                            href="{{ $spmbFormUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-emerald-950 shadow-md transition hover:bg-amber-300"
+                        >
+                            Formulir Pendaftaran Online &nearr;
+                        </a>
+                    @endif
+                    @foreach ($spmbWaContacts as $contact)
+                        @php
+                            $waDigits = \App\Models\SchoolSetting::normalizeWhatsAppNumber($contact['number']);
+                        @endphp
+                        @if ($waDigits)
+                            <a
+                                href="https://wa.me/{{ $waDigits }}?text={{ $spmbWaMessage }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                            >
+                                WA {{ $contact['name'] }} ({{ $contact['number'] }})
+                            </a>
+                        @endif
+                    @endforeach
                     <a
                         href="{{ route('news.index', ['type' => 'announcement']) }}"
                         class="inline-flex items-center justify-center rounded-xl border border-white/20 px-5 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-white/10"

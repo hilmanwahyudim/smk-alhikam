@@ -42,6 +42,7 @@ class SchoolDummySeeder extends Seeder
                 'logo_path' => '/images/dummy/logo-smk-alhikam.svg',
                 'cbt_url' => 'https://ujiancbt.smk-alhikam.me',
                 'elearning_url' => 'https://elarning.smk-alhikam.me',
+                ...SchoolSetting::spmbDefaults(),
             ]
         );
 

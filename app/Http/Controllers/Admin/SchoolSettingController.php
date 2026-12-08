@@ -33,6 +33,17 @@ class SchoolSettingController extends Controller
             'cbt_url' => ['required', 'url', 'max:255'],
             'elearning_url' => ['required', 'url', 'max:255'],
             'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'spmb_title' => ['nullable', 'string', 'max:255'],
+            'spmb_wave_1' => ['nullable', 'string', 'max:500'],
+            'spmb_wave_2' => ['nullable', 'string', 'max:500'],
+            'spmb_wave_3' => ['nullable', 'string', 'max:500'],
+            'spmb_requirements' => ['nullable', 'string', 'max:2000'],
+            'spmb_form_url' => ['nullable', 'url', 'max:255'],
+            'spmb_service_hours' => ['nullable', 'string', 'max:255'],
+            'spmb_wa_1_name' => ['nullable', 'string', 'max:120'],
+            'spmb_wa_1_number' => ['nullable', 'string', 'max:50'],
+            'spmb_wa_2_name' => ['nullable', 'string', 'max:120'],
+            'spmb_wa_2_number' => ['nullable', 'string', 'max:50'],
         ]);
 
         $setting = SchoolSetting::query()->first() ?? new SchoolSetting();

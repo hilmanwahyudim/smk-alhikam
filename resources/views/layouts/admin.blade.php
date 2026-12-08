@@ -29,12 +29,12 @@
             <div>
                 <div class="flex items-center justify-between border-b border-emerald-200/10 pb-4 px-1">
                     <div class="flex items-center gap-2.5">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-300/15 text-emerald-300 font-extrabold text-sm">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6abcd2]/20 text-[#6abcd2] font-extrabold text-sm">
                             //
                         </div>
                         <div class="min-w-0">
                             <span class="block truncate text-sm font-extrabold tracking-wide text-white">{{ $schoolSetting->name }}</span>
-                            <span class="block font-mono text-[10px] uppercase tracking-widest text-amber-300">Dashboard V22</span>
+                            <span class="block font-mono text-[10px] uppercase tracking-widest text-[#6abcd2]">Dashboard V22</span>
                         </div>
                     </div>
                     <button
@@ -51,7 +51,7 @@
                     @foreach ($menuItems as $item)
                         <a
                             href="{{ $item['href'] }}"
-                            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-semibold transition {{ $item['active'] ? 'bg-[#7be3b5] text-[#0b1914] shadow-lg shadow-emerald-400/20' : 'text-emerald-100/75 hover:bg-white/10 hover:text-white' }}"
+                            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-semibold transition {{ $item['active'] ? 'bg-[#6abcd2] text-[#09181d] shadow-lg shadow-[#6abcd2]/25' : 'text-slate-200/80 hover:bg-white/10 hover:text-white' }}"
                         >
                             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}" />
@@ -102,7 +102,7 @@
 
                 <div class="flex items-center gap-2.5 text-xs">
                     <span class="hidden sm:inline font-mono text-slate-500">{{ auth()->user()?->email }}</span>
-                    <span class="rounded-full bg-emerald-100 px-3 py-1 font-bold text-emerald-900">
+                    <span class="rounded-full bg-[#6abcd2]/25 px-3 py-1 font-bold text-[#0e242b]">
                         Admin
                     </span>
                 </div>

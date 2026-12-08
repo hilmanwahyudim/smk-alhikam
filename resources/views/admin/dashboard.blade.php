@@ -20,7 +20,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-5">
                     <div class="max-w-lg">
                         <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
-                            Kelola Website <span class="italic font-serif text-[#7be3b5]">lebih mudah</span> bersama CMS
+                            Kelola Website <span class="italic font-serif text-[#6abcd2]">lebih mudah</span> bersama CMS
                         </h2>
                         <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/75">
                             Perbarui informasi SPMB 2027-2028, berita sekolah, prestasi santri, galeri kegiatan, serta data guru secara langsung.
@@ -39,7 +39,7 @@
                                 @php
                                     $init = collect(explode(' ', trim($t->name)))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
                                 @endphp
-                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#10241c] bg-emerald-200 text-[10px] font-extrabold text-[#10241c]" title="{{ $t->name }}">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0e242b] bg-[#6abcd2] text-[10px] font-extrabold text-[#09181d]" title="{{ $t->name }}">
                                     {{ $init ?: 'GR' }}
                                 </span>
                             @endforeach
@@ -57,7 +57,7 @@
                 <div class="v22-bento-card rounded-3xl p-5 md:col-span-5">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-extrabold text-slate-900">Tenaga Pendidik</h3>
-                        <a href="{{ route('admin.teachers.index') }}" class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100">
+                        <a href="{{ route('admin.teachers.index') }}" class="rounded-full bg-[#6abcd2]/20 px-2.5 py-1 text-[11px] font-bold text-[#0e242b] hover:bg-[#6abcd2]/35">
                             Kelola
                         </a>
                     </div>
@@ -70,7 +70,7 @@
                                 @if ($teacher->photo_path)
                                     <img src="{{ $teacher->photo_path }}" alt="{{ $teacher->name }}" class="mx-auto h-11 w-11 rounded-full border border-emerald-100 object-cover bg-slate-100">
                                 @else
-                                    <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 font-mono text-xs font-extrabold text-emerald-900">
+                                    <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#6abcd2]/20 font-mono text-xs font-extrabold text-[#0e242b]">
                                         {{ $initials ?: 'GR' }}
                                     </div>
                                 @endif
@@ -94,8 +94,8 @@
                     </div>
                     <div class="mt-4 space-y-2">
                         <div class="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 gap-0.5">
-                            <div class="bg-[#10241c] rounded-full" style="width: 48%"></div>
-                            <div class="bg-[#4eb88a] rounded-full" style="width: 30%"></div>
+                            <div class="bg-[#0e242b] rounded-full" style="width: 48%"></div>
+                            <div class="bg-[#6abcd2] rounded-full" style="width: 30%"></div>
                             <div class="bg-[#f3a26d] rounded-full" style="width: 22%"></div>
                         </div>
                         <div class="flex items-center justify-between text-[11px] text-slate-600">
@@ -110,11 +110,11 @@
                 <div class="v22-bento-card rounded-3xl p-5 md:col-span-3 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-slate-700">Portal</span>
-                        <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Aktif</span>
+                        <span class="rounded-full bg-[#6abcd2]/20 px-2 py-0.5 text-[10px] font-bold text-[#0e242b]">Aktif</span>
                     </div>
                     <div class="my-3 flex items-end justify-center gap-3 h-24">
                         <div class="flex flex-col items-center gap-1">
-                            <div class="w-8 h-16 rounded-full bg-gradient-to-t from-[#10241c] to-[#7be3b5]"></div>
+                            <div class="w-8 h-16 rounded-full bg-gradient-to-t from-[#0e242b] to-[#6abcd2]"></div>
                             <span class="text-[10px] font-bold text-slate-600">CBT</span>
                         </div>
                         <div class="flex flex-col items-center gap-1">
@@ -134,7 +134,7 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-extrabold text-slate-900">Statistik Publikasi</h3>
                         <div class="flex items-center gap-1 rounded-full bg-slate-100 p-0.5 text-[11px] font-semibold">
-                            <span class="rounded-full bg-[#10241c] px-2.5 py-0.5 text-white">Terbit</span>
+                            <span class="rounded-full bg-[#0e242b] px-2.5 py-0.5 text-white">Terbit</span>
                             <span class="px-2.5 py-0.5 text-slate-600">{{ $stats['news_draft'] }} Draft</span>
                         </div>
                     </div>
@@ -147,7 +147,7 @@
                     <!-- Segmented V22 Bar -->
                     <div class="mt-3 grid grid-cols-12 gap-1">
                         @for ($i = 1; $i <= 12; $i++)
-                            <div class="h-3.5 rounded-sm {{ ($i / 12) * 100 <= $publishedPct ? 'bg-[#10241c]' : 'bg-emerald-100' }}"></div>
+                            <div class="h-3.5 rounded-sm {{ ($i / 12) * 100 <= $publishedPct ? 'bg-[#0e242b]' : 'bg-[#6abcd2]/30' }}"></div>
                         @endfor
                     </div>
 
@@ -168,12 +168,12 @@
                         <div class="rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-900">
                             Pengaturan Sekolah &amp; Logo
                         </div>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#7be3b5] text-sm font-extrabold text-[#10241c]">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#6abcd2] text-sm font-extrabold text-[#09181d]">
                             &rarr;
                         </span>
                     </a>
 
-                    <div class="v22-bento-card flex-1 rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-white via-[#f7faf8] to-amber-50/60">
+                    <div class="v22-bento-card flex-1 rounded-3xl p-5 flex flex-col justify-between bg-gradient-to-br from-white via-[#f4f9fb] to-[#6abcd2]/15">
                         <div>
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-extrabold text-slate-900">Keamanan &amp; SPMB</span>
@@ -187,7 +187,7 @@
                         </div>
                         <a
                             href="{{ route('admin.password.edit') }}"
-                            class="mt-4 inline-flex items-center justify-center rounded-full bg-[#b9f3d6] px-4 py-2 text-xs font-bold text-[#10241c] transition hover:bg-[#9eeac4]"
+                            class="mt-4 inline-flex items-center justify-center rounded-full bg-[#6abcd2] px-4 py-2 text-xs font-bold text-[#09181d] transition hover:brightness-95"
                         >
                             Ubah Kata Sandi Admin
                         </a>
@@ -209,8 +209,8 @@
                 <div class="mt-3 grid grid-cols-6 gap-1.5 text-center">
                     @foreach ($weekDays as $day)
                         @php $isToday = $day->isSameDay($today); @endphp
-                        <div class="rounded-2xl py-2 text-xs {{ $isToday ? 'bg-[#10241c] text-white shadow-md' : 'bg-white/70 text-slate-600' }}">
-                            <span class="block text-[10px] {{ $isToday ? 'text-emerald-300' : 'text-slate-400' }}">{{ $day->translatedFormat('D') }}</span>
+                        <div class="rounded-2xl py-2 text-xs {{ $isToday ? 'bg-[#0e242b] text-white shadow-md' : 'bg-white/70 text-slate-600' }}">
+                            <span class="block text-[10px] {{ $isToday ? 'text-[#6abcd2]' : 'text-slate-400' }}">{{ $day->translatedFormat('D') }}</span>
                             <span class="mt-0.5 block font-extrabold">{{ $day->format('d') }}</span>
                         </div>
                     @endforeach
@@ -258,7 +258,7 @@
                             </div>
                             <a
                                 href="{{ route('admin.news.edit', $item) }}"
-                                class="shrink-0 rounded-full bg-[#10241c] px-3 py-1 text-[10px] font-bold text-white transition hover:bg-emerald-800"
+                                class="shrink-0 rounded-full bg-[#0e242b] px-3 py-1 text-[10px] font-bold text-white transition hover:bg-[#1a3e49]"
                             >
                                 Edit
                             </a>

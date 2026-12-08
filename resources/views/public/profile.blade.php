@@ -33,8 +33,50 @@
         </div>
     </section>
 
+    <!-- Data & Fakta Sekolah -->
+    <section class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-800 px-5 py-3 text-center shadow-sm">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+                Data &amp; Fakta {{ $schoolSetting->name }}
+            </h2>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+            <div class="school-card rounded-2xl border-t-2 border-t-emerald-600 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Konsentrasi</p>
+                <p class="mt-1.5 text-2xl font-extrabold text-slate-900">{{ $majors->count() }} Jurusan</p>
+                <p class="mt-1 text-xs text-slate-500">PPLG, MPLB &amp; AT</p>
+            </div>
+            <div class="school-card rounded-2xl border-t-2 border-t-teal-600 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Akreditasi</p>
+                <p class="mt-1.5 text-2xl font-extrabold text-slate-900">&ldquo;B&rdquo;</p>
+                <p class="mt-1 text-xs text-slate-500">477/BAN-SM/SK/2023</p>
+            </div>
+            <div class="school-card rounded-2xl border-t-2 border-t-emerald-700 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">NPSN Resmi</p>
+                <p class="mt-1.5 font-mono text-xl font-extrabold text-slate-900">69955220</p>
+                <p class="mt-1 text-xs text-slate-500">Kemendikdasmen</p>
+            </div>
+            <div class="school-card rounded-2xl border-t-2 border-t-amber-500 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Prestasi</p>
+                <p class="mt-1.5 text-2xl font-extrabold text-slate-900">{{ $achievementCount }}+</p>
+                <p class="mt-1 text-xs text-slate-500">Hingga Nasional</p>
+            </div>
+            <div class="school-card rounded-2xl border-t-2 border-t-emerald-600 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Asrama</p>
+                <p class="mt-1.5 text-lg font-extrabold text-slate-900">Wajib Mondok</p>
+                <p class="mt-1 text-xs text-slate-500">PP. Al-Hikamussalafiyyah</p>
+            </div>
+            <div class="school-card rounded-2xl border-t-2 border-t-teal-600 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Beasiswa</p>
+                <p class="mt-1.5 text-2xl font-extrabold text-slate-900">3 Jalur</p>
+                <p class="mt-1 text-xs text-slate-500">Akademik, Tahfidz, Afirmasi</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Sejarah, Visi & Misi -->
-    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid gap-8 lg:grid-cols-12">
             <div class="school-card rounded-2xl p-6 sm:p-8 lg:col-span-7">
                 <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Sejarah &amp; Konsistensi</p>

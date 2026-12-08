@@ -21,11 +21,10 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('https://elarning.smk-alhikam.me')
             ->assertSee('data-parallax')
             ->assertSee('Info SPMB')
-            ->assertSee('Data &amp; Fakta', false)
+            ->assertSee('Berita &amp; Pengumuman', false)
             ->assertSee('Informasi Untuk')
             ->assertSee('Orang Tua / Wali Santri')
             ->assertSee('69955220')
-            ->assertSee('3 Jurusan')
             ->assertSee('PPLG')
             ->assertSee('MPLB')
             ->assertSee('Agribisnis Ternak');
@@ -38,6 +37,8 @@ class PublicHomeAndProfileTest extends TestCase
 
         $this->get('/profil')
             ->assertOk()
+            ->assertSee('Data &amp; Fakta', false)
+            ->assertSee('3 Jurusan')
             ->assertSee((string) $setting->founded_year)
             ->assertSee($setting->vision)
             ->assertSee('PPLG');

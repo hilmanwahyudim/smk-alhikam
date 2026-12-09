@@ -101,8 +101,16 @@ class PublicHomeAndProfileTest extends TestCase
 
         $this->get('/')
             ->assertOk()
+            ->assertSee('Lokasi Sekolah')
+            ->assertSee($setting->address)
+            ->assertSee($setting->effectiveSpmbServiceHours())
+            ->assertSee('Buka di Google Maps')
             ->assertSee('Lihat Peta di Google Maps')
-            ->assertSee($expectedMapsUrl);
+            ->assertSee($expectedMapsUrl)
+            ->assertSee('-6.7582838,107.8840802')
+            ->assertSee($expectedEmbedUrl)
+            ->assertSee('loading="lazy"', false)
+            ->assertSee('referrerpolicy="no-referrer-when-downgrade"', false);
 
         $this->get('/profil')
             ->assertOk()
@@ -122,6 +130,14 @@ class PublicHomeAndProfileTest extends TestCase
         $this->seed();
         $setting = SchoolSetting::current();
         $setting->update(['address' => '']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Lokasi Sekolah')
+            ->assertDontSee('Buka di Google Maps')
+            ->assertDontSee('Lihat Peta di Google Maps')
+            ->assertDontSee('https://maps.app.goo.gl/1DPRjrr88UPCS9GV9')
+            ->assertDontSee('maps.google.com/maps');
 
         $this->get('/profil')
             ->assertOk()

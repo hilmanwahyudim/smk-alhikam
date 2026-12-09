@@ -576,6 +576,98 @@
         </div>
     </section>
 
+    @if ($schoolSetting->address)
+        @php
+            $mapsUrl = 'https://maps.app.goo.gl/1DPRjrr88UPCS9GV9';
+            $mapsEmbedUrl = 'https://maps.google.com/maps?q=-6.7582838,107.8840802&t=&z=17&ie=UTF8&iwloc=&output=embed';
+        @endphp
+        <!-- Lokasi Sekolah -->
+        <section id="lokasi" class="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6 lg:px-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Lokasi Sekolah</p>
+                <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                    Kunjungi Kampus {{ $schoolSetting->name }}
+                </h2>
+            </div>
+
+            <div class="school-card mt-6 overflow-hidden rounded-3xl p-6 sm:p-8">
+                <div class="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+                    <div class="flex flex-col justify-between gap-6 lg:col-span-5">
+                        <div class="space-y-5">
+                            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">
+                                <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                                Peta &amp; Akses Kampus
+                            </span>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3.5 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4">
+                                    <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-800">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Alamat Lengkap</p>
+                                        <p class="mt-1 text-sm leading-relaxed text-slate-700">
+                                            {{ $schoolSetting->address }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-4">
+                                    <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Jam Pelayanan</p>
+                                        <p class="mt-1 text-sm font-semibold text-slate-800">
+                                            {{ $spmbServiceHours }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <a
+                                href="{{ $mapsUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-emerald-900/15 transition hover:brightness-110 sm:w-auto"
+                            >
+                                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Buka di Google Maps</span>
+                                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="h-full overflow-hidden rounded-2xl border border-emerald-200/80 bg-emerald-50/40">
+                            <iframe
+                                src="{{ $mapsEmbedUrl }}"
+                                title="Peta Lokasi {{ $schoolSetting->name }}"
+                                class="h-72 w-full sm:h-80 lg:h-full lg:min-h-[340px]"
+                                style="border: 0;"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
     @push('modals')
         <!-- SPMB Welcome Popup Modal -->
         <div

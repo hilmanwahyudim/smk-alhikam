@@ -487,26 +487,12 @@
 
     <!-- Banner SPMB (Jadwal Gelombang, Syarat & Narahubung WhatsApp) -->
     @php
-        $spmbTitle = $schoolSetting->spmbValue('spmb_title');
-        $spmbWaves = [
-            ['label' => 'Gelombang 1', 'value' => $schoolSetting->spmbValue('spmb_wave_1')],
-            ['label' => 'Gelombang 2', 'value' => $schoolSetting->spmbValue('spmb_wave_2')],
-            ['label' => 'Gelombang 3', 'value' => $schoolSetting->spmbValue('spmb_wave_3')],
-        ];
-        $spmbRequirements = $schoolSetting->spmbValue('spmb_requirements');
+        $spmbTitle = $schoolSetting->effectiveSpmbTitle();
+        $spmbWaves = $schoolSetting->effectiveSpmbWaves();
+        $spmbRequirements = $schoolSetting->effectiveSpmbRequirements();
         $spmbFormUrl = $schoolSetting->spmbValue('spmb_form_url');
-        $spmbServiceHours = $schoolSetting->spmbValue('spmb_service_hours');
-        $spmbWaMessage = rawurlencode('Assalamualaikum, saya ingin bertanya informasi ' . $spmbTitle . ' ' . $schoolSetting->name . '.');
-        $spmbWaContacts = [
-            [
-                'name' => $schoolSetting->spmbValue('spmb_wa_1_name'),
-                'number' => $schoolSetting->spmbValue('spmb_wa_1_number'),
-            ],
-            [
-                'name' => $schoolSetting->spmbValue('spmb_wa_2_name'),
-                'number' => $schoolSetting->spmbValue('spmb_wa_2_number'),
-            ],
-        ];
+        $spmbServiceHours = $schoolSetting->effectiveSpmbServiceHours();
+        $spmbWaContacts = $schoolSetting->effectiveSpmbWaContacts();
     @endphp
     <section id="spmb" class="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
         <div id="ppdb" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 p-8 sm:p-12 text-white shadow-xl">
@@ -523,18 +509,12 @@
                     <!-- Jadwal Gelombang 1-3 -->
                     <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                         @foreach ($spmbWaves as $wave)
-                            @php
-                                $waveLines = array_values(array_filter(
-                                    array_map('trim', preg_split('/\r\n|\r|\n/', $wave['value']) ?: []),
-                                    fn (string $line) => $line !== ''
-                                ));
-                            @endphp
                             <div class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs">
                                 <span class="font-bold text-amber-300">{{ $wave['label'] }}</span>
-                                @if (isset($waveLines[0]))
-                                    <p class="mt-1 text-white font-semibold">{{ $waveLines[0] }}</p>
+                                @if (isset($wave['lines'][0]))
+                                    <p class="mt-1 text-white font-semibold">{{ $wave['lines'][0] }}</p>
                                 @endif
-                                @foreach (array_slice($waveLines, 1) as $detailLine)
+                                @foreach (array_slice($wave['lines'], 1) as $detailLine)
                                     <p class="mt-1 text-emerald-100/85">{{ $detailLine }}</p>
                                 @endforeach
                             </div>
@@ -576,19 +556,14 @@
                         </a>
                     @endif
                     @foreach ($spmbWaContacts as $contact)
-                        @php
-                            $waDigits = \App\Models\SchoolSetting::normalizeWhatsAppNumber($contact['number']);
-                        @endphp
-                        @if ($waDigits)
-                            <a
-                                href="https://wa.me/{{ $waDigits }}?text={{ $spmbWaMessage }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
-                            >
-                                WA {{ $contact['name'] }} ({{ $contact['number'] }})
-                            </a>
-                        @endif
+                        <a
+                            href="{{ $contact['url'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                        >
+                            WA {{ $contact['name'] }} ({{ $contact['number'] }})
+                        </a>
                     @endforeach
                     <a
                         href="{{ route('news.index', ['type' => 'announcement']) }}"
@@ -600,4 +575,175 @@
             </div>
         </div>
     </section>
+
+    @push('modals')
+        <!-- SPMB Welcome Popup Modal -->
+        <div
+            data-spmb-welcome-modal
+            x-data="{
+                open: false,
+                init() {
+                    let dismissed = false;
+                    try {
+                        dismissed = sessionStorage.getItem('smk_spmb_popup_dismissed') === '1';
+                    } catch (e) {}
+                    if (!dismissed) {
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+                    }
+                },
+                markDismissed() {
+                    document.body.classList.remove('overflow-hidden');
+                    try {
+                        sessionStorage.setItem('smk_spmb_popup_dismissed', '1');
+                    } catch (e) {}
+                },
+                close() {
+                    this.open = false;
+                    this.markDismissed();
+                }
+            }"
+            x-show="open"
+            x-cloak
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @keydown.escape.window="if (open) close()"
+            @click.self="close()"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="spmb-welcome-modal-title"
+            class="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+        >
+            <div
+                x-show="open"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                class="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-emerald-900/15 bg-white shadow-2xl"
+            >
+                <!-- Header -->
+                <div class="relative shrink-0 overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 px-6 py-5 text-white sm:px-7">
+                    <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-amber-400/20 blur-2xl" aria-hidden="true"></div>
+                    <div class="relative flex items-start justify-between gap-4">
+                        <div class="min-w-0">
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-200">
+                                <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+                                {{ $spmbTitle }}
+                            </span>
+                            <h2 id="spmb-welcome-modal-title" class="mt-2.5 text-xl font-extrabold leading-tight text-white sm:text-2xl">
+                                Pendaftaran Murid Baru {{ $schoolSetting->name }}
+                            </h2>
+                            <p class="mt-1 text-xs text-emerald-100/90 sm:text-sm">
+                                Pendidikan Vokasi Modern &bull; Program Wajib Mondok &bull; Terakreditasi &ldquo;B&rdquo;
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            @click="close()"
+                            aria-label="Tutup popup SPMB"
+                            class="shrink-0 rounded-full border border-white/20 bg-white/10 p-2 text-emerald-100 transition hover:bg-white/20 hover:text-white"
+                        >
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable Body -->
+                <div class="flex-1 space-y-5 overflow-y-auto px-6 py-5 sm:px-7">
+                    <!-- Jadwal Gelombang 1-3 -->
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Jadwal Pendaftaran</p>
+                        <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                            @foreach ($spmbWaves as $wave)
+                                <div class="rounded-2xl border border-emerald-100 bg-emerald-50/55 p-3.5 text-xs">
+                                    <span class="inline-block rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800">
+                                        {{ $wave['label'] }}
+                                    </span>
+                                    @if (isset($wave['lines'][0]))
+                                        <p class="mt-2 font-bold text-slate-900">{{ $wave['lines'][0] }}</p>
+                                    @endif
+                                    @foreach (array_slice($wave['lines'], 1) as $detailLine)
+                                        <p class="mt-1 text-[11px] leading-relaxed text-slate-600">{{ $detailLine }}</p>
+                                    @endforeach
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <!-- Syarat Pendaftaran & Jam Pelayanan -->
+                    <div class="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 text-xs">
+                        <p class="font-bold text-emerald-900">Syarat Pendaftaran</p>
+                        <p class="mt-1.5 leading-relaxed text-slate-600 whitespace-pre-line">{{ $spmbRequirements }}</p>
+                        <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3 text-slate-700">
+                            <svg class="h-4 w-4 shrink-0 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Pelayanan: <strong class="text-slate-900">{{ $spmbServiceHours }}</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Quick Contact Links -->
+                    @if (count($spmbWaContacts) > 0)
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Hubungi Panitia SPMB (WhatsApp)</p>
+                            <div class="mt-2 flex flex-wrap gap-2">
+                                @foreach ($spmbWaContacts as $contact)
+                                    <a
+                                        href="{{ $contact['url'] }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3.5 py-2 text-xs font-semibold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100/70"
+                                    >
+                                        <svg class="h-3.5 w-3.5 shrink-0 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                        </svg>
+                                        <span>WA {{ $contact['name'] }} ({{ $contact['number'] }})</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="shrink-0 flex flex-col-reverse gap-2.5 border-t border-slate-100 bg-slate-50/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+                    <button
+                        type="button"
+                        @click="close()"
+                        class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                    >
+                        Tutup
+                    </button>
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <a
+                            href="#spmb"
+                            @click="close()"
+                            class="inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-xs font-bold text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-50"
+                        >
+                            Info Lengkap SPMB
+                        </a>
+                        <a
+                            href="{{ route('spmb.create') }}"
+                            @click="markDismissed()"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 py-2.5 text-xs font-extrabold text-white shadow-md shadow-emerald-900/20 transition hover:brightness-110"
+                        >
+                            <span>Daftar Online Sekarang</span>
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endpush
 @endsection

@@ -233,5 +233,7 @@
             &copy; {{ date('Y') }} {{ $schoolSetting->name }}. All rights reserved.
         </div>
     </footer>
+
+    @stack('modals')
 </body>
 </html>

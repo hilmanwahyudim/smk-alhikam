@@ -129,4 +129,61 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertDontSee('Lihat Peta di Google Maps')
             ->assertDontSee('maps.google.com/maps');
     }
+
+    public function test_homepage_renders_spmb_welcome_popup_with_dynamic_settings_and_registration_link(): void
+    {
+        $this->seed();
+
+        $setting = SchoolSetting::current();
+        $setting->update([
+            'spmb_title' => 'SPMB Tahun Ajaran 2029-2030 • Pendaftaran Dibuka',
+            'spmb_wave_1' => "10 Nov 2028 – 20 Jan 2029\nTes Seleksi: 25 Jan 2029",
+            'spmb_wave_2' => "21 Jan – 30 Mar 2029\nTes Seleksi: 05 Apr 2029",
+            'spmb_wave_3' => "01 Apr – 15 Jun 2029\nTes Seleksi: 20 Jun 2029",
+            'spmb_requirements' => 'Fc. KK 2 lembar • Fc. Akta 2 lembar • Pas Foto 3x4.',
+            'spmb_service_hours' => 'Senin – Sabtu 08.00 – 15.00 WIB',
+            'spmb_wa_1_name' => 'Panitia Putra',
+            'spmb_wa_1_number' => '0812-3456-7890',
+            'spmb_wa_2_name' => 'Panitia Putri',
+            'spmb_wa_2_number' => '0813-9876-5432',
+        ]);
+
+        $response = $this->get('/');
+        $response->assertOk();
+
+        $html = $response->getContent();
+        $popupStart = strpos($html, 'data-spmb-welcome-modal');
+        $this->assertNotFalse($popupStart, 'SPMB welcome popup modal markup should be present on homepage.');
+
+        $popupMarkup = substr($html, $popupStart);
+
+        $this->assertStringContainsString('role="dialog"', $popupMarkup);
+        $this->assertStringContainsString('aria-modal="true"', $popupMarkup);
+        $this->assertStringContainsString('x-cloak', $popupMarkup);
+        $this->assertStringContainsString('smk_spmb_popup_dismissed', $popupMarkup);
+        $this->assertStringContainsString('@keydown.escape.window', $popupMarkup);
+        $this->assertStringContainsString('@click.self="close()"', $popupMarkup);
+        $this->assertStringContainsString('SPMB Tahun Ajaran 2029-2030 • Pendaftaran Dibuka', $popupMarkup);
+        $this->assertStringContainsString('Pendaftaran Murid Baru '.$setting->name, $popupMarkup);
+        $this->assertStringContainsString('Gelombang 1', $popupMarkup);
+        $this->assertStringContainsString('10 Nov 2028 – 20 Jan 2029', $popupMarkup);
+        $this->assertStringContainsString('Gelombang 2', $popupMarkup);
+        $this->assertStringContainsString('21 Jan – 30 Mar 2029', $popupMarkup);
+        $this->assertStringContainsString('Gelombang 3', $popupMarkup);
+        $this->assertStringContainsString('01 Apr – 15 Jun 2029', $popupMarkup);
+        $this->assertStringContainsString('Fc. KK 2 lembar • Fc. Akta 2 lembar • Pas Foto 3x4.', $popupMarkup);
+        $this->assertStringContainsString('Senin – Sabtu 08.00 – 15.00 WIB', $popupMarkup);
+        $this->assertStringContainsString('Daftar Online Sekarang', $popupMarkup);
+        $this->assertStringContainsString('href="'.route('spmb.create').'"', $popupMarkup);
+        $this->assertStringContainsString('/spmb/daftar', $popupMarkup);
+        $this->assertStringContainsString('Info Lengkap SPMB', $popupMarkup);
+        $this->assertStringContainsString('href="#spmb"', $popupMarkup);
+        $this->assertStringContainsString('Tutup', $popupMarkup);
+        $this->assertStringContainsString('https://wa.me/6281234567890?text=', $popupMarkup);
+        $this->assertStringContainsString('https://wa.me/6281398765432?text=', $popupMarkup);
+
+        $this->get('/profil')
+            ->assertOk()
+            ->assertDontSee('data-spmb-welcome-modal');
+    }
 }

@@ -76,6 +76,93 @@ class SchoolSetting extends Model
     }
 
     /**
+     * Return the effective SPMB title with default fallback.
+     */
+    public function effectiveSpmbTitle(): string
+    {
+        return $this->spmbValue('spmb_title');
+    }
+
+    /**
+     * Return the 3 effective SPMB waves with parsed schedule lines.
+     *
+     * @return array<int, array{label: string, value: string, lines: array<int, string>}>
+     */
+    public function effectiveSpmbWaves(): array
+    {
+        return array_map(function (array $wave): array {
+            $value = $this->spmbValue($wave['key']);
+            $lines = array_values(array_filter(
+                array_map('trim', preg_split('/\r\n|\r|\n/', $value) ?: []),
+                fn (string $line): bool => $line !== ''
+            ));
+
+            return [
+                'label' => $wave['label'],
+                'value' => $value,
+                'lines' => $lines,
+            ];
+        }, [
+            ['key' => 'spmb_wave_1', 'label' => 'Gelombang 1'],
+            ['key' => 'spmb_wave_2', 'label' => 'Gelombang 2'],
+            ['key' => 'spmb_wave_3', 'label' => 'Gelombang 3'],
+        ]);
+    }
+
+    /**
+     * Return the effective SPMB requirements summary with default fallback.
+     */
+    public function effectiveSpmbRequirements(): string
+    {
+        return $this->spmbValue('spmb_requirements');
+    }
+
+    /**
+     * Return the effective SPMB service hours with default fallback.
+     */
+    public function effectiveSpmbServiceHours(): string
+    {
+        return $this->spmbValue('spmb_service_hours');
+    }
+
+    /**
+     * Return effective SPMB WhatsApp contacts with normalized wa.me links.
+     *
+     * @return array<int, array{name: string, number: string, digits: string, url: string}>
+     */
+    public function effectiveSpmbWaContacts(): array
+    {
+        $message = rawurlencode('Assalamualaikum, saya ingin bertanya informasi '.$this->effectiveSpmbTitle().' '.$this->name.'.');
+        $contacts = [
+            [
+                'name' => $this->spmbValue('spmb_wa_1_name'),
+                'number' => $this->spmbValue('spmb_wa_1_number'),
+            ],
+            [
+                'name' => $this->spmbValue('spmb_wa_2_name'),
+                'number' => $this->spmbValue('spmb_wa_2_number'),
+            ],
+        ];
+
+        $resolved = [];
+        foreach ($contacts as $contact) {
+            $digits = static::normalizeWhatsAppNumber($contact['number']);
+            if (! $digits) {
+                continue;
+            }
+
+            $resolved[] = [
+                'name' => $contact['name'],
+                'number' => $contact['number'],
+                'digits' => $digits,
+                'url' => 'https://wa.me/'.$digits.'?text='.$message,
+            ];
+        }
+
+        return $resolved;
+    }
+
+    /**
      * Normalize Indonesian phone/WA numbers to international digits (62...) for wa.me links.
      */
     public static function normalizeWhatsAppNumber(?string $number): ?string

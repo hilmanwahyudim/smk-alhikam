@@ -116,6 +116,7 @@ class PublicContentPagesTest extends TestCase
             ->assertSee('<lastmod>', false)
             ->assertDontSee($draft->slug);
 
+        $this->assertStringStartsWith('<'.'?xml version="1.0" encoding="UTF-8"?'.">\n", $response->getContent());
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
     }
 }

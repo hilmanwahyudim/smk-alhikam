@@ -25,11 +25,12 @@ class SitemapController extends Controller
             ->orderByDesc('id')
             ->get(['slug', 'published_at', 'updated_at']);
 
-        return response()
-            ->view('sitemap', [
-                'staticUrls' => $staticUrls,
-                'posts' => $posts,
-            ], 200)
+        $xml = '<'.'?xml version="1.0" encoding="UTF-8"?'.">\n".view('sitemap', [
+            'staticUrls' => $staticUrls,
+            'posts' => $posts,
+        ])->render();
+
+        return response($xml, 200)
             ->header('Content-Type', 'application/xml');
     }
 }

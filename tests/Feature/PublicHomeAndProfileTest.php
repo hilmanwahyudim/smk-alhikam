@@ -96,14 +96,13 @@ class PublicHomeAndProfileTest extends TestCase
     {
         $this->seed();
         $setting = SchoolSetting::current();
-        $encodedAddress = rawurlencode(trim((string) $setting->address));
-        $expectedSearchUrl = 'https://www.google.com/maps/search/?api=1&query='.$encodedAddress;
-        $expectedEmbedUrl = 'https://maps.google.com/maps?q='.$encodedAddress.'&t=&z=15&ie=UTF8&iwloc=&output=embed';
+        $expectedMapsUrl = 'https://maps.app.goo.gl/1DPRjrr88UPCS9GV9';
+        $expectedEmbedUrl = 'https://maps.google.com/maps?q=-6.7582838,107.8840802&t=&z=17&ie=UTF8&iwloc=&output=embed';
 
         $this->get('/')
             ->assertOk()
             ->assertSee('Lihat Peta di Google Maps')
-            ->assertSee($expectedSearchUrl);
+            ->assertSee($expectedMapsUrl);
 
         $this->get('/profil')
             ->assertOk()
@@ -111,7 +110,8 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee($setting->address)
             ->assertSee('Buka di Google Maps')
             ->assertSee('Lihat Peta di Google Maps')
-            ->assertSee($expectedSearchUrl)
+            ->assertSee($expectedMapsUrl)
+            ->assertSee('-6.7582838,107.8840802')
             ->assertSee($expectedEmbedUrl)
             ->assertSee('loading="lazy"', false)
             ->assertSee('referrerpolicy="no-referrer-when-downgrade"', false);
@@ -127,6 +127,7 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertOk()
             ->assertDontSee('Buka di Google Maps')
             ->assertDontSee('Lihat Peta di Google Maps')
+            ->assertDontSee('https://maps.app.goo.gl/1DPRjrr88UPCS9GV9')
             ->assertDontSee('maps.google.com/maps');
     }
 

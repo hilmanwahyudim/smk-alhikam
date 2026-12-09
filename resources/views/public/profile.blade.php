@@ -8,12 +8,11 @@
         $yearsConsistent = max(1, (int) date('Y') - (int) ($schoolSetting->founded_year ?: 2012));
         $missionItems = array_values(array_filter(array_map('trim', explode("\n", (string) $schoolSetting->mission))));
         $schoolAddress = trim((string) $schoolSetting->address);
-        $mapsQuery = $schoolAddress !== '' ? rawurlencode($schoolAddress) : null;
-        $mapsSearchUrl = $mapsQuery !== null
-            ? 'https://www.google.com/maps/search/?api=1&query=' . $mapsQuery
+        $mapsUrl = $schoolAddress !== ''
+            ? 'https://maps.app.goo.gl/1DPRjrr88UPCS9GV9'
             : null;
-        $mapsEmbedUrl = $mapsQuery !== null
-            ? 'https://maps.google.com/maps?q=' . $mapsQuery . '&t=&z=15&ie=UTF8&iwloc=&output=embed'
+        $mapsEmbedUrl = $schoolAddress !== ''
+            ? 'https://maps.google.com/maps?q=-6.7582838,107.8840802&t=&z=17&ie=UTF8&iwloc=&output=embed'
             : null;
         $serviceHours = (method_exists($schoolSetting, 'effectiveSpmbServiceHours')
             ? $schoolSetting->effectiveSpmbServiceHours()
@@ -217,7 +216,7 @@
         </div>
     </section>
 
-    @if ($mapsSearchUrl && $mapsEmbedUrl)
+    @if ($mapsUrl && $mapsEmbedUrl)
         <!-- Lokasi Sekolah -->
         <section id="lokasi" class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
             <div>
@@ -270,7 +269,7 @@
 
                         <div>
                             <a
-                                href="{{ $mapsSearchUrl }}"
+                                href="{{ $mapsUrl }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-emerald-900/15 transition hover:brightness-110 sm:w-auto"

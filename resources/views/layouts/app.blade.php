@@ -2,7 +2,7 @@
     $schoolSetting = $schoolSetting ?? \App\Models\SchoolSetting::current();
     $schoolAddress = trim((string) $schoolSetting->address);
     $schoolMapsUrl = $schoolAddress !== ''
-        ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($schoolAddress)
+        ? 'https://maps.app.goo.gl/1DPRjrr88UPCS9GV9'
         : null;
     $navLinks = [
         ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Major;
+use App\Models\SchoolSetting;
 use App\Models\SpmbRegistration;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,6 +50,27 @@ class SpmbRegistrationTest extends TestCase
         foreach ($majors as $major) {
             $response->assertSee($major->name);
         }
+    }
+
+    public function test_public_spmb_form_renders_faq_spmb_accordion_section(): void
+    {
+        $schoolSetting = SchoolSetting::current();
+
+        $this->get(route('spmb.create'))
+            ->assertOk()
+            ->assertSee('id="faq-spmb"', false)
+            ->assertSee('TANYA JAWAB SPMB')
+            ->assertSee('Pertanyaan yang Sering')
+            ->assertSee('Diajukan (FAQ)')
+            ->assertSee('x-data="{ openFaq: 0 }"', false)
+            ->assertSee('Apakah siswa baru wajib mondok (tinggal di asrama pesantren)?')
+            ->assertSee('Program beasiswa apa saja yang tersedia di SMK Plus Al-Hikam?')
+            ->assertSee('Apa saja berkas yang perlu disiapkan dan bagaimana alur setelah daftar online?')
+            ->assertSee('Konsentrasi keahlian apa saja yang tersedia dan bagaimana program PKL-nya?')
+            ->assertSee('Kapan jadwal pendaftaran Gelombang 1-3 dan jam pelayanan panitia?')
+            ->assertSee($schoolSetting->effectiveSpmbRequirements())
+            ->assertSee($schoolSetting->effectiveSpmbServiceHours())
+            ->assertSee(route('spmb.status'));
     }
 
     public function test_public_spmb_submission_validates_required_and_invalid_inputs(): void

@@ -397,4 +397,235 @@
             </div>
         </div>
     </section>
+
+    @php
+        $spmbRequirements = $schoolSetting->effectiveSpmbRequirements();
+        $spmbServiceHours = $schoolSetting->effectiveSpmbServiceHours();
+        $spmbWaves = $schoolSetting->effectiveSpmbWaves();
+        $spmbWaContacts = $schoolSetting->effectiveSpmbWaContacts();
+        $primaryWaContact = $spmbWaContacts[0] ?? null;
+        $faqWaUrl = $primaryWaContact['url']
+            ?? 'https://wa.me/6282117872516?text=' . rawurlencode('Assalamualaikum, saya ingin bertanya informasi SPMB 2027-2028 ' . $schoolSetting->name . '.');
+
+        $faqItems = [
+            [
+                'number' => '01',
+                'question' => 'Apakah siswa baru wajib mondok (tinggal di asrama pesantren)?',
+                'type' => 'mondok',
+            ],
+            [
+                'number' => '02',
+                'question' => 'Program beasiswa apa saja yang tersedia di SMK Plus Al-Hikam?',
+                'type' => 'beasiswa',
+            ],
+            [
+                'number' => '03',
+                'question' => 'Apa saja berkas yang perlu disiapkan dan bagaimana alur setelah daftar online?',
+                'type' => 'berkas',
+            ],
+            [
+                'number' => '04',
+                'question' => 'Konsentrasi keahlian apa saja yang tersedia dan bagaimana program PKL-nya?',
+                'type' => 'jurusan',
+            ],
+            [
+                'number' => '05',
+                'question' => 'Kapan jadwal pendaftaran Gelombang 1-3 dan jam pelayanan panitia?',
+                'type' => 'jadwal',
+            ],
+        ];
+    @endphp
+
+    <!-- Accordion FAQ SPMB -->
+    <section id="faq-spmb" class="border-t border-emerald-900/10 bg-gradient-to-b from-[#f7faf8] to-white py-12 sm:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
+                            TANYA JAWAB SPMB
+                        </span>
+                    </div>
+                    <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                        Pertanyaan yang Sering <span class="text-emerald-700">Diajukan (FAQ)</span>
+                    </h2>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Temukan informasi lengkap seputar Program Wajib Mondok, beasiswa, alur pendaftaran, hingga jadwal seleksi. Butuh bantuan lebih lanjut? Hubungi
+                        <a
+                            href="{{ $faqWaUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-semibold text-emerald-700 underline decoration-emerald-300 underline-offset-4 transition hover:text-emerald-900"
+                        >WhatsApp panitia</a>
+                        atau pantau pendaftaran di
+                        <a
+                            href="{{ route('spmb.status') }}"
+                            class="font-semibold text-emerald-700 underline decoration-emerald-300 underline-offset-4 transition hover:text-emerald-900"
+                        >Cek Status Pendaftaran</a>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a
+                        href="{{ route('spmb.status') }}"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-2xs transition hover:border-emerald-400 hover:bg-emerald-50"
+                    >
+                        <span>Cek Status Pendaftaran</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a
+                        href="{{ $faqWaUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-emerald-900/15 transition hover:brightness-110"
+                    >
+                        <span>Tanya via WhatsApp</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div x-data="{ openFaq: 0 }" class="mt-8 space-y-3.5">
+                @foreach ($faqItems as $idx => $faq)
+                    <div
+                        class="school-card overflow-hidden rounded-2xl transition-colors"
+                        :class="openFaq === {{ $idx }} ? 'border-emerald-300 ring-1 ring-emerald-500/15' : 'hover:border-emerald-200'"
+                    >
+                        <h3>
+                            <button
+                                type="button"
+                                @click="openFaq = openFaq === {{ $idx }} ? null : {{ $idx }}"
+                                :aria-expanded="openFaq === {{ $idx }}"
+                                aria-controls="faq-spmb-panel-{{ $idx }}"
+                                class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                            >
+                                <span class="flex min-w-0 items-center gap-3.5">
+                                    <span
+                                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-extrabold transition-colors"
+                                        :class="openFaq === {{ $idx }} ? 'bg-emerald-700 text-white' : 'border border-emerald-200/80 bg-emerald-50 text-emerald-800'"
+                                    >
+                                        {{ $faq['number'] }}
+                                    </span>
+                                    <span class="text-sm font-bold leading-snug text-slate-900 sm:text-base">
+                                        {{ $faq['question'] }}
+                                    </span>
+                                </span>
+                                <span
+                                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors"
+                                    :class="openFaq === {{ $idx }} ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-slate-50 text-slate-500'"
+                                >
+                                    <svg
+                                        class="h-4 w-4 transition-transform duration-200"
+                                        :class="openFaq === {{ $idx }} ? 'rotate-180' : ''"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                        aria-hidden="true"
+                                    >
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </h3>
+
+                        <div
+                            id="faq-spmb-panel-{{ $idx }}"
+                            x-show="openFaq === {{ $idx }}"
+                            @if ($idx !== 0) x-cloak @endif
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 -translate-y-1"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 -translate-y-1"
+                            class="border-t border-emerald-100/80 bg-emerald-50/25 px-5 py-4 text-sm leading-relaxed text-slate-600 sm:px-6 sm:py-5"
+                        >
+                            @if ($faq['type'] === 'mondok')
+                                <p>
+                                    <strong class="font-semibold text-slate-900">Ya, seluruh siswa baru mengikuti Program Wajib Mondok</strong> di asrama Pondok Pesantren Al-Hikamussalafiyyah Sumedang. {{ $schoolSetting->name }} mengusung model pendidikan vokasi terpadu pesantren yang memadukan pembelajaran formal kejuruan SMK dengan pembinaan diniyah harian seperti Tahfidz Al-Qur&rsquo;an, Tahsin, Muroja&rsquo;ah, dan kajian Kitab Kuning secara seimbang dan terjadwal.
+                                </p>
+                            @elseif ($faq['type'] === 'beasiswa')
+                                <p>
+                                    {{ $schoolSetting->name }} menyediakan 3 jalur program beasiswa bagi calon murid baru yang memenuhi persyaratan:
+                                </p>
+                                <ul class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                                    <li class="rounded-xl border border-emerald-100 bg-white p-3">
+                                        <p class="text-xs font-bold text-emerald-900">Beasiswa Prestasi Akademik</p>
+                                        <p class="mt-1 text-xs text-slate-600">Diperuntukkan bagi calon murid berprestasi akademik maupun juara lomba tingkat kabupaten/provinsi/nasional.</p>
+                                    </li>
+                                    <li class="rounded-xl border border-amber-200/70 bg-amber-50/40 p-3">
+                                        <p class="text-xs font-bold text-amber-900">Beasiswa Tahfidz Al-Qur&rsquo;an</p>
+                                        <p class="mt-1 text-xs text-slate-600">Diberikan bagi calon santri yang memiliki hafalan Al-Qur&rsquo;an serta lulus uji tahfidz saat seleksi.</p>
+                                    </li>
+                                    <li class="rounded-xl border border-emerald-100 bg-white p-3">
+                                        <p class="text-xs font-bold text-emerald-900">Beasiswa Afirmasi Pendidikan</p>
+                                        <p class="mt-1 text-xs text-slate-600">Program dukungan pendidikan bagi calon murid dari keluarga kurang mampu yang memiliki semangat belajar tinggi.</p>
+                                    </li>
+                                </ul>
+                                <p class="mt-2.5 text-xs text-slate-500">
+                                    Cantumkan rencana pengajuan beasiswa Anda pada kolom <strong class="font-semibold text-slate-700">Catatan Tambahan / Informasi Beasiswa</strong> di formulir pendaftaran di atas.
+                                </p>
+                            @elseif ($faq['type'] === 'berkas')
+                                <p>
+                                    Setelah mengisi formulir pendaftaran online, Anda akan langsung menerima <strong class="font-semibold text-slate-900">kode pendaftaran unik</strong> (format <span class="font-mono font-semibold text-emerald-800">SPMB-2027-XXXX</span>). Simpan kode tersebut untuk memantau status seleksi dan mencetak bukti pendaftaran di halaman
+                                    <a href="{{ route('spmb.status') }}" class="font-semibold text-emerald-700 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-900">Cek Status Pendaftaran</a>.
+                                </p>
+                                <div class="mt-3 rounded-xl border border-emerald-100 bg-white p-3.5">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Berkas Fisik Saat Verifikasi (Masing-Masing 2 Lembar)</p>
+                                    <p class="mt-1.5 text-xs leading-relaxed text-slate-700 whitespace-pre-line">{{ $spmbRequirements }}</p>
+                                </div>
+                            @elseif ($faq['type'] === 'jurusan')
+                                <p>
+                                    {{ $schoolSetting->name }} membuka <strong class="font-semibold text-slate-900">3 konsentrasi keahlian unggulan</strong>, yaitu:
+                                    <strong class="font-semibold text-emerald-900">Pengembangan Perangkat Lunak &amp; GIM (PPLG)</strong>,
+                                    <strong class="font-semibold text-emerald-900">Manajemen Perkantoran &amp; Layanan Bisnis (MPLB)</strong>, dan
+                                    <strong class="font-semibold text-emerald-900">Agribisnis Ternak</strong>.
+                                </p>
+                                <p class="mt-2">
+                                    Seluruh siswa dibekali pelatihan kompetensi berkala dan wajib mengikuti <strong class="font-semibold text-slate-900">Praktik Kerja Lapangan (PKL)</strong> bersama mitra Dunia Usaha dan Dunia Industri (DUDI) sesuai bidang jurusannya agar lulusan siap kerja, berwirausaha, maupun melanjutkan pendidikan ke perguruan tinggi.
+                                </p>
+                            @elseif ($faq['type'] === 'jadwal')
+                                <p>
+                                    Pendaftaran SPMB Tahun Ajaran 2027-2028 dibuka dalam 3 gelombang dengan jam pelayanan panitia
+                                    <strong class="font-semibold text-slate-900">{{ $spmbServiceHours }}</strong>:
+                                </p>
+                                <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                                    @foreach ($spmbWaves as $wave)
+                                        <div class="rounded-xl border border-emerald-100 bg-white p-3 text-xs">
+                                            <span class="inline-block rounded-md bg-amber-100 px-2 py-0.5 font-bold text-amber-800">
+                                                {{ $wave['label'] }}
+                                            </span>
+                                            @if (isset($wave['lines'][0]))
+                                                <p class="mt-1.5 font-bold text-slate-900">{{ $wave['lines'][0] }}</p>
+                                            @endif
+                                            @foreach (array_slice($wave['lines'], 1) as $detailLine)
+                                                <p class="mt-0.5 text-slate-600">{{ $detailLine }}</p>
+                                            @endforeach
+                                        </div>
+                                    @endforeach
+                                </div>
+                                @if (count($spmbWaContacts) > 0)
+                                    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                                        <span class="font-semibold text-slate-700">Konsultasi langsung panitia:</span>
+                                        @foreach ($spmbWaContacts as $contact)
+                                            <a
+                                                href="{{ $contact['url'] }}"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-white px-2.5 py-1 font-semibold text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-50"
+                                            >
+                                                <span>WA {{ $contact['name'] }} ({{ $contact['number'] }})</span>
+                                                <span aria-hidden="true">&nearr;</span>
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
 @endsection

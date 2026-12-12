@@ -82,13 +82,15 @@
             @forelse ($achievements as $achievement)
                 <article class="school-card school-card-hover overflow-hidden rounded-2xl flex flex-col">
                     @if ($achievement->image_path)
-                        <img
-                            src="{{ $achievement->image_path }}"
-                            alt="{{ $achievement->title }}"
-                            class="h-44 w-full object-cover border-b border-slate-200"
-                        >
+                        <div class="relative aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
+                            <img
+                                src="{{ $achievement->image_path }}"
+                                alt="{{ $achievement->title }}"
+                                class="absolute inset-0 h-full w-full object-cover"
+                            >
+                        </div>
                     @else
-                        <div class="flex h-44 w-full items-center justify-center border-b border-emerald-100 bg-gradient-to-br from-amber-50 via-white to-emerald-50">
+                        <div class="flex aspect-[4/5] w-full items-center justify-center border-b border-emerald-100 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-6 text-center">
                             <span class="font-mono text-sm font-bold uppercase tracking-widest text-amber-700">
                                 {{ $achievement->rank }}
                             </span>

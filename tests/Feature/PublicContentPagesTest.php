@@ -24,7 +24,9 @@ class PublicContentPagesTest extends TestCase
             'status' => 'draft',
         ]);
 
-        $this->get('/prestasi-galeri')->assertOk();
+        $this->get('/prestasi-galeri')
+            ->assertOk()
+            ->assertSee('aspect-[4/5]', false);
         $this->get('/guru')->assertOk();
         $this->get('/berita?type=announcement')->assertOk();
         $this->get('/berita/'.$draft->slug)->assertNotFound();

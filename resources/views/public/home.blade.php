@@ -402,7 +402,7 @@
             <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
                 <!-- Featured Lead Card -->
                 <article class="{{ $gridAchievements->isNotEmpty() ? 'lg:col-span-5' : 'lg:col-span-12' }} group flex flex-col overflow-hidden rounded-3xl border border-emerald-900/15 bg-emerald-950 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/15">
-                    <div class="relative min-h-[260px] flex-1 overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 sm:min-h-[300px]">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 lg:aspect-auto lg:min-h-[420px] lg:flex-1">
                         @if ($leadAchievement->image_path)
                             <img
                                 src="{{ $leadAchievement->image_path }}"
@@ -411,7 +411,7 @@
                             >
                             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/20 to-transparent" aria-hidden="true"></div>
                         @else
-                            <div class="flex h-full min-h-[260px] w-full flex-col items-center justify-center bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 p-6 text-center sm:min-h-[300px]">
+                            <div class="absolute inset-0 flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 p-6 text-center">
                                 <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/15 text-amber-300">
                                     <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 21h8m-4-4v4m-5.5-9.5a5.5 5.5 0 0011 0V5h-11v6.5zM6.5 6H4a1 1 0 00-1 1v1a3 3 0 003 3h.5M17.5 6H20a1 1 0 011 1v1a3 3 0 01-3 3h-.5" />
@@ -461,15 +461,15 @@
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:col-span-7">
                         @foreach ($gridAchievements as $achievement)
                             <article class="school-card school-card-hover group flex flex-col overflow-hidden rounded-2xl bg-white">
-                                <div class="relative h-36 overflow-hidden bg-gradient-to-br from-amber-50 via-orange-50/70 to-emerald-50">
+                                <div class="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-amber-50 via-orange-50/70 to-emerald-50">
                                     @if ($achievement->image_path)
                                         <img
                                             src="{{ $achievement->image_path }}"
                                             alt="{{ $achievement->title }}"
-                                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                            class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                         >
                                     @else
-                                        <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-50 via-amber-100/50 to-emerald-50 p-4 text-center">
+                                        <div class="flex aspect-[4/5] h-full w-full items-center justify-center bg-gradient-to-br from-amber-50 via-amber-100/50 to-emerald-50 p-4 text-center">
                                             <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-800/80">
                                                 {{ $achievement->level }} {{ $achievement->year }}
                                             </span>

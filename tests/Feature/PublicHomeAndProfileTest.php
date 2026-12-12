@@ -285,6 +285,7 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('Prestasi Santri')
             ->assertSee('Juara Nasional Robotika Santri 2026')
             ->assertSee('Tim Robotika PPLG')
+            ->assertSee('aspect-[4/5]', false)
             ->assertDontSee('Kejuaraan Lama Tahun 2024');
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\ActivityPhoto;
 use App\Models\SchoolSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -209,5 +210,39 @@ class PublicHomeAndProfileTest extends TestCase
         $this->get('/profil')
             ->assertOk()
             ->assertDontSee('data-spmb-welcome-modal');
+    }
+
+    public function test_homepage_gallery_displays_at_most_four_latest_activity_photos(): void
+    {
+        $this->seed();
+
+        ActivityPhoto::create([
+            'title' => 'Pekan Inovasi Santri 2026',
+            'category' => 'Kejuruan',
+            'activity_date' => '2026-12-01',
+            'description' => 'Pameran proyek dan karya teknologi santri.',
+            'image_path' => '/images/dummy/activity-1.svg',
+        ]);
+
+        ActivityPhoto::create([
+            'title' => 'Wisuda Tahfidz Angkatan 2026',
+            'category' => 'Keasramaan',
+            'activity_date' => '2026-12-10',
+            'description' => 'Prosesi wisuda tahfidz Al-Qur\'an santri.',
+            'image_path' => '/images/dummy/achievement-1.svg',
+        ]);
+
+        $this->assertGreaterThan(4, ActivityPhoto::count());
+
+        $response = $this->get('/');
+
+        $response->assertOk()
+            ->assertViewHas('activityPhotos', fn ($photos) => $photos->count() === 4)
+            ->assertSee('Wisuda Tahfidz Angkatan 2026')
+            ->assertSee('Pekan Inovasi Santri 2026')
+            ->assertSee('Praktikum Agribisnis Ternak &amp; Ekstrakurikuler Pramuka', false)
+            ->assertSee('Sidang Laporan PKL, Fiber Optik &amp; IoT Smart Home', false)
+            ->assertDontSee('Pembelajaran Kitab Kuning &amp; Majelis Simaan', false)
+            ->assertDontSee('Tahfidz Al-Qur&#039;an &amp; Setoran Hafalan', false);
     }
 }

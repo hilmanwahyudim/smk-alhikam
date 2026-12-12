@@ -89,13 +89,16 @@ class SchoolDummySeeder extends Seeder
             Major::query()->updateOrCreate(['slug' => $major['slug']], $major);
         }
 
-        ActivityPhoto::query()->whereIn('title', [
-            'Bootcamp Pemrograman Web Laravel Kelas XI PPLG',
-            'Kunjungan Industri ke Software House Nasional',
-            'Pelatihan Jaringan Fiber Optik & Mikrotik',
-            'Workshop UI/UX & Pengembangan Gim Edukasi',
-            'Pekan Kreativitas & Expo Karya Siswa',
-        ])->delete();
+        ActivityPhoto::query()
+            ->whereIn('title', [
+                'Bootcamp Pemrograman Web Laravel Kelas XI PPLG',
+                'Kunjungan Industri ke Software House Nasional',
+                'Pelatihan Jaringan Fiber Optik & Mikrotik',
+                'Workshop UI/UX & Pengembangan Gim Edukasi',
+                'Pekan Kreativitas & Expo Karya Siswa',
+            ])
+            ->orWhere('image_path', '/images/dummy/news-1.svg')
+            ->delete();
 
         $photos = [
             [
@@ -110,7 +113,7 @@ class SchoolDummySeeder extends Seeder
                 'category' => 'Keasramaan',
                 'activity_date' => '2026-09-22',
                 'description' => 'Kajian Nahwu Shorof, Fiqih, Tauhid, serta Majelis Simaan Al-Qur\'an rutin di lingkungan Pondok Pesantren Al-Hikamussalafiyyah.',
-                'image_path' => '/images/dummy/news-1.svg',
+                'image_path' => '/images/dummy/activity-1.svg',
             ],
             [
                 'title' => 'Sidang Laporan PKL, Fiber Optik & IoT Smart Home',

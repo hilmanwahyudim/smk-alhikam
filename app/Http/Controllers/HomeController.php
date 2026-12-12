@@ -28,7 +28,7 @@ class HomeController extends Controller
         $activityPhotos = ActivityPhoto::query()
             ->orderByDesc('activity_date')
             ->latest('id')
-            ->limit(6)
+            ->take(4)
             ->get();
         $newsPosts = NewsPost::published()
             ->orderByDesc('published_at')

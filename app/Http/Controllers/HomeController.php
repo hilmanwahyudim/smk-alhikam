@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Achievement;
 use App\Models\ActivityPhoto;
+use App\Models\IndustryPartner;
 use App\Models\Major;
 use App\Models\NewsPost;
 use App\Models\SchoolSetting;
 use App\Models\Teacher;
+use App\Models\Testimonial;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -38,6 +40,14 @@ class HomeController extends Controller
         $teachers = Teacher::ordered()
             ->limit(4)
             ->get();
+        $industryPartners = IndustryPartner::active()
+            ->ordered()
+            ->take(8)
+            ->get();
+        $testimonials = Testimonial::active()
+            ->ordered()
+            ->take(3)
+            ->get();
 
         return view('public.home', compact(
             'schoolSetting',
@@ -46,7 +56,9 @@ class HomeController extends Controller
             'achievements',
             'activityPhotos',
             'newsPosts',
-            'teachers'
+            'teachers',
+            'industryPartners',
+            'testimonials'
         ));
     }
 }

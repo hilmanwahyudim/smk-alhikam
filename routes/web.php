@@ -5,12 +5,14 @@ use App\Http\Controllers\Admin\AchievementController as AdminAchievementControll
 use App\Http\Controllers\Admin\ActivityPhotoController as AdminActivityPhotoController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\IndustryPartnerController as AdminIndustryPartnerController;
 use App\Http\Controllers\Admin\MajorController as AdminMajorController;
 use App\Http\Controllers\Admin\NewsPostController as AdminNewsPostController;
 use App\Http\Controllers\Admin\SchoolSettingController as AdminSchoolSettingController;
 use App\Http\Controllers\Admin\SpmbRegistrationController as AdminSpmbRegistrationController;
 use App\Http\Controllers\Admin\StudentWorkController as AdminStudentWorkController;
 use App\Http\Controllers\Admin\TeacherController as AdminTeacherController;
+use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ProfileController;
@@ -55,6 +57,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('works', AdminStudentWorkController::class)->except(['show']);
         Route::resource('news', AdminNewsPostController::class)->except(['show']);
         Route::resource('teachers', AdminTeacherController::class)->except(['show']);
+        Route::resource('partners', AdminIndustryPartnerController::class)->except(['show']);
+        Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
 
         Route::get('/spmb', [AdminSpmbRegistrationController::class, 'index'])->name('spmb.index');
         Route::get('/spmb/export', [AdminSpmbRegistrationController::class, 'export'])->name('spmb.export');

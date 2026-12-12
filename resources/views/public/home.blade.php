@@ -716,6 +716,165 @@
         </div>
     </section>
 
+    <!-- Mitra Industri (DUDI / Tempat PKL) & Testimoni Alumni & Wali Santri -->
+    @if ($industryPartners->isNotEmpty() || $testimonials->isNotEmpty())
+        <section id="mitra" class="relative mb-12 overflow-hidden border-y border-emerald-900/10 bg-white py-16">
+            <div class="pointer-events-none absolute inset-0 bg-cyber-grid opacity-45" aria-hidden="true"></div>
+
+            <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                @if ($industryPartners->isNotEmpty())
+                    <!-- Top Block: Mitra Industri & Tempat PKL -->
+                    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                        <div class="min-w-0 max-w-2xl">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                                <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
+                                    KEMITRAAN &amp; PRAKTIK INDUSTRI
+                                </span>
+                            </div>
+                            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                                Mitra <span class="text-emerald-700">Industri &amp; DUDI</span>
+                            </h2>
+                            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                                Jejaring dunia usaha, dunia industri, dan instansi tempat Praktik Kerja Lapangan (PKL) santri PPLG, MPLB, dan Agribisnis Ternak.
+                            </p>
+                        </div>
+                        <span class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-emerald-200/90 bg-emerald-50/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-900 sm:self-end">
+                            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                            Mitra Industri &amp; Tempat PKL
+                        </span>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($industryPartners as $partner)
+                            @php
+                                $partnerWords = collect(preg_split('/\s+/', trim($partner->name)) ?: [])
+                                    ->map(fn ($word) => trim($word, ".,()"))
+                                    ->filter(fn ($word) => $word !== '' && ! in_array(mb_strtoupper($word), ['PT', 'CV', 'UD', 'PD', 'KOPERASI', 'KANTOR'], true));
+                                if ($partnerWords->isEmpty()) {
+                                    $partnerWords = collect(preg_split('/\s+/', trim($partner->name)) ?: [])->filter();
+                                }
+                                $partnerInitials = $partnerWords
+                                    ->take(2)
+                                    ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
+                                    ->implode('');
+                            @endphp
+                            <article class="school-card school-card-hover flex flex-col justify-between rounded-2xl p-5">
+                                <div>
+                                    <div class="flex items-start justify-between gap-3">
+                                        @if ($partner->logo_path)
+                                            <img
+                                                src="{{ $partner->logo_path }}"
+                                                alt="Logo {{ $partner->name }}"
+                                                class="h-12 w-12 shrink-0 rounded-xl border border-emerald-100 bg-white object-contain p-1.5 shadow-2xs"
+                                            >
+                                        @else
+                                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-gradient-to-br from-emerald-100 via-emerald-50 to-teal-100 font-mono text-sm font-extrabold tracking-tight text-emerald-900">
+                                                {{ $partnerInitials ?: 'MI' }}
+                                            </div>
+                                        @endif
+
+                                        @if ($partner->major_focus)
+                                            <span class="inline-flex items-center rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                                                {{ $partner->major_focus }}
+                                            </span>
+                                        @endif
+                                    </div>
+
+                                    <h3 class="mt-4 text-sm font-extrabold leading-snug text-slate-900 sm:text-base">
+                                        {{ $partner->name }}
+                                    </h3>
+
+                                    @if ($partner->sector)
+                                        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                                            {{ $partner->sector }}
+                                        </p>
+                                    @endif
+                                </div>
+
+                                @if ($partner->city)
+                                    <div class="mt-4 flex items-center gap-1.5 border-t border-emerald-100/80 pt-3 text-xs font-medium text-slate-500">
+                                        <svg class="h-3.5 w-3.5 shrink-0 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                        <span class="truncate">{{ $partner->city }}</span>
+                                    </div>
+                                @endif
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+
+                @if ($testimonials->isNotEmpty())
+                    <!-- Bottom Block: Kata Alumni & Wali Santri -->
+                    <div class="{{ $industryPartners->isNotEmpty() ? 'mt-14 border-t border-emerald-900/10 pt-12' : '' }}">
+                        <div class="max-w-2xl">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                                <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
+                                    TESTIMONI &amp; KEPERCAYAAN
+                                </span>
+                            </div>
+                            <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                                Kata <span class="text-emerald-700">Alumni &amp; Wali Santri</span>
+                            </h2>
+                            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                                Pengalaman nyata lulusan dan orang tua santri selama menempuh pendidikan vokasi serta kepesantrenan di {{ $schoolSetting->name }}.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+                            @foreach ($testimonials as $testimonial)
+                                @php
+                                    $authorInitials = collect(explode(' ', trim($testimonial->name)))
+                                        ->filter()
+                                        ->take(2)
+                                        ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+                                        ->implode('');
+                                @endphp
+                                <article class="school-card school-card-hover relative flex flex-col justify-between rounded-3xl p-6">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-200/80 bg-amber-50 text-amber-600" aria-hidden="true">
+                                                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                                    <path d="M11.3 5.2C7.4 6.5 5 9.6 5 13.7c0 2.9 1.9 5.1 4.5 5.1 2.3 0 4-1.7 4-3.9 0-2.1-1.5-3.6-3.5-3.6-.5 0-1 .1-1.4.3.4-2 1.8-3.6 3.7-4.5l-1-1.9zm8.4 0c-3.9 1.3-6.3 4.4-6.3 8.5 0 2.9 1.9 5.1 4.5 5.1 2.3 0 4-1.7 4-3.9 0-2.1-1.5-3.6-3.5-3.6-.5 0-1 .1-1.4.3.4-2 1.8-3.6 3.7-4.5l-1-1.9z" />
+                                                </svg>
+                                            </span>
+                                            <span class="h-1.5 w-8 rounded-full bg-gradient-to-r from-emerald-500/50 to-amber-400/50" aria-hidden="true"></span>
+                                        </div>
+
+                                        <blockquote class="mt-4 text-sm leading-relaxed text-slate-700">
+                                            &ldquo;{{ $testimonial->quote }}&rdquo;
+                                        </blockquote>
+                                    </div>
+
+                                    <div class="mt-6 flex items-center gap-3.5 border-t border-emerald-100/80 pt-4">
+                                        @if ($testimonial->photo_path)
+                                            <img
+                                                src="{{ $testimonial->photo_path }}"
+                                                alt="{{ $testimonial->name }}"
+                                                class="h-11 w-11 shrink-0 rounded-2xl border border-emerald-100 bg-slate-100 object-cover"
+                                            >
+                                        @else
+                                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-amber-100 font-mono text-xs font-extrabold text-emerald-900">
+                                                {{ $authorInitials ?: 'AL' }}
+                                            </div>
+                                        @endif
+                                        <div class="min-w-0">
+                                            <p class="truncate text-sm font-bold text-slate-900">{{ $testimonial->name }}</p>
+                                            <p class="truncate text-xs font-medium text-emerald-700">{{ $testimonial->role }}</p>
+                                        </div>
+                                    </div>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </section>
+    @endif
+
     <!-- Banner SPMB Minimalis -->
     @php
         $spmbTitle = $schoolSetting->effectiveSpmbTitle();

@@ -4,11 +4,13 @@ namespace Database\Seeders;
 
 use App\Models\Achievement;
 use App\Models\ActivityPhoto;
+use App\Models\IndustryPartner;
 use App\Models\Major;
 use App\Models\NewsPost;
 use App\Models\SchoolSetting;
 use App\Models\StudentWork;
 use App\Models\Teacher;
+use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -407,6 +409,101 @@ class SchoolDummySeeder extends Seeder
 
         foreach ($studentWorks as $work) {
             StudentWork::query()->updateOrCreate(['slug' => $work['slug']], $work);
+        }
+
+        $industryPartners = [
+            [
+                'name' => 'PT. Telkom Indonesia (Witel Bandung)',
+                'sector' => 'Telekomunikasi & Infrastruktur Digital',
+                'major_focus' => 'PPLG',
+                'city' => 'Bandung',
+                'logo_path' => null,
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'CV. Nusantara Digital Studio',
+                'sector' => 'Software House & Pengembangan Aplikasi',
+                'major_focus' => 'PPLG',
+                'city' => 'Bandung',
+                'logo_path' => null,
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Bank BJB Cabang Sumedang',
+                'sector' => 'Perbankan & Layanan Keuangan',
+                'major_focus' => 'MPLB',
+                'city' => 'Sumedang',
+                'logo_path' => null,
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Kantor Kecamatan Tanjungkerta',
+                'sector' => 'Administrasi Pemerintahan & Pelayanan Publik',
+                'major_focus' => 'MPLB',
+                'city' => 'Sumedang',
+                'logo_path' => null,
+                'sort_order' => 4,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'PT. Charoen Pokphand Jaya Farm',
+                'sector' => 'Agribisnis & Pembibitan Unggas Modern',
+                'major_focus' => 'Agribisnis Ternak',
+                'city' => 'Sumedang',
+                'logo_path' => null,
+                'sort_order' => 5,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'KPS Tanjungsari Sumedang',
+                'sector' => 'Peternakan Ruminansia & Koperasi Susu',
+                'major_focus' => 'Agribisnis Ternak',
+                'city' => 'Sumedang',
+                'logo_path' => null,
+                'sort_order' => 6,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($industryPartners as $partner) {
+            IndustryPartner::query()->updateOrCreate(['name' => $partner['name']], $partner);
+        }
+
+        $testimonials = [
+            [
+                'name' => 'Muhammad Fajar Sidik',
+                'role' => 'Alumni PPLG 2024 • Junior Web Developer',
+                'quote' => 'Belajar di SMK Plus Al-Hikam membuat saya punya bekal ganda: terbiasa membangun proyek web dan UI/UX saat PKL, sekaligus menjaga hafalan Al-Qur\'an dan kedisiplinan pesantren.',
+                'photo_path' => null,
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Hj. Siti Aminah',
+                'role' => 'Wali Santri Kelas XII MPLB',
+                'quote' => 'Sebagai orang tua, saya sangat tenang menitipkan anak di Program Wajib Mondok SMK Plus Al-Hikam. Akhlaknya terjaga, ibadahnya tertib, dan keterampilan administrasi digitalnya sangat siap untuk dunia kerja.',
+                'photo_path' => null,
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Rendi Kurniawan',
+                'role' => 'Alumni Agribisnis Ternak 2023 • Wirausaha Peternakan',
+                'quote' => 'Praktikum langsung di kandang sekolah dan pengalaman PKL di mitra industri memberi saya kepercayaan diri untuk merintis usaha budidaya ternak mandiri setelah lulus.',
+                'photo_path' => null,
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($testimonials as $testimonial) {
+            Testimonial::query()->updateOrCreate(
+                ['name' => $testimonial['name'], 'role' => $testimonial['role']],
+                $testimonial
+            );
         }
     }
 }

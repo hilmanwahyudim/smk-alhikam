@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\Achievement;
 use App\Models\ActivityPhoto;
+use App\Models\IndustryPartner;
 use App\Models\SchoolSetting;
+use App\Models\Testimonial;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -380,5 +382,81 @@ class PublicHomeAndProfileTest extends TestCase
         $this->assertStringContainsString('aria-label="Chat WhatsApp Panitia SPMB"', $widgetMarkup);
         $this->assertStringContainsString('Chat Panitia', $widgetMarkup);
         $this->assertStringNotContainsString('x-data="{ waOpen: false }"', $widgetMarkup);
+    }
+
+    public function test_homepage_displays_active_industry_partners_and_testimonials_and_hides_inactive_ones(): void
+    {
+        $this->seed();
+
+        IndustryPartner::create([
+            'name' => 'PT. Mitra Aktif Nusantara',
+            'sector' => 'Rekayasa Perangkat Lunak',
+            'major_focus' => 'PPLG',
+            'city' => 'Sumedang',
+            'sort_order' => 0,
+            'is_active' => true,
+        ]);
+
+        IndustryPartner::create([
+            'name' => 'PT. Mitra Nonaktif Rahasia',
+            'sector' => 'Arsip Internal',
+            'major_focus' => 'MPLB',
+            'city' => 'Bandung',
+            'sort_order' => 0,
+            'is_active' => false,
+        ]);
+
+        Testimonial::create([
+            'name' => 'Ahmad Zaki Pratama',
+            'role' => 'Alumni PPLG 2025',
+            'quote' => 'Pengalaman PKL dan pembinaan pesantren benar-benar membentuk kesiapan karier saya.',
+            'sort_order' => 0,
+            'is_active' => true,
+        ]);
+
+        Testimonial::create([
+            'name' => 'Testimoni Nonaktif Tersembunyi',
+            'role' => 'Wali Santri',
+            'quote' => 'Kutipan ini tidak boleh tampil di halaman publik.',
+            'sort_order' => 0,
+            'is_active' => false,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertViewHas('industryPartners', fn ($partners) => $partners->count() <= 8 && $partners->every(fn ($p) => $p->is_active))
+            ->assertViewHas('testimonials', fn ($items) => $items->count() === 3 && $items->every(fn ($t) => $t->is_active))
+            ->assertSee('id="mitra"', false)
+            ->assertSee('KEMITRAAN &amp; PRAKTIK INDUSTRI', false)
+            ->assertSee('Industri &amp; DUDI', false)
+            ->assertSee('Alumni &amp; Wali Santri', false)
+            ->assertSee('PT. Mitra Aktif Nusantara')
+            ->assertSee('Rekayasa Perangkat Lunak')
+            ->assertSee('Ahmad Zaki Pratama')
+            ->assertSee('Pengalaman PKL dan pembinaan pesantren benar-benar membentuk kesiapan karier saya.')
+            ->assertDontSee('PT. Mitra Nonaktif Rahasia')
+            ->assertDontSee('Testimoni Nonaktif Tersembunyi')
+            ->assertDontSee('Kutipan ini tidak boleh tampil di halaman publik.');
+    }
+
+    public function test_homepage_hides_empty_partner_and_testimonial_subsections_gracefully(): void
+    {
+        $this->seed();
+
+        IndustryPartner::query()->update(['is_active' => false]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="mitra"', false)
+            ->assertDontSee('KEMITRAAN &amp; PRAKTIK INDUSTRI', false)
+            ->assertSee('Alumni &amp; Wali Santri', false);
+
+        Testimonial::query()->update(['is_active' => false]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('id="mitra"', false)
+            ->assertDontSee('KEMITRAAN &amp; PRAKTIK INDUSTRI', false)
+            ->assertDontSee('Alumni &amp; Wali Santri', false);
     }
 }

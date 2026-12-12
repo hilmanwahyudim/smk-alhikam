@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\Achievement;
 use App\Models\ActivityPhoto;
+use App\Models\IndustryPartner;
 use App\Models\Major;
 use App\Models\NewsPost;
 use App\Models\SchoolSetting;
 use App\Models\Teacher;
+use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -128,7 +130,7 @@ class AdminCmsCrudTest extends TestCase
         $this->assertCount(2, $majors);
         $this->assertNotSame($majors[0]->slug, $majors[1]->slug);
 
-        $this->actingAs($this->admin)->put('/admin/majors/' . $majors[1]->id, [
+        $this->actingAs($this->admin)->put('/admin/majors/'.$majors[1]->id, [
             'name' => 'Teknik Jaringan Komputer',
             'code' => 'TJK',
             'description' => 'Diperbarui.',
@@ -136,7 +138,7 @@ class AdminCmsCrudTest extends TestCase
 
         $this->assertDatabaseHas('majors', ['id' => $majors[1]->id, 'code' => 'TJK']);
 
-        $this->actingAs($this->admin)->delete('/admin/majors/' . $majors[1]->id)
+        $this->actingAs($this->admin)->delete('/admin/majors/'.$majors[1]->id)
             ->assertRedirect('/admin/majors');
 
         $this->assertDatabaseMissing('majors', ['id' => $majors[1]->id]);
@@ -166,7 +168,7 @@ class AdminCmsCrudTest extends TestCase
         $this->assertStringStartsWith('/uploads/activities/', $photo->image_path);
         $this->assertFileExists(public_path(ltrim($photo->image_path, '/')));
 
-        $this->actingAs($this->admin)->delete('/admin/activities/' . $photo->id)
+        $this->actingAs($this->admin)->delete('/admin/activities/'.$photo->id)
             ->assertRedirect('/admin/activities');
 
         $this->assertDatabaseMissing('activity_photos', ['id' => $photo->id]);
@@ -186,7 +188,7 @@ class AdminCmsCrudTest extends TestCase
 
         $achievement = Achievement::where('title', 'LKS Web Technologies')->firstOrFail();
 
-        $this->actingAs($this->admin)->put('/admin/achievements/' . $achievement->id, [
+        $this->actingAs($this->admin)->put('/admin/achievements/'.$achievement->id, [
             'title' => 'LKS Web Technologies',
             'rank' => 'Juara 1 Nasional',
             'level' => 'Nasional',
@@ -195,7 +197,7 @@ class AdminCmsCrudTest extends TestCase
 
         $this->assertDatabaseHas('achievements', ['id' => $achievement->id, 'level' => 'Nasional']);
 
-        $this->actingAs($this->admin)->delete('/admin/achievements/' . $achievement->id)
+        $this->actingAs($this->admin)->delete('/admin/achievements/'.$achievement->id)
             ->assertRedirect('/admin/achievements');
 
         // NewsPost (duplicate titles -> unique slug)
@@ -219,7 +221,7 @@ class AdminCmsCrudTest extends TestCase
         $this->assertCount(2, $posts);
         $this->assertNotSame($posts[0]->slug, $posts[1]->slug);
 
-        $this->actingAs($this->admin)->delete('/admin/news/' . $posts[1]->id)
+        $this->actingAs($this->admin)->delete('/admin/news/'.$posts[1]->id)
             ->assertRedirect('/admin/news');
 
         // Teacher (without photo & with photo)
@@ -234,7 +236,7 @@ class AdminCmsCrudTest extends TestCase
         $teacher = Teacher::where('name', 'Budi Santoso, S.Kom')->firstOrFail();
         $this->assertNull($teacher->photo_path);
 
-        $this->actingAs($this->admin)->put('/admin/teachers/' . $teacher->id, [
+        $this->actingAs($this->admin)->put('/admin/teachers/'.$teacher->id, [
             'name' => 'Budi Santoso, M.Kom',
             'position' => 'Kepala Lab PPLG',
             'photo' => UploadedFile::fake()->image('guru.jpg', 300, 300),
@@ -244,7 +246,7 @@ class AdminCmsCrudTest extends TestCase
         $this->assertNotNull($teacher->photo_path);
         $this->assertFileExists(public_path(ltrim($teacher->photo_path, '/')));
 
-        $this->actingAs($this->admin)->delete('/admin/teachers/' . $teacher->id)
+        $this->actingAs($this->admin)->delete('/admin/teachers/'.$teacher->id)
             ->assertRedirect('/admin/teachers');
         $this->assertDatabaseMissing('teachers', ['id' => $teacher->id]);
     }
@@ -281,7 +283,167 @@ class AdminCmsCrudTest extends TestCase
             $this->assertSame(1600, $width);
             $this->assertSame(1200, $height);
         } finally {
-            $this->actingAs($this->admin)->delete('/admin/activities/' . $photo->id);
+            $this->actingAs($this->admin)->delete('/admin/activities/'.$photo->id);
         }
+    }
+
+    public function test_guests_are_redirected_from_admin_partners_and_testimonials(): void
+    {
+        $this->get('/admin/partners')->assertRedirect('/admin/login');
+        $this->post('/admin/partners', ['name' => 'PT. Uji Coba'])->assertRedirect('/admin/login');
+        $this->get('/admin/testimonials')->assertRedirect('/admin/login');
+        $this->post('/admin/testimonials', [
+            'name' => 'Anonim',
+            'role' => 'Alumni',
+            'quote' => 'Uji coba.',
+        ])->assertRedirect('/admin/login');
+    }
+
+    public function test_admin_can_crud_industry_partners_with_logo_upload_and_cleanup(): void
+    {
+        $this->actingAs($this->admin)
+            ->get('/admin/partners')
+            ->assertOk()
+            ->assertSee('Mitra Industri')
+            ->assertSee('Testimoni');
+
+        $this->actingAs($this->admin)
+            ->get('/admin/partners/create')
+            ->assertOk();
+
+        $invalidFile = UploadedFile::fake()->create('script.php', 10, 'application/x-php');
+        $this->actingAs($this->admin)
+            ->post('/admin/partners', [
+                'name' => 'PT. File Invalid',
+                'logo' => $invalidFile,
+            ])
+            ->assertSessionHasErrors('logo');
+
+        $this->actingAs($this->admin)
+            ->post('/admin/partners', [
+                'name' => 'PT. Digital Inovasi Sumedang',
+                'sector' => 'Teknologi Informasi',
+                'major_focus' => 'PPLG',
+                'city' => 'Sumedang',
+                'sort_order' => 12,
+                'is_active' => '1',
+                'logo' => UploadedFile::fake()->image('logo-1.png', 300, 300),
+            ])
+            ->assertRedirect('/admin/partners');
+
+        $partner = IndustryPartner::where('name', 'PT. Digital Inovasi Sumedang')->firstOrFail();
+        $firstLogoPath = $partner->logo_path;
+
+        $this->assertTrue($partner->is_active);
+        $this->assertNotNull($firstLogoPath);
+        $this->assertStringStartsWith('/uploads/partners/', $firstLogoPath);
+        $this->assertFileExists(public_path(ltrim($firstLogoPath, '/')));
+
+        $this->actingAs($this->admin)
+            ->get('/admin/partners/'.$partner->id.'/edit')
+            ->assertOk()
+            ->assertSee('PT. Digital Inovasi Sumedang');
+
+        $this->actingAs($this->admin)
+            ->put('/admin/partners/'.$partner->id, [
+                'name' => 'PT. Digital Inovasi Jabar',
+                'sector' => 'Cloud & DevOps',
+                'major_focus' => 'PPLG',
+                'city' => 'Bandung',
+                'sort_order' => 4,
+                'is_active' => '0',
+                'logo' => UploadedFile::fake()->image('logo-2.jpg', 320, 320),
+            ])
+            ->assertRedirect('/admin/partners');
+
+        $partner->refresh();
+        $secondLogoPath = $partner->logo_path;
+
+        $this->assertSame('PT. Digital Inovasi Jabar', $partner->name);
+        $this->assertSame('Bandung', $partner->city);
+        $this->assertFalse($partner->is_active);
+        $this->assertNotSame($firstLogoPath, $secondLogoPath);
+        $this->assertFileDoesNotExist(public_path(ltrim($firstLogoPath, '/')));
+        $this->assertFileExists(public_path(ltrim($secondLogoPath, '/')));
+
+        $this->actingAs($this->admin)
+            ->delete('/admin/partners/'.$partner->id)
+            ->assertRedirect('/admin/partners');
+
+        $this->assertDatabaseMissing('industry_partners', ['id' => $partner->id]);
+        $this->assertFileDoesNotExist(public_path(ltrim($secondLogoPath, '/')));
+    }
+
+    public function test_admin_can_crud_testimonials_with_photo_upload_and_cleanup(): void
+    {
+        $this->actingAs($this->admin)
+            ->get('/admin/testimonials')
+            ->assertOk()
+            ->assertSee('Testimoni Alumni');
+
+        $this->actingAs($this->admin)
+            ->get('/admin/testimonials/create')
+            ->assertOk();
+
+        $invalidFile = UploadedFile::fake()->create('bad.exe', 10, 'application/octet-stream');
+        $this->actingAs($this->admin)
+            ->post('/admin/testimonials', [
+                'name' => 'Test Invalid',
+                'role' => 'Alumni',
+                'quote' => 'Isi kutipan.',
+                'photo' => $invalidFile,
+            ])
+            ->assertSessionHasErrors('photo');
+
+        $this->actingAs($this->admin)
+            ->post('/admin/testimonials', [
+                'name' => 'Nadia Putri Lestari',
+                'role' => 'Alumni MPLB 2024',
+                'quote' => 'Pembelajaran administrasi modern sangat membantu saya langsung bekerja.',
+                'sort_order' => 5,
+                'is_active' => '1',
+                'photo' => UploadedFile::fake()->image('alumni-1.png', 300, 300),
+            ])
+            ->assertRedirect('/admin/testimonials');
+
+        $testimonial = Testimonial::where('name', 'Nadia Putri Lestari')->firstOrFail();
+        $firstPhotoPath = $testimonial->photo_path;
+
+        $this->assertTrue($testimonial->is_active);
+        $this->assertNotNull($firstPhotoPath);
+        $this->assertStringStartsWith('/uploads/testimonials/', $firstPhotoPath);
+        $this->assertFileExists(public_path(ltrim($firstPhotoPath, '/')));
+
+        $this->actingAs($this->admin)
+            ->get('/admin/testimonials/'.$testimonial->id.'/edit')
+            ->assertOk()
+            ->assertSee('Nadia Putri Lestari');
+
+        $this->actingAs($this->admin)
+            ->put('/admin/testimonials/'.$testimonial->id, [
+                'name' => 'Nadia Putri Lestari, A.Md.',
+                'role' => 'Alumni MPLB 2024 • Staf Administrasi',
+                'quote' => 'Kombinasi ilmu kejuruan dan akhlak pesantren adalah bekal terbaik.',
+                'sort_order' => 2,
+                'is_active' => '0',
+                'photo' => UploadedFile::fake()->image('alumni-2.jpg', 320, 320),
+            ])
+            ->assertRedirect('/admin/testimonials');
+
+        $testimonial->refresh();
+        $secondPhotoPath = $testimonial->photo_path;
+
+        $this->assertSame('Nadia Putri Lestari, A.Md.', $testimonial->name);
+        $this->assertFalse($testimonial->is_active);
+        $this->assertNotSame($firstPhotoPath, $secondPhotoPath);
+        $this->assertFileDoesNotExist(public_path(ltrim($firstPhotoPath, '/')));
+        $this->assertFileExists(public_path(ltrim($secondPhotoPath, '/')));
+
+        $this->actingAs($this->admin)
+            ->delete('/admin/testimonials/'.$testimonial->id)
+            ->assertRedirect('/admin/testimonials');
+
+        $this->assertDatabaseMissing('testimonials', ['id' => $testimonial->id]);
+        $this->assertFileDoesNotExist(public_path(ltrim($secondPhotoPath, '/')));
     }
 }

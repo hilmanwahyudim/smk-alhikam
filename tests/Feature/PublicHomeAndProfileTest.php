@@ -32,7 +32,14 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('Agribisnis Ternak')
             ->assertSee('https://bit.ly/pendaftaran-smkalhikam')
             ->assertSee('https://wa.me/6282117872516?text=', false)
-            ->assertSee('https://wa.me/6281318627177?text=', false);
+            ->assertSee('https://wa.me/6281318627177?text=', false)
+            ->assertSee('id="spmb"', false)
+            ->assertSee('id="ppdb"', false)
+            ->assertSee('Siap Menjadi Bagian dari')
+            ->assertSee('Info &amp; Daftar Sekarang', false)
+            ->assertSee('Lihat Kabar Terbaru')
+            ->assertSee(route('spmb.create'), false)
+            ->assertSee(route('news.index', ['type' => 'announcement']), false);
     }
 
     public function test_homepage_falls_back_to_default_spmb_values_when_spmb_columns_are_null(): void

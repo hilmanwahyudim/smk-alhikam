@@ -485,7 +485,7 @@
         </div>
     </section>
 
-    <!-- Banner SPMB (Jadwal Gelombang, Syarat & Narahubung WhatsApp) -->
+    <!-- Banner SPMB Minimalis -->
     @php
         $spmbTitle = $schoolSetting->effectiveSpmbTitle();
         $spmbWaves = $schoolSetting->effectiveSpmbWaves();
@@ -495,81 +495,50 @@
         $spmbWaContacts = $schoolSetting->effectiveSpmbWaContacts();
     @endphp
     <section id="spmb" class="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-8">
-        <div id="ppdb" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 p-8 sm:p-12 text-white shadow-xl">
-            <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true"></div>
-            <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-12">
-                <div class="min-w-0 lg:col-span-8">
-                    <span class="inline-block rounded-full border border-amber-300/30 bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
-                        {{ $spmbTitle }}
-                    </span>
-                    <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">
-                        Daftar Sekarang di {{ $schoolSetting->name }}
+        <div
+            id="ppdb"
+            class="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-gradient-to-r from-emerald-50/80 via-[#f8faf7] to-amber-50/60 p-8 shadow-sm sm:p-12"
+        >
+            <div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+                <div class="min-w-0 max-w-2xl">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
+                            {{ $spmbTitle }}
+                        </span>
+                    </div>
+
+                    <h2 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl lg:leading-[1.15]">
+                        Siap Menjadi Bagian dari <span class="text-emerald-700">{{ $schoolSetting->name }}?</span>
                     </h2>
 
-                    <!-- Jadwal Gelombang 1-3 -->
-                    <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        @foreach ($spmbWaves as $wave)
-                            <div class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-xs">
-                                <span class="font-bold text-amber-300">{{ $wave['label'] }}</span>
-                                @if (isset($wave['lines'][0]))
-                                    <p class="mt-1 text-white font-semibold">{{ $wave['lines'][0] }}</p>
-                                @endif
-                                @foreach (array_slice($wave['lines'], 1) as $detailLine)
-                                    <p class="mt-1 text-emerald-100/85">{{ $detailLine }}</p>
-                                @endforeach
-                            </div>
-                        @endforeach
-                    </div>
+                    <p class="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Raih kompetensi keahlian PPLG, MPLB, dan Agribisnis Ternak yang berpadu dengan pembinaan pesantren di PP. Al-Hikamussalafiyyah Sumedang.
+                    </p>
 
-                    <!-- Syarat Berkas -->
-                    <div class="mt-4 rounded-2xl border border-white/15 bg-emerald-950/40 p-4 text-xs text-emerald-100">
-                        <p class="font-bold text-amber-200">Syarat Pendaftaran (Fotocopy Berkas masing-masing 2 lembar):</p>
-                        <p class="mt-1.5 leading-relaxed whitespace-pre-line">{{ $spmbRequirements }}</p>
-                    </div>
-
-                    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-emerald-100/90">
-                        <span>Pelayanan: <strong class="text-white">{{ $spmbServiceHours }}</strong></span>
-                        @if ($schoolSetting->address)
-                            <span>Alamat: <strong class="text-white">{{ $schoolSetting->address }}</strong></span>
-                        @endif
-                    </div>
+                    <p class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                        <svg class="h-3.5 w-3.5 shrink-0 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Pelayanan SPMB: <strong class="font-semibold text-slate-700">{{ $spmbServiceHours }}</strong></span>
+                    </p>
                 </div>
 
-                <div class="min-w-0 lg:col-span-4 flex flex-col justify-center gap-3">
+                <div class="flex shrink-0 flex-wrap items-center gap-3 lg:justify-end">
                     <a
                         href="{{ route('spmb.create') }}"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-emerald-950 shadow-md transition hover:bg-amber-300"
+                        class="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-800 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-900"
                     >
-                        <span>Daftar Online di Website</span>
+                        <span>Info &amp; Daftar Sekarang</span>
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
-                    @if ($spmbFormUrl)
-                        <a
-                            href="{{ $spmbFormUrl }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center rounded-xl border border-amber-300/40 bg-amber-400/15 px-5 py-2.5 text-sm font-bold text-amber-200 transition hover:bg-amber-400/25"
-                        >
-                            Formulir Pendaftaran Online &nearr;
-                        </a>
-                    @endif
-                    @foreach ($spmbWaContacts as $contact)
-                        <a
-                            href="{{ $contact['url'] }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
-                        >
-                            WA {{ $contact['name'] }} ({{ $contact['number'] }})
-                        </a>
-                    @endforeach
                     <a
                         href="{{ route('news.index', ['type' => 'announcement']) }}"
-                        class="inline-flex items-center justify-center rounded-xl border border-white/20 px-5 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-white/10"
+                        class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-emerald-400 hover:text-emerald-900"
                     >
-                        Lihat Pengumuman SPMB &rarr;
+                        Lihat Kabar Terbaru
                     </a>
                 </div>
             </div>
@@ -783,8 +752,8 @@
                         </div>
                     </div>
 
-                    <!-- WhatsApp Quick Contact Links -->
-                    @if (count($spmbWaContacts) > 0)
+                    <!-- WhatsApp Quick Contact Links & Formulir Eksternal -->
+                    @if (count($spmbWaContacts) > 0 || $spmbFormUrl)
                         <div>
                             <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Hubungi Panitia SPMB (WhatsApp)</p>
                             <div class="mt-2 flex flex-wrap gap-2">
@@ -801,6 +770,16 @@
                                         <span>WA {{ $contact['name'] }} ({{ $contact['number'] }})</span>
                                     </a>
                                 @endforeach
+                                @if ($spmbFormUrl)
+                                    <a
+                                        href="{{ $spmbFormUrl }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs font-semibold text-amber-900 transition hover:border-amber-400 hover:bg-amber-100/70"
+                                    >
+                                        <span>Formulir Pendaftaran Online &nearr;</span>
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     @endif

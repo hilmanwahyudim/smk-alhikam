@@ -25,7 +25,7 @@ class SpmbRegistrationTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Daftar Online di Website')
+            ->assertSee('Info &amp; Daftar Sekarang', false)
             ->assertSee(route('spmb.create'));
     }
 

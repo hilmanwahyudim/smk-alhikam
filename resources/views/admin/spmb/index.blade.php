@@ -14,15 +14,15 @@
     @endphp
 
     <div class="space-y-5">
-        <!-- Hero Strip (#6abcd2 Dashboard V22 Theme) -->
-        <div class="v22-dark-card rounded-3xl p-6 text-[#0a2229]">
+        <!-- Hero Strip (White Glassmorphism Theme) -->
+        <div class="v22-dark-card rounded-3xl p-6 text-slate-900">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-white">SPMB 2027-2028</p>
-                    <h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
+                    <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-sky-700">SPMB 2027-2028</p>
+                    <h2 class="mt-1 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                         Manajemen Pendaftar Online
                     </h2>
-                    <p class="mt-1 text-xs text-[#0a2229]/85">
+                    <p class="mt-1 text-xs text-slate-600">
                         Verifikasi berkas calon murid baru, perbarui status kelulusan, atau unduh data pendaftar dalam format CSV siap buka di Excel.
                     </p>
                 </div>
@@ -32,13 +32,13 @@
                         href="{{ route('spmb.create') }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/35 px-4 py-2 text-xs font-bold text-[#0a2229] transition hover:bg-white/70"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/80 px-4 py-2 text-xs font-bold text-slate-800 shadow-2xs transition hover:border-sky-300 hover:bg-white hover:text-sky-800"
                     >
                         Lihat Formulir Publik &nearr;
                     </a>
                     <a
                         href="{{ route('admin.spmb.export', array_filter(['status' => $selectedStatus, 'search' => $search])) }}"
-                        class="inline-flex items-center gap-2 rounded-full bg-[#0a2229] px-4 py-2 text-xs font-extrabold text-white shadow-md transition hover:bg-[#123842]"
+                        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-600 to-teal-600 px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-sky-600/20 transition hover:brightness-105"
                     >
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -53,9 +53,9 @@
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
             <a
                 href="{{ route('admin.spmb.index') }}"
-                class="v22-bento-card rounded-2xl p-4 transition hover:-translate-y-0.5 {{ $selectedStatus === '' ? 'ring-2 ring-[#6abcd2]' : '' }}"
+                class="v22-bento-card rounded-2xl p-4 transition hover:-translate-y-0.5 {{ $selectedStatus === '' ? 'ring-2 ring-sky-500/70' : '' }}"
             >
-                <p class="text-[11px] font-semibold text-slate-500">Total Pendaftar</p>
+                <p class="text-[11px] font-semibold text-slate-600">Total Pendaftar</p>
                 <p class="mt-1 text-2xl font-extrabold text-slate-900">{{ $counts['total'] }}</p>
             </a>
             <a
@@ -122,14 +122,14 @@
                 <div class="sm:col-span-3 flex items-center gap-2">
                     <button
                         type="submit"
-                        class="flex-1 rounded-xl bg-[#0a2229] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#123842]"
+                        class="flex-1 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-slate-800"
                     >
                         Terapkan
                     </button>
                     @if ($search !== '' || $selectedStatus !== '')
                         <a
                             href="{{ route('admin.spmb.index') }}"
-                            class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-600 transition hover:bg-slate-100"
+                            class="rounded-xl border border-slate-200/90 bg-white/80 px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-white"
                         >
                             Reset
                         </a>
@@ -142,7 +142,7 @@
         <div class="v22-bento-card overflow-hidden rounded-3xl">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                    <thead class="border-b border-slate-200 bg-[#f5f9fa] text-[11px] uppercase tracking-wider text-slate-600">
+                    <thead class="border-b border-slate-200/70 bg-white/60 text-[11px] uppercase tracking-wider text-slate-600">
                         <tr>
                             <th class="px-4 py-3.5">Kode &amp; Tanggal</th>
                             <th class="px-4 py-3.5">Calon Murid</th>
@@ -152,11 +152,11 @@
                             <th class="px-4 py-3.5 text-right">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-slate-200/60">
                         @forelse ($registrations as $registration)
-                            <tr class="hover:bg-[#6abcd2]/5 transition">
+                            <tr class="hover:bg-sky-50/50 transition">
                                 <td class="px-4 py-3.5 align-top whitespace-nowrap">
-                                    <span class="inline-block rounded-lg bg-[#6abcd2]/20 px-2.5 py-1 font-mono font-bold text-[#0a2229]">
+                                    <span class="inline-block rounded-lg border border-sky-200/70 bg-sky-500/12 px-2.5 py-1 font-mono font-bold text-sky-900">
                                         {{ $registration->registration_code }}
                                     </span>
                                     <p class="mt-1 font-mono text-[11px] text-slate-500">
@@ -214,7 +214,7 @@
                                         </select>
                                         <button
                                             type="submit"
-                                            class="rounded-lg bg-[#6abcd2]/30 px-2.5 py-1 text-[11px] font-bold text-[#0a2229] transition hover:bg-[#6abcd2]/60"
+                                            class="rounded-lg border border-sky-200/80 bg-sky-500/15 px-2.5 py-1 text-[11px] font-bold text-sky-900 transition hover:bg-sky-500/25"
                                         >
                                             Simpan
                                         </button>
@@ -251,7 +251,7 @@
             </div>
 
             @if ($registrations->hasPages())
-                <div class="border-t border-slate-100 bg-[#f5f9fa] px-5 py-3.5">
+                <div class="border-t border-slate-200/70 bg-white/50 px-5 py-3.5">
                     {{ $registrations->links() }}
                 </div>
             @endif

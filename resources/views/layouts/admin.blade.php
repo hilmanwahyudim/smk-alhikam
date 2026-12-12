@@ -29,34 +29,34 @@
 <body class="min-h-screen v22-canvas text-slate-900 font-sans antialiased">
     <div id="route-progress" class="v22-route-progress" aria-hidden="true"></div>
     <div x-data="{ sidebarOpen: false }" class="min-h-screen flex gap-4 p-3 sm:p-4 lg:p-5">
-        <!-- Floating Forest-Emerald Sidebar V22 -->
+        <!-- Floating White Glassmorphism Sidebar V22 -->
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-[115%] lg:translate-x-0'"
             class="v22-sidebar fixed inset-y-3 left-3 z-40 w-64 rounded-3xl flex flex-col justify-between p-4 transition-transform duration-200 lg:static lg:inset-auto"
         >
             <div>
-                <div class="flex items-center justify-between border-b border-white/30 pb-4 px-1">
+                <div class="flex items-center justify-between border-b border-slate-200/70 pb-4 px-1">
                     <div class="flex items-center gap-2.5">
                         @if ($schoolSetting->logo_path)
                             <img
                                 src="{{ $schoolSetting->logo_path }}"
                                 alt="Logo {{ $schoolSetting->name }}"
-                                class="h-9 w-9 shrink-0 rounded-xl bg-white/80 object-contain p-1 shadow-xs"
+                                class="h-9 w-9 shrink-0 rounded-xl border border-white/90 bg-white/90 object-contain p-1 shadow-xs"
                             >
                         @else
-                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/30 text-[#0a2229] font-extrabold text-sm">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-200/80 bg-sky-500/15 text-sky-700 font-extrabold text-sm">
                                 //
                             </div>
                         @endif
                         <div class="min-w-0">
-                            <span class="block truncate text-sm font-extrabold tracking-wide text-[#0a2229]">{{ $schoolSetting->name }}</span>
-                            <span class="block font-mono text-[10px] uppercase tracking-widest text-white">Dashboard V22</span>
+                            <span class="block truncate text-sm font-extrabold tracking-wide text-slate-900">{{ $schoolSetting->name }}</span>
+                            <span class="block font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-700">Dashboard V22</span>
                         </div>
                     </div>
                     <button
                         type="button"
                         @click="sidebarOpen = false"
-                        class="rounded-lg border border-white/40 p-1.5 text-[#0a2229] lg:hidden"
+                        class="rounded-lg border border-slate-200/80 bg-white/80 p-1.5 text-slate-700 hover:bg-white lg:hidden"
                         aria-label="Tutup sidebar"
                     >
                         &times;
@@ -67,9 +67,9 @@
                     @foreach ($menuItems as $item)
                         <a
                             href="{{ $item['href'] }}"
-                            class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-bold transition {{ $item['active'] ? 'bg-white text-[#0a2229] shadow-md' : 'text-[#0a2229]/85 hover:bg-white/25 hover:text-[#0a2229]' }}"
+                            class="group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-bold transition {{ $item['active'] ? 'bg-sky-500/15 text-slate-900 ring-1 ring-sky-400/40 shadow-xs' : 'text-slate-700 hover:bg-white/75 hover:text-slate-900' }}"
                         >
-                            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <svg class="h-4 w-4 shrink-0 transition {{ $item['active'] ? 'text-sky-600' : 'text-slate-400 group-hover:text-sky-600' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}" />
                             </svg>
                             <span class="truncate">{{ $item['label'] }}</span>
@@ -78,12 +78,12 @@
                 </nav>
             </div>
 
-            <div class="border-t border-white/30 pt-4 space-y-2">
+            <div class="border-t border-slate-200/70 pt-4 space-y-2">
                 <a
                     href="{{ route('home') }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="block rounded-2xl border border-white/50 bg-white/35 px-3.5 py-2 text-center text-xs font-bold text-[#0a2229] hover:bg-white/60 transition"
+                    class="block rounded-2xl border border-slate-200/80 bg-white/75 px-3.5 py-2 text-center text-xs font-bold text-slate-800 shadow-2xs hover:border-sky-300/80 hover:bg-white hover:text-sky-800 transition"
                 >
                     Lihat Website Publik &nearr;
                 </a>
@@ -91,7 +91,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="w-full rounded-2xl border border-rose-200 bg-rose-50/90 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-white transition"
+                        class="w-full rounded-2xl border border-rose-200/80 bg-rose-50/85 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100/85 hover:border-rose-300 transition"
                     >
                         Keluar
                     </button>
@@ -106,7 +106,7 @@
                     <button
                         type="button"
                         @click="sidebarOpen = true"
-                        class="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-700 lg:hidden"
+                        class="rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-sm text-slate-700 hover:bg-white lg:hidden"
                         aria-label="Buka menu"
                     >
                         &#9776;
@@ -117,8 +117,8 @@
                 </div>
 
                 <div class="flex items-center gap-2.5 text-xs">
-                    <span class="hidden sm:inline font-mono text-slate-500">{{ auth()->user()?->email }}</span>
-                    <span class="rounded-full bg-[#6abcd2]/25 px-3 py-1 font-bold text-[#0e242b]">
+                    <span class="hidden sm:inline font-mono text-slate-600">{{ auth()->user()?->email }}</span>
+                    <span class="rounded-full border border-sky-200/80 bg-sky-500/15 px-3 py-1 font-bold text-sky-900">
                         Admin
                     </span>
                 </div>
@@ -126,13 +126,13 @@
 
             <main data-motion-main class="flex-1 space-y-5">
                 @if ($flashMessage = session('status') ?? session('success'))
-                    <div class="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">
+                    <div class="rounded-2xl border border-emerald-200/90 bg-emerald-50/85 backdrop-blur-md px-4 py-3 text-sm font-semibold text-emerald-900 shadow-xs">
                         {{ $flashMessage }}
                     </div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                    <div class="rounded-2xl border border-rose-200/90 bg-rose-50/85 backdrop-blur-md px-4 py-3 text-sm text-rose-800 shadow-xs">
                         <p class="font-semibold">Terdapat kesalahan input:</p>
                         <ul class="mt-1 list-disc list-inside space-y-0.5 text-xs">
                             @foreach ($errors->all() as $error)

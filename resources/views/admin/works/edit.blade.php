@@ -8,9 +8,9 @@
         @csrf
         @method('PUT')
         @include('admin.works._form')
-        <div class="flex justify-end gap-3 border-t border-slate-100 pt-4">
-            <a href="{{ route('admin.works.index') }}" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
-            <button type="submit" class="rounded-xl bg-[#6abcd2] px-6 py-2.5 text-sm font-bold text-[#0a2229] hover:bg-[#56abc4] transition">Perbarui</button>
+        <div class="flex justify-end gap-3 border-t border-slate-200/70 pt-4">
+            <a href="{{ route('admin.works.index') }}" class="rounded-xl border border-slate-200/90 bg-white/75 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-white hover:text-slate-900 transition">Batal</a>
+            <button type="submit" class="rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-sky-600/20 hover:brightness-105 transition">Perbarui</button>
         </div>
     </form>
 @endsection

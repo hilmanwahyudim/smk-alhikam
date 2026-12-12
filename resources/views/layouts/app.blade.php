@@ -1,5 +1,6 @@
 @php
     $schoolSetting = $schoolSetting ?? \App\Models\SchoolSetting::current();
+    $floatingWaContacts = ($schoolSetting ?? \App\Models\SchoolSetting::current())->effectiveSpmbWaContacts();
     $schoolAddress = trim((string) $schoolSetting->address);
     $schoolMapsUrl = $schoolAddress !== ''
         ? 'https://maps.app.goo.gl/1DPRjrr88UPCS9GV9'
@@ -234,6 +235,83 @@
             &copy; {{ date('Y') }} {{ $schoolSetting->name }}. All rights reserved.
         </div>
     </footer>
+
+    @if (count($floatingWaContacts) > 0)
+        <!-- Floating WhatsApp Widget -->
+        <div
+            data-floating-whatsapp
+            class="fixed bottom-5 right-5 z-40 print:hidden"
+        >
+            @if (count($floatingWaContacts) === 1)
+                <a
+                    href="{{ $floatingWaContacts[0]['url'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat WhatsApp Panitia SPMB"
+                    class="inline-flex items-center gap-2 rounded-full bg-emerald-600 p-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-950/20 ring-1 ring-emerald-500/30 transition hover:bg-emerald-700 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:px-4 sm:py-3"
+                >
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41zm-8.46 18.36h-.01a9.92 9.92 0 01-5.06-1.39l-.36-.22-3.7.97.99-3.61-.24-.37a9.91 9.91 0 01-1.52-5.25c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.04 7.03 2.92a9.88 9.88 0 012.91 7.03c0 5.49-4.46 9.95-9.95 9.95zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                    </svg>
+                    <span class="hidden sm:inline">Chat Panitia</span>
+                </a>
+            @else
+                <div
+                    x-data="{ waOpen: false }"
+                    @click.outside="waOpen = false"
+                    @keydown.escape.window="waOpen = false"
+                    class="relative flex flex-col items-end"
+                >
+                    <div
+                        x-show="waOpen"
+                        x-cloak
+                        x-transition
+                        class="mb-3 w-72 overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-xl shadow-slate-900/15"
+                        role="region"
+                        aria-label="Daftar Kontak WhatsApp Panitia SPMB"
+                    >
+                        <div class="bg-emerald-700 px-4 py-3 text-white">
+                            <p class="text-sm font-bold leading-tight">Chat Panitia SPMB</p>
+                            <p class="mt-0.5 text-xs text-emerald-100">Pilih kontak WhatsApp untuk konsultasi</p>
+                        </div>
+                        <div class="divide-y divide-slate-100 p-2">
+                            @foreach ($floatingWaContacts as $contact)
+                                <a
+                                    href="{{ $contact['url'] }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-emerald-50"
+                                >
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-slate-900">{{ $contact['name'] }}</p>
+                                        <p class="text-xs font-medium text-emerald-700">{{ $contact['number'] }}</p>
+                                    </div>
+                                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41zm-8.46 18.36h-.01a9.92 9.92 0 01-5.06-1.39l-.36-.22-3.7.97.99-3.61-.24-.37a9.91 9.91 0 01-1.52-5.25c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.04 7.03 2.92a9.88 9.88 0 012.91 7.03c0 5.49-4.46 9.95-9.95 9.95zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                                        </svg>
+                                    </span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        @click="waOpen = !waOpen"
+                        :aria-expanded="waOpen.toString()"
+                        aria-label="Chat WhatsApp Panitia SPMB"
+                        class="inline-flex items-center gap-2 rounded-full bg-emerald-600 p-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-950/20 ring-1 ring-emerald-500/30 transition hover:bg-emerald-700 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 sm:px-4 sm:py-3"
+                    >
+                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.94 11.94 0 005.83 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41zm-8.46 18.36h-.01a9.92 9.92 0 01-5.06-1.39l-.36-.22-3.7.97.99-3.61-.24-.37a9.91 9.91 0 01-1.52-5.25c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.04 7.03 2.92a9.88 9.88 0 012.91 7.03c0 5.49-4.46 9.95-9.95 9.95zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                        </svg>
+                        <span class="hidden sm:inline">Chat Panitia</span>
+                    </button>
+                </div>
+            @endif
+        </div>
+    @endif
 
     @stack('modals')
 </body>

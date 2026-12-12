@@ -312,4 +312,73 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('aspect-[4/5]', false)
             ->assertDontSee('Kejuaraan Lama Tahun 2024');
     }
+
+    public function test_floating_whatsapp_widget_renders_on_public_pages_with_effective_contacts(): void
+    {
+        $this->seed();
+        $contacts = SchoolSetting::current()->effectiveSpmbWaContacts();
+
+        $this->assertCount(2, $contacts);
+
+        foreach (['/', '/profil'] as $url) {
+            $response = $this->get($url);
+            $response->assertOk();
+
+            $html = $response->getContent();
+            $widgetStart = strpos($html, 'data-floating-whatsapp');
+            $this->assertNotFalse($widgetStart, "Floating WhatsApp widget should render on {$url}.");
+
+            $widgetEnd = strpos($html, 'data-spmb-welcome-modal', $widgetStart)
+                ?: strpos($html, '</body>', $widgetStart);
+            $this->assertNotFalse($widgetEnd);
+
+            $widgetMarkup = substr($html, $widgetStart, $widgetEnd - $widgetStart);
+
+            $this->assertStringContainsString('fixed bottom-5 right-5 z-40 print:hidden', $widgetMarkup);
+            $this->assertStringContainsString('x-data="{ waOpen: false }"', $widgetMarkup);
+            $this->assertStringContainsString('@click.outside="waOpen = false"', $widgetMarkup);
+            $this->assertStringContainsString('@keydown.escape.window="waOpen = false"', $widgetMarkup);
+            $this->assertStringContainsString('x-show="waOpen"', $widgetMarkup);
+            $this->assertStringContainsString('aria-label="Chat WhatsApp Panitia SPMB"', $widgetMarkup);
+            $this->assertStringContainsString('Chat Panitia', $widgetMarkup);
+
+            foreach ($contacts as $contact) {
+                $this->assertStringContainsString($contact['url'], $widgetMarkup);
+                $this->assertStringContainsString($contact['name'], $widgetMarkup);
+                $this->assertStringContainsString($contact['number'], $widgetMarkup);
+            }
+        }
+    }
+
+    public function test_floating_whatsapp_widget_renders_direct_link_when_single_contact_is_available(): void
+    {
+        $this->seed();
+        $setting = SchoolSetting::current();
+        $setting->update([
+            'spmb_wa_1_name' => 'Panitia Utama',
+            'spmb_wa_1_number' => '0812-0000-1111',
+            'spmb_wa_2_number' => '-',
+        ]);
+
+        $contacts = $setting->fresh()->effectiveSpmbWaContacts();
+        $this->assertCount(1, $contacts);
+
+        $response = $this->get('/profil');
+        $response->assertOk();
+
+        $html = $response->getContent();
+        $widgetStart = strpos($html, 'data-floating-whatsapp');
+        $this->assertNotFalse($widgetStart);
+
+        $widgetEnd = strpos($html, '</body>', $widgetStart);
+        $this->assertNotFalse($widgetEnd);
+
+        $widgetMarkup = substr($html, $widgetStart, $widgetEnd - $widgetStart);
+
+        $this->assertStringContainsString('fixed bottom-5 right-5 z-40 print:hidden', $widgetMarkup);
+        $this->assertStringContainsString('href="'.$contacts[0]['url'].'"', $widgetMarkup);
+        $this->assertStringContainsString('aria-label="Chat WhatsApp Panitia SPMB"', $widgetMarkup);
+        $this->assertStringContainsString('Chat Panitia', $widgetMarkup);
+        $this->assertStringNotContainsString('x-data="{ waOpen: false }"', $widgetMarkup);
+    }
 }

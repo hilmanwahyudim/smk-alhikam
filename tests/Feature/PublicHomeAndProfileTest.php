@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Achievement;
 use App\Models\ActivityPhoto;
 use App\Models\SchoolSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -39,6 +40,11 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('Siap Menjadi Bagian dari')
             ->assertSee('Info &amp; Daftar Sekarang', false)
             ->assertSee('Lihat Kabar Terbaru')
+            ->assertSee('PRESTASI SANTRI')
+            ->assertSee('Jejak')
+            ->assertSee('Prestasi Santri')
+            ->assertSee('Semua Prestasi')
+            ->assertSee('Galeri Kegiatan')
             ->assertSee(route('spmb.create'), false)
             ->assertSee(route('news.index', ['type' => 'announcement']), false);
     }
@@ -244,5 +250,41 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('Sidang Laporan PKL, Fiber Optik &amp; IoT Smart Home', false)
             ->assertDontSee('Pembelajaran Kitab Kuning &amp; Majelis Simaan', false)
             ->assertDontSee('Tahfidz Al-Qur&#039;an &amp; Setoran Hafalan', false);
+    }
+
+    public function test_homepage_achievements_bento_displays_at_most_seven_latest_achievements(): void
+    {
+        $this->seed();
+
+        Achievement::create([
+            'title' => 'Kejuaraan Lama Tahun 2024',
+            'rank' => 'Juara 3',
+            'level' => 'Provinsi',
+            'year' => 2024,
+            'recipient' => 'Santri Angkatan 2024',
+            'description' => 'Prestasi tingkat provinsi tahun 2024.',
+            'image_path' => null,
+        ]);
+
+        Achievement::create([
+            'title' => 'Juara Nasional Robotika Santri 2026',
+            'rank' => 'Juara 1 Nasional',
+            'level' => 'Nasional',
+            'year' => 2026,
+            'recipient' => 'Tim Robotika PPLG',
+            'description' => 'Meraih posisi pertama kategori inovasi robotika tingkat nasional.',
+            'image_path' => null,
+        ]);
+
+        $this->assertGreaterThan(7, Achievement::count());
+
+        $this->get('/')
+            ->assertOk()
+            ->assertViewHas('achievements', fn ($items) => $items->count() === 7 && $items->first()->title === 'Juara Nasional Robotika Santri 2026')
+            ->assertSee('Jejak')
+            ->assertSee('Prestasi Santri')
+            ->assertSee('Juara Nasional Robotika Santri 2026')
+            ->assertSee('Tim Robotika PPLG')
+            ->assertDontSee('Kejuaraan Lama Tahun 2024');
     }
 }

@@ -367,77 +367,186 @@
         </section>
     @endif
 
-    <!-- Prestasi & Galeri Kegiatan -->
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
-            <!-- Prestasi -->
-            <div class="min-w-0">
-                <div class="flex items-end justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-amber-700">Rekam Jejak</span>
-                        <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Prestasi Siswa</h2>
-                    </div>
-                    <a href="{{ route('showcase.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
-                        Semua Prestasi &rarr;
-                    </a>
+    <!-- Jejak Prestasi Santri (Bento Grid) -->
+    @php
+        $leadAchievement = $achievements->first();
+        $gridAchievements = $achievements->skip(1)->take(6);
+    @endphp
+    <section id="prestasi" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div class="min-w-0 max-w-2xl">
+                <div class="flex items-center gap-3">
+                    <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
+                        PRESTASI SANTRI
+                    </span>
                 </div>
-                <div class="mt-6 space-y-4">
-                    @forelse ($achievements as $achievement)
-                        <div class="school-card school-card-hover rounded-2xl p-5 flex items-start justify-between gap-4">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2 text-xs">
-                                    <span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-800">
-                                        {{ $achievement->level }}
-                                    </span>
-                                    <span class="font-mono text-slate-500">{{ $achievement->year }}</span>
-                                </div>
-                                <h3 class="mt-2 font-bold text-slate-900">{{ $achievement->title }}</h3>
-                                <p class="mt-1 text-sm font-semibold text-emerald-700">{{ $achievement->rank }}</p>
-                                @if ($achievement->recipient)
-                                    <p class="mt-1 text-xs text-slate-500">Peraih: {{ $achievement->recipient }}</p>
-                                @endif
-                            </div>
-                        </div>
-                    @empty
-                        <p class="text-sm text-slate-500">Belum ada data prestasi.</p>
-                    @endforelse
-                </div>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    Jejak <span class="text-emerald-700">Prestasi Santri</span>
+                </h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    Capaian membanggakan santri {{ $schoolSetting->name }} di ajang kompetisi akademik, keagamaan, olahraga, dan kejuruan.
+                </p>
             </div>
 
-            <!-- Galeri Kegiatan -->
-            <div class="min-w-0">
-                <div class="flex items-end justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Aktivitas Sekolah</span>
-                        <h2 class="mt-1 text-2xl font-extrabold text-slate-900">Galeri Kegiatan</h2>
-                    </div>
-                    <a href="{{ route('showcase.index') }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-900">
-                        Lihat Galeri &rarr;
-                    </a>
-                </div>
-                <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    @forelse ($activityPhotos as $photo)
-                        <a href="{{ route('showcase.index') }}" class="school-card school-card-hover overflow-hidden rounded-2xl group block">
-                            <div class="relative h-36 overflow-hidden bg-emerald-950">
-                                <img
-                                    src="{{ $photo->image_path }}"
-                                    alt="{{ $photo->title }}"
-                                    class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                                >
-                                <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-950 shadow-xs">
-                                    {{ $photo->category }}
+            <a
+                href="{{ route('showcase.index') }}"
+                class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-emerald-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50/50 sm:self-end"
+            >
+                <span>Semua Prestasi</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+
+        @if ($leadAchievement)
+            <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                <!-- Featured Lead Card -->
+                <article class="{{ $gridAchievements->isNotEmpty() ? 'lg:col-span-5' : 'lg:col-span-12' }} group flex flex-col overflow-hidden rounded-3xl border border-emerald-900/15 bg-emerald-950 shadow-lg shadow-emerald-950/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/15">
+                    <div class="relative min-h-[260px] flex-1 overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 sm:min-h-[300px]">
+                        @if ($leadAchievement->image_path)
+                            <img
+                                src="{{ $leadAchievement->image_path }}"
+                                alt="{{ $leadAchievement->title }}"
+                                class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            >
+                            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/20 to-transparent" aria-hidden="true"></div>
+                        @else
+                            <div class="flex h-full min-h-[260px] w-full flex-col items-center justify-center bg-gradient-to-br from-emerald-900 via-emerald-950 to-teal-950 p-6 text-center sm:min-h-[300px]">
+                                <span class="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/15 text-amber-300">
+                                    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 21h8m-4-4v4m-5.5-9.5a5.5 5.5 0 0011 0V5h-11v6.5zM6.5 6H4a1 1 0 00-1 1v1a3 3 0 003 3h.5M17.5 6H20a1 1 0 011 1v1a3 3 0 01-3 3h-.5" />
+                                    </svg>
+                                </span>
+                                <span class="mt-3 font-mono text-xs font-bold uppercase tracking-widest text-amber-300/90">
+                                    {{ $leadAchievement->level }} &bull; {{ $leadAchievement->year }}
                                 </span>
                             </div>
-                            <div class="p-4">
-                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
-                                    {{ $photo->title }}
-                                </h3>
-                            </div>
-                        </a>
-                    @empty
-                        <p class="text-sm text-slate-500">Belum ada foto kegiatan.</p>
-                    @endforelse
+                        @endif
+
+                        @if ($leadAchievement->rank)
+                            <span class="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-1 text-xs font-bold text-emerald-950 shadow-md">
+                                {{ $leadAchievement->rank }}
+                            </span>
+                        @endif
+                    </div>
+
+                    <div class="bg-emerald-950 p-6 text-white">
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                            <span class="text-amber-400">{{ $leadAchievement->level }}</span>
+                            <span class="text-emerald-400/70" aria-hidden="true">&bull;</span>
+                            <span class="font-mono text-emerald-300">{{ $leadAchievement->year }}</span>
+                        </div>
+
+                        <h3 class="mt-2.5 text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                            {{ $leadAchievement->title }}
+                        </h3>
+
+                        @if ($leadAchievement->description)
+                            <p class="mt-2.5 text-sm leading-relaxed text-emerald-100/80">
+                                {{ $leadAchievement->description }}
+                            </p>
+                        @endif
+
+                        @if ($leadAchievement->recipient)
+                            <p class="mt-4 flex items-center gap-2 border-t border-emerald-800/70 pt-3.5 text-xs font-medium text-emerald-200/90">
+                                <span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+                                <span>Peraih: {{ $leadAchievement->recipient }}</span>
+                            </p>
+                        @endif
+                    </div>
+                </article>
+
+                <!-- Remaining Achievements Grid (up to 6 cards) -->
+                @if ($gridAchievements->isNotEmpty())
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:col-span-7">
+                        @foreach ($gridAchievements as $achievement)
+                            <article class="school-card school-card-hover group flex flex-col overflow-hidden rounded-2xl bg-white">
+                                <div class="relative h-36 overflow-hidden bg-gradient-to-br from-amber-50 via-orange-50/70 to-emerald-50">
+                                    @if ($achievement->image_path)
+                                        <img
+                                            src="{{ $achievement->image_path }}"
+                                            alt="{{ $achievement->title }}"
+                                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                        >
+                                    @else
+                                        <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-50 via-amber-100/50 to-emerald-50 p-4 text-center">
+                                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-800/80">
+                                                {{ $achievement->level }} {{ $achievement->year }}
+                                            </span>
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <div class="flex flex-1 flex-col justify-between p-4">
+                                    <div>
+                                        <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                                            {{ $achievement->rank }}
+                                        </span>
+                                        <h3 class="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition group-hover:text-emerald-800">
+                                            {{ $achievement->title }}
+                                        </h3>
+                                    </div>
+
+                                    <p class="mt-3 text-xs font-medium text-slate-500">
+                                        {{ $achievement->level }} {{ $achievement->year }}
+                                    </p>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        @else
+            <div class="school-card mt-8 rounded-2xl p-8 text-center text-sm text-slate-500">
+                Belum ada data prestasi.
+            </div>
+        @endif
+    </section>
+
+    <!-- Galeri Kegiatan -->
+    <section id="galeri" class="border-y border-emerald-900/10 bg-white py-14">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
+                            Aktivitas Sekolah
+                        </span>
+                    </div>
+                    <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">Galeri Kegiatan</h2>
                 </div>
+                <a
+                    href="{{ route('showcase.index') }}"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/90 bg-white px-4 py-2 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50/50"
+                >
+                    <span>Lihat Galeri</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+
+            <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                @forelse ($activityPhotos as $photo)
+                    <a href="{{ route('showcase.index') }}" class="school-card school-card-hover overflow-hidden rounded-2xl group block">
+                        <div class="relative h-44 overflow-hidden bg-emerald-950">
+                            <img
+                                src="{{ $photo->image_path }}"
+                                alt="{{ $photo->title }}"
+                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                            >
+                            <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-950 shadow-xs">
+                                {{ $photo->category }}
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                                {{ $photo->title }}
+                            </h3>
+                        </div>
+                    </a>
+                @empty
+                    <p class="col-span-full text-sm text-slate-500">Belum ada foto kegiatan.</p>
+                @endforelse
             </div>
         </div>
     </section>

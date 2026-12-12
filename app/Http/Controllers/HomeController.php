@@ -23,7 +23,7 @@ class HomeController extends Controller
         $achievements = Achievement::query()
             ->orderByDesc('year')
             ->latest('id')
-            ->limit(3)
+            ->take(7)
             ->get();
         $activityPhotos = ActivityPhoto::query()
             ->orderByDesc('activity_date')

@@ -390,11 +390,13 @@
             </div>
 
             <a
-                href="{{ route('showcase.index') }}"
+                href="https://www.instagram.com/smkalhikam/"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-emerald-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50/50 sm:self-end"
             >
-                <span>Semua Prestasi</span>
-                <span aria-hidden="true">&rarr;</span>
+                <span>Ikuti @smkalhikam</span>
+                <span aria-hidden="true">&#8599;</span>
             </a>
         </div>
 

@@ -43,7 +43,8 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('PRESTASI SANTRI')
             ->assertSee('Jejak')
             ->assertSee('Prestasi Santri')
-            ->assertSee('Semua Prestasi')
+            ->assertSee('Ikuti @smkalhikam')
+            ->assertSee('https://www.instagram.com/smkalhikam/', false)
             ->assertSee('Galeri Kegiatan')
             ->assertSee(route('spmb.create'), false)
             ->assertSee(route('news.index', ['type' => 'announcement']), false);

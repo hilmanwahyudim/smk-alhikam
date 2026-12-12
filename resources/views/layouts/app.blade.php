@@ -44,11 +44,12 @@
     <link rel="icon" href="{{ $faviconUrl }}">
     <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
-<body class="min-h-screen public-motion overflow-x-clip bg-[#f7faf8] text-slate-800 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-950 flex flex-col">
-    <div id="route-progress" class="v22-route-progress" aria-hidden="true"></div>
+<body class="min-h-screen public-motion overflow-x-clip bg-[#f7faf8] text-slate-800 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-950 flex flex-col print:bg-white">
+    <div id="route-progress" class="v22-route-progress print:hidden" aria-hidden="true"></div>
     <!-- Top Portal Bar (Siswa & Guru Aktif) -->
-    <div class="relative z-50 border-b border-emerald-900/70 bg-emerald-950 text-emerald-100">
+    <div class="relative z-50 border-b border-emerald-900/70 bg-emerald-950 text-emerald-100 print:hidden">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
             <div class="flex items-center gap-3 text-emerald-200/90">
                 <span class="inline-flex items-center gap-1.5 font-mono text-amber-300">
@@ -88,7 +89,7 @@
     </div>
 
     <!-- Main Navbar -->
-    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/95 backdrop-blur-lg">
+    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/95 backdrop-blur-lg print:hidden">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                 @if ($schoolSetting->logo_path)
@@ -167,7 +168,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="mt-20 border-t border-emerald-900/20 bg-emerald-950 text-emerald-100/80">
+    <footer class="mt-20 border-t border-emerald-900/20 bg-emerald-950 text-emerald-100/80 print:hidden">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
             <div>
                 <div class="flex items-center gap-3">

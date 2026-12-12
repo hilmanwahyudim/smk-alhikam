@@ -59,14 +59,22 @@
                         <p class="mt-1 font-mono text-2xl font-extrabold tracking-wider text-white sm:text-3xl">
                             {{ session('registration_code') }}
                         </p>
-                        <a
-                            href="https://wa.me/6282117872516?text={{ rawurlencode('Assalamualaikum, saya telah mendaftar SPMB online dengan kode pendaftaran ' . session('registration_code') . (session('registered_name') ? ' atas nama ' . session('registered_name') : '') . '.') }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="mt-3 inline-flex items-center justify-center rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-emerald-950 transition hover:bg-amber-300"
-                        >
-                            Konfirmasi via WhatsApp &nearr;
-                        </a>
+                        <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-center">
+                            <a
+                                href="{{ route('spmb.status', ['code' => session('registration_code')]) }}"
+                                class="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/25"
+                            >
+                                Cek Status &amp; Cetak Bukti
+                            </a>
+                            <a
+                                href="https://wa.me/6282117872516?text={{ rawurlencode('Assalamualaikum, saya telah mendaftar SPMB online dengan kode pendaftaran ' . session('registration_code') . (session('registered_name') ? ' atas nama ' . session('registered_name') : '') . '.') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-emerald-950 transition hover:bg-amber-300"
+                            >
+                                Konfirmasi via WhatsApp &nearr;
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -80,9 +88,17 @@
             <!-- Form Pendaftaran -->
             <div class="min-w-0 lg:col-span-8">
                 <div class="school-card rounded-3xl p-6 sm:p-8">
-                    <div class="border-b border-emerald-100 pb-5">
-                        <h2 class="text-xl font-extrabold text-slate-900">Data Calon Murid &amp; Orang Tua / Wali</h2>
-                        <p class="mt-1 text-xs text-slate-500">Kolom bertanda <span class="font-bold text-rose-600">*</span> wajib diisi dengan benar.</p>
+                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-emerald-100 pb-5">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-900">Data Calon Murid &amp; Orang Tua / Wali</h2>
+                            <p class="mt-1 text-xs text-slate-500">Kolom bertanda <span class="font-bold text-rose-600">*</span> wajib diisi dengan benar.</p>
+                        </div>
+                        <a
+                            href="{{ route('spmb.status') }}"
+                            class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-100/70"
+                        >
+                            Sudah mendaftar? Cek Status Pendaftaran &rarr;
+                        </a>
                     </div>
 
                     @if ($errors->any())

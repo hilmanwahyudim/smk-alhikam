@@ -766,6 +766,12 @@
                         </svg>
                     </a>
                     <a
+                        href="{{ route('spmb.status') }}"
+                        class="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-300 bg-white px-6 py-3.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50"
+                    >
+                        Cek Status Pendaftaran
+                    </a>
+                    <a
                         href="{{ route('news.index', ['type' => 'announcement']) }}"
                         class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-xs transition hover:border-emerald-400 hover:text-emerald-900"
                     >
@@ -1027,9 +1033,16 @@
                     </button>
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                         <a
+                            href="{{ route('spmb.status') }}"
+                            @click="markDismissed()"
+                            class="inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-xs font-bold text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-50"
+                        >
+                            Cek Status Pendaftaran
+                        </a>
+                        <a
                             href="#spmb"
                             @click="close()"
-                            class="inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-xs font-bold text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-50"
+                            class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:border-emerald-400 hover:text-emerald-800"
                         >
                             Info Lengkap SPMB
                         </a>

@@ -33,6 +33,8 @@ Route::get('/guru', TeacherController::class)->name('teachers.index');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/spmb/daftar', [SpmbRegistrationController::class, 'create'])->name('spmb.create');
 Route::post('/spmb/daftar', [SpmbRegistrationController::class, 'store'])->middleware('throttle:10,1')->name('spmb.store');
+Route::get('/spmb/cek-status', [SpmbRegistrationController::class, 'statusForm'])->name('spmb.status');
+Route::post('/spmb/cek-status', [SpmbRegistrationController::class, 'checkStatus'])->middleware('throttle:15,1')->name('spmb.status.check');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

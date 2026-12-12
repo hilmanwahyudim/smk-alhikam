@@ -129,6 +129,20 @@ class SchoolDummySeeder extends Seeder
                 'description' => 'Kegiatan praktik langsung peternakan serta pembinaan karakter kedisiplinan melalui ekstrakurikuler Pramuka.',
                 'image_path' => '/images/dummy/achievement-1.svg',
             ],
+            [
+                'title' => 'Praktik Administrasi Digital & Layanan Bisnis MPLB',
+                'category' => 'Kejuruan',
+                'activity_date' => '2026-11-12',
+                'description' => 'Simulasi tata kelola arsip digital, korespondensi perkantoran, dan layanan bisnis modern santri konsentrasi MPLB.',
+                'image_path' => '/images/dummy/major-tkj.svg',
+            ],
+            [
+                'title' => 'Seminar Penguatan Karakter Qur\'ani & Kesiapan Industri',
+                'category' => 'Seminar & Karakter',
+                'activity_date' => '2026-11-18',
+                'description' => 'Pembekalan kesiapan kerja dunia industri yang berpadu dengan akhlak mulia bagi santri kelas XII.',
+                'image_path' => '/images/dummy/activity-1.svg',
+            ],
         ];
 
         foreach ($photos as $photo) {

@@ -27,7 +27,7 @@ class DatabaseSeederTest extends TestCase
         $this->assertDatabaseHas('majors', ['code' => 'PPLG']);
         $this->assertDatabaseHas('majors', ['code' => 'MPLB']);
         $this->assertDatabaseHas('majors', ['code' => 'AT']);
-        $this->assertGreaterThanOrEqual(4, ActivityPhoto::count());
+        $this->assertGreaterThanOrEqual(6, ActivityPhoto::count());
         $this->assertDatabaseMissing('activity_photos', ['image_path' => '/images/dummy/news-1.svg']);
         $this->assertGreaterThanOrEqual(3, Achievement::count());
         $this->assertGreaterThanOrEqual(4, NewsPost::published()->count());
@@ -49,6 +49,6 @@ class DatabaseSeederTest extends TestCase
 
         $this->assertDatabaseMissing('activity_photos', ['title' => 'Foto Dummy Berita Lama']);
         $this->assertDatabaseMissing('activity_photos', ['image_path' => '/images/dummy/news-1.svg']);
-        $this->assertGreaterThanOrEqual(4, ActivityPhoto::count());
+        $this->assertGreaterThanOrEqual(6, ActivityPhoto::count());
     }
 }

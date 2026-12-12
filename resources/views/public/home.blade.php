@@ -505,52 +505,172 @@
         @endif
     </section>
 
-    <!-- Galeri Kegiatan -->
-    <section id="galeri" class="border-y border-emerald-900/10 bg-white py-14">
+    <!-- Galeri Kegiatan (Bento Mosaic & Lightbox) -->
+    <section
+        id="galeri"
+        x-data="{ activePhoto: null }"
+        class="border-y border-emerald-900/10 bg-white py-16"
+    >
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div class="min-w-0 max-w-2xl">
                     <div class="flex items-center gap-3">
                         <span class="inline-block h-0.5 w-6 shrink-0 bg-amber-500" aria-hidden="true"></span>
                         <span class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
-                            Aktivitas Sekolah
+                            DOKUMENTASI &amp; LENSA
                         </span>
                     </div>
-                    <h2 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">Galeri Kegiatan</h2>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                        Galeri <span class="text-emerald-700">Kegiatan Sekolah</span>
+                    </h2>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        Cuplikan dokumentasi kegiatan kejuruan, praktik industri, seminar, dan keseharian santri di {{ $schoolSetting->name }}.
+                    </p>
                 </div>
+
                 <a
                     href="{{ route('showcase.index') }}"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/90 bg-white px-4 py-2 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50/50"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-full border border-emerald-200/90 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50/50 sm:self-end"
                 >
-                    <span>Lihat Galeri</span>
+                    <span>Eksplorasi Semua Liputan</span>
                     <span aria-hidden="true">&rarr;</span>
                 </a>
             </div>
 
-            <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @forelse ($activityPhotos as $photo)
-                    <a href="{{ route('showcase.index') }}" class="school-card school-card-hover overflow-hidden rounded-2xl group block">
-                        <div class="relative h-44 overflow-hidden bg-emerald-950">
-                            <img
-                                src="{{ $photo->image_path }}"
-                                alt="{{ $photo->title }}"
-                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                            >
-                            <span class="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-950 shadow-xs">
-                                {{ $photo->category }}
-                            </span>
-                        </div>
-                        <div class="p-4">
-                            <h3 class="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition">
+                    @php
+                        $isWideCard = in_array($loop->index, [0, 5], true);
+                        $photoDate = $photo->activity_date?->translatedFormat('d M Y') ?? $photo->category;
+                        $photoPayload = [
+                            'src' => $photo->image_path,
+                            'title' => $photo->title,
+                            'date' => $photoDate,
+                            'category' => $photo->category,
+                        ];
+                    @endphp
+                    <button
+                        type="button"
+                        @click="activePhoto = {{ \Illuminate\Support\Js::from($photoPayload) }}"
+                        aria-label="Perbesar foto {{ $photo->title }}"
+                        class="{{ $isWideCard ? 'lg:col-span-2' : 'lg:col-span-1' }} group relative block h-64 w-full cursor-pointer overflow-hidden rounded-2xl bg-emerald-950 text-left shadow-sm transition duration-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:h-72"
+                    >
+                        <img
+                            src="{{ $photo->image_path }}"
+                            alt="{{ $photo->title }}"
+                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        >
+                        <div
+                            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent"
+                            aria-hidden="true"
+                        ></div>
+                        <span
+                            class="pointer-events-none absolute right-3.5 top-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate-700 shadow-sm transition duration-300 group-hover:scale-105 group-hover:bg-white group-hover:text-emerald-800"
+                            aria-hidden="true"
+                        >
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                            </svg>
+                        </span>
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                            <h3 class="line-clamp-2 text-sm font-bold uppercase tracking-wide text-white sm:text-base">
                                 {{ $photo->title }}
                             </h3>
+                            @if ($photoDate)
+                                <p class="mt-1 text-xs text-slate-200/90">
+                                    {{ $photoDate }}
+                                </p>
+                            @endif
                         </div>
-                    </a>
+                    </button>
                 @empty
-                    <p class="col-span-full text-sm text-slate-500">Belum ada foto kegiatan.</p>
+                    <div class="school-card col-span-full rounded-2xl p-8 text-center text-sm text-slate-500">
+                        Belum ada foto kegiatan.
+                    </div>
                 @endforelse
             </div>
         </div>
+
+        <!-- Lightbox Modal Galeri Kegiatan -->
+        <template x-teleport="body">
+            <div
+                data-gallery-lightbox
+                x-show="activePhoto !== null"
+                x-cloak
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
+                @keydown.escape.window="activePhoto = null"
+                @click.self="activePhoto = null"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="gallery-lightbox-title"
+                class="fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm sm:p-6"
+            >
+                <div
+                    x-show="activePhoto !== null"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                    x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                    x-transition:leave="transition ease-in duration-150"
+                    x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                    x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                    class="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-slate-950 shadow-2xl"
+                >
+                    <button
+                        type="button"
+                        @click="activePhoto = null"
+                        aria-label="Tutup pratinjau foto"
+                        class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md transition hover:bg-white hover:text-emerald-800"
+                    >
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+
+                    <div class="flex max-h-[72vh] items-center justify-center bg-slate-900/90">
+                        <img
+                            :src="activePhoto?.src"
+                            :alt="activePhoto?.title || ''"
+                            class="max-h-[72vh] w-full object-contain"
+                        >
+                    </div>
+
+                    <div class="flex flex-col gap-2 border-t border-white/10 bg-slate-950 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span
+                                    x-show="activePhoto?.category"
+                                    x-text="activePhoto?.category"
+                                    class="inline-flex items-center rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300"
+                                ></span>
+                                <span
+                                    x-show="activePhoto?.date"
+                                    x-text="activePhoto?.date"
+                                    class="text-xs font-medium text-slate-300"
+                                ></span>
+                            </div>
+                            <h3
+                                id="gallery-lightbox-title"
+                                x-text="activePhoto?.title"
+                                class="mt-1.5 text-base font-bold text-white sm:text-lg"
+                            ></h3>
+                        </div>
+
+                        <button
+                            type="button"
+                            @click="activePhoto = null"
+                            class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+                        >
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
     </section>
 
     <!-- Cuplikan Profil Guru -->

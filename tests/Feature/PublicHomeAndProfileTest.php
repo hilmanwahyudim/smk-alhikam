@@ -45,7 +45,12 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertSee('Prestasi Santri')
             ->assertSee('Ikuti @smkalhikam')
             ->assertSee('https://www.instagram.com/smkalhikam/', false)
-            ->assertSee('Galeri Kegiatan')
+            ->assertSee('DOKUMENTASI &amp; LENSA', false)
+            ->assertSee('Galeri <span class="text-emerald-700">Kegiatan Sekolah</span>', false)
+            ->assertSee('Eksplorasi Semua Liputan')
+            ->assertSee(route('showcase.index'), false)
+            ->assertSee('x-data="{ activePhoto: null }"', false)
+            ->assertSee('data-gallery-lightbox', false)
             ->assertSee(route('spmb.create'), false)
             ->assertSee(route('news.index', ['type' => 'announcement']), false);
     }
@@ -219,7 +224,7 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertDontSee('data-spmb-welcome-modal');
     }
 
-    public function test_homepage_gallery_displays_at_most_four_latest_activity_photos(): void
+    public function test_homepage_gallery_displays_at_most_six_latest_activity_photos_in_bento_layout(): void
     {
         $this->seed();
 
@@ -239,18 +244,36 @@ class PublicHomeAndProfileTest extends TestCase
             'image_path' => '/images/dummy/achievement-1.svg',
         ]);
 
-        $this->assertGreaterThan(4, ActivityPhoto::count());
+        $this->assertGreaterThan(6, ActivityPhoto::count());
 
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertViewHas('activityPhotos', fn ($photos) => $photos->count() === 4)
+            ->assertViewHas('activityPhotos', fn ($photos) => $photos->count() === 6)
+            ->assertSee('DOKUMENTASI &amp; LENSA', false)
+            ->assertSee('Eksplorasi Semua Liputan')
             ->assertSee('Wisuda Tahfidz Angkatan 2026')
             ->assertSee('Pekan Inovasi Santri 2026')
+            ->assertSee('Seminar Penguatan Karakter Qur&#039;ani &amp; Kesiapan Industri', false)
+            ->assertSee('Praktik Administrasi Digital &amp; Layanan Bisnis MPLB', false)
             ->assertSee('Praktikum Agribisnis Ternak &amp; Ekstrakurikuler Pramuka', false)
             ->assertSee('Sidang Laporan PKL, Fiber Optik &amp; IoT Smart Home', false)
             ->assertDontSee('Pembelajaran Kitab Kuning &amp; Majelis Simaan', false)
             ->assertDontSee('Tahfidz Al-Qur&#039;an &amp; Setoran Hafalan', false);
+
+        $html = $response->getContent();
+        $galleryStart = strpos($html, 'id="galeri"');
+        $this->assertNotFalse($galleryStart, 'Gallery section #galeri should be present on homepage.');
+        $galleryEnd = strpos($html, '</section>', $galleryStart);
+        $this->assertNotFalse($galleryEnd);
+
+        $galleryMarkup = substr($html, $galleryStart, $galleryEnd - $galleryStart);
+
+        $this->assertSame(2, substr_count($galleryMarkup, 'lg:col-span-2'));
+        $this->assertSame(4, substr_count($galleryMarkup, 'lg:col-span-1'));
+        $this->assertStringContainsString('x-show="activePhoto !== null"', $galleryMarkup);
+        $this->assertStringContainsString('@keydown.escape.window="activePhoto = null"', $galleryMarkup);
+        $this->assertStringContainsString('bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent', $galleryMarkup);
     }
 
     public function test_homepage_achievements_bento_displays_at_most_seven_latest_achievements(): void

@@ -18,6 +18,7 @@ class SitemapController extends Controller
             ['loc' => route('news.index'), 'changefreq' => 'daily', 'priority' => '0.9'],
             ['loc' => route('teachers.index'), 'changefreq' => 'monthly', 'priority' => '0.7'],
             ['loc' => route('spmb.create'), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => route('spmb.status'), 'changefreq' => 'weekly', 'priority' => '0.8'],
         ];
 
         $posts = NewsPost::published()

@@ -112,8 +112,11 @@ class PublicContentPagesTest extends TestCase
             ->assertSee('<loc>'.route('profile').'</loc>', false)
             ->assertSee('<loc>'.route('academic').'</loc>', false)
             ->assertSee('<loc>'.route('showcase.index').'</loc>', false)
+            ->assertSee('<loc>'.route('works.index').'</loc>', false)
             ->assertSee('<loc>'.route('news.index').'</loc>', false)
             ->assertSee('<loc>'.route('teachers.index').'</loc>', false)
+            ->assertSee('<loc>'.route('spmb.create').'</loc>', false)
+            ->assertSee('<loc>'.route('spmb.status').'</loc>', false)
             ->assertSee('<loc>'.route('news.show', $published->slug).'</loc>', false)
             ->assertSee('<lastmod>', false)
             ->assertDontSee($draft->slug);

@@ -83,6 +83,16 @@
             <!-- Kartu Ringkas Pesantren & 3 Konsentrasi Keahlian -->
             <div class="min-w-0 lg:col-span-5" data-parallax data-parallax-speed="-0.1" data-parallax-mode="scroll">
                 <div class="glass-card rounded-3xl p-6 sm:p-7">
+                    @if ($schoolSetting->hero_image_path)
+                        <div class="mb-5 overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-950/5 shadow-xs">
+                            <img
+                                src="{{ asset(ltrim($schoolSetting->hero_image_path, '/')) }}"
+                                alt="Foto Hero {{ $schoolSetting->name }}"
+                                class="aspect-[16/10] w-full object-cover"
+                            >
+                        </div>
+                    @endif
+
                     <div class="flex items-center justify-between border-b border-emerald-100 pb-4">
                         <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-900">
                             Pendidikan Formal + Pesantren
@@ -924,6 +934,20 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
+                    @if ($schoolSetting->spmb_brochure_path)
+                        <a
+                            href="{{ asset(ltrim($schoolSetting->spmb_brochure_path, '/')) }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download
+                            class="inline-flex items-center justify-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-6 py-3.5 text-sm font-bold text-amber-900 shadow-xs transition hover:border-amber-400 hover:bg-amber-100"
+                        >
+                            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Unduh Brosur (PDF)</span>
+                        </a>
+                    @endif
                     <a
                         href="{{ route('spmb.status') }}"
                         class="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-300 bg-white px-6 py-3.5 text-sm font-semibold text-emerald-900 shadow-xs transition hover:border-emerald-500 hover:bg-emerald-50"
@@ -1148,8 +1172,8 @@
                         </div>
                     </div>
 
-                    <!-- WhatsApp Quick Contact Links & Formulir Eksternal -->
-                    @if (count($spmbWaContacts) > 0 || $spmbFormUrl)
+                    <!-- WhatsApp Quick Contact Links, Brosur PDF & Formulir Eksternal -->
+                    @if (count($spmbWaContacts) > 0 || $spmbFormUrl || $schoolSetting->spmb_brochure_path)
                         <div>
                             <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Hubungi Panitia SPMB (WhatsApp)</p>
                             <div class="mt-2 flex flex-wrap gap-2">
@@ -1174,6 +1198,20 @@
                                         class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs font-semibold text-amber-900 transition hover:border-amber-400 hover:bg-amber-100/70"
                                     >
                                         <span>Formulir Pendaftaran Online &nearr;</span>
+                                    </a>
+                                @endif
+                                @if ($schoolSetting->spmb_brochure_path)
+                                    <a
+                                        href="{{ asset(ltrim($schoolSetting->spmb_brochure_path, '/')) }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        download
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-900 transition hover:border-amber-400 hover:bg-amber-100"
+                                    >
+                                        <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Unduh Brosur (PDF)</span>
                                     </a>
                                 @endif
                             </div>

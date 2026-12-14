@@ -108,6 +108,120 @@ class AdminCmsCrudTest extends TestCase
             ->assertSee('https://wa.me/6281955667788?text=', false);
     }
 
+    public function test_admin_can_upload_replace_and_remove_hero_image_and_spmb_brochure_pdf(): void
+    {
+        $basePayload = [
+            'name' => 'SMK PLUS AL-HIKAM',
+            'tagline' => 'PANJI TEKNO KARYA',
+            'founded_year' => 2016,
+            'history' => 'Sejarah sekolah.',
+            'vision' => 'Visi sekolah.',
+            'mission' => 'Misi sekolah.',
+            'address' => 'Jl. Sukamantri No. 85',
+            'phone' => '082117872516',
+            'email' => 'info@smk-alhikam.me',
+            'cbt_url' => 'https://ujiancbt.smk-alhikam.me',
+            'elearning_url' => 'https://elarning.smk-alhikam.me',
+        ];
+
+        $this->actingAs($this->admin)
+            ->get('/admin/settings')
+            ->assertOk()
+            ->assertSee('Foto Hero Beranda')
+            ->assertSee('Brosur SPMB (PDF)')
+            ->assertDontSee('Hapus foto hero saat ini')
+            ->assertDontSee('Hapus brosur saat ini');
+
+        // Reject invalid file types
+        $this->actingAs($this->admin)
+            ->put('/admin/settings', array_merge($basePayload, [
+                'hero_image' => UploadedFile::fake()->create('hero.pdf', 50, 'application/pdf'),
+                'spmb_brochure' => UploadedFile::fake()->image('brosur.png', 400, 400),
+            ]))
+            ->assertSessionHasErrors(['hero_image', 'spmb_brochure']);
+
+        $createdFiles = [];
+
+        try {
+            // Upload initial hero image and SPMB brochure PDF
+            $this->actingAs($this->admin)
+                ->put('/admin/settings', array_merge($basePayload, [
+                    'hero_image' => UploadedFile::fake()->image('hero-1.jpg', 1200, 800),
+                    'spmb_brochure' => UploadedFile::fake()->create('brosur-2027.pdf', 200, 'application/pdf'),
+                ]))
+                ->assertRedirect('/admin/settings');
+
+            $setting = SchoolSetting::current();
+            $firstHeroPath = $setting->hero_image_path;
+            $firstBrochurePath = $setting->spmb_brochure_path;
+
+            $this->assertNotNull($firstHeroPath);
+            $this->assertStringStartsWith('/uploads/settings/', $firstHeroPath);
+            $this->assertFileExists(public_path(ltrim($firstHeroPath, '/')));
+            $createdFiles[] = public_path(ltrim($firstHeroPath, '/'));
+
+            $this->assertNotNull($firstBrochurePath);
+            $this->assertStringStartsWith('/uploads/settings/spmb-brosur-', $firstBrochurePath);
+            $this->assertStringEndsWith('.pdf', $firstBrochurePath);
+            $this->assertFileExists(public_path(ltrim($firstBrochurePath, '/')));
+            $createdFiles[] = public_path(ltrim($firstBrochurePath, '/'));
+
+            // Settings page now shows preview, brochure link, and removal checkboxes
+            $this->actingAs($this->admin)
+                ->get('/admin/settings')
+                ->assertOk()
+                ->assertSee(asset(ltrim($firstHeroPath, '/')), false)
+                ->assertSee('Hapus foto hero saat ini')
+                ->assertSee(asset(ltrim($firstBrochurePath, '/')), false)
+                ->assertSee('Lihat / Unduh Brosur PDF Saat Ini')
+                ->assertSee('Hapus brosur saat ini');
+
+            // Replace both files and verify old files are cleaned up
+            $this->actingAs($this->admin)
+                ->put('/admin/settings', array_merge($basePayload, [
+                    'hero_image' => UploadedFile::fake()->image('hero-2.png', 1000, 600),
+                    'spmb_brochure' => UploadedFile::fake()->create('brosur-2028.pdf', 250, 'application/pdf'),
+                ]))
+                ->assertRedirect('/admin/settings');
+
+            $setting->refresh();
+            $secondHeroPath = $setting->hero_image_path;
+            $secondBrochurePath = $setting->spmb_brochure_path;
+
+            $this->assertNotNull($secondHeroPath);
+            $this->assertNotSame($firstHeroPath, $secondHeroPath);
+            $this->assertFileDoesNotExist(public_path(ltrim($firstHeroPath, '/')));
+            $this->assertFileExists(public_path(ltrim($secondHeroPath, '/')));
+            $createdFiles[] = public_path(ltrim($secondHeroPath, '/'));
+
+            $this->assertNotNull($secondBrochurePath);
+            $this->assertNotSame($firstBrochurePath, $secondBrochurePath);
+            $this->assertFileDoesNotExist(public_path(ltrim($firstBrochurePath, '/')));
+            $this->assertFileExists(public_path(ltrim($secondBrochurePath, '/')));
+            $createdFiles[] = public_path(ltrim($secondBrochurePath, '/'));
+
+            // Remove both files via checkboxes
+            $this->actingAs($this->admin)
+                ->put('/admin/settings', array_merge($basePayload, [
+                    'remove_hero_image' => '1',
+                    'remove_spmb_brochure' => '1',
+                ]))
+                ->assertRedirect('/admin/settings');
+
+            $setting->refresh();
+            $this->assertNull($setting->hero_image_path);
+            $this->assertNull($setting->spmb_brochure_path);
+            $this->assertFileDoesNotExist(public_path(ltrim($secondHeroPath, '/')));
+            $this->assertFileDoesNotExist(public_path(ltrim($secondBrochurePath, '/')));
+        } finally {
+            foreach ($createdFiles as $file) {
+                if (is_file($file)) {
+                    @unlink($file);
+                }
+            }
+        }
+    }
+
     public function test_admin_can_crud_majors_with_unique_slugs(): void
     {
         $this->actingAs($this->admin)->post('/admin/majors', [

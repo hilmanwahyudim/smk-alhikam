@@ -459,4 +459,55 @@ class PublicHomeAndProfileTest extends TestCase
             ->assertDontSee('KEMITRAAN &amp; PRAKTIK INDUSTRI', false)
             ->assertDontSee('Alumni &amp; Wali Santri', false);
     }
+
+    public function test_homepage_displays_hero_image_and_spmb_brochure_links_when_configured(): void
+    {
+        $this->seed();
+        $setting = SchoolSetting::current();
+
+        // Hidden when null
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Unduh Brosur (PDF)')
+            ->assertDontSee('alt="Foto Hero '.$setting->name.'"', false);
+
+        // Shown when hero_image_path and spmb_brochure_path are set
+        $setting->update([
+            'hero_image_path' => '/uploads/settings/hero-kampus-test.webp',
+            'spmb_brochure_path' => '/uploads/settings/spmb-brosur-test.pdf',
+        ]);
+
+        $heroUrl = asset('uploads/settings/hero-kampus-test.webp');
+        $brochureUrl = asset('uploads/settings/spmb-brosur-test.pdf');
+
+        $response = $this->get('/');
+        $response->assertOk()
+            ->assertSee('src="'.$heroUrl.'"', false)
+            ->assertSee('alt="Foto Hero '.$setting->name.'"', false)
+            ->assertSee('Unduh Brosur (PDF)');
+
+        $html = $response->getContent();
+
+        // Verify in #spmb banner
+        $spmbStart = strpos($html, 'id="spmb"');
+        $this->assertNotFalse($spmbStart);
+        $spmbEnd = strpos($html, '</section>', $spmbStart);
+        $this->assertNotFalse($spmbEnd);
+        $spmbMarkup = substr($html, $spmbStart, $spmbEnd - $spmbStart);
+
+        $this->assertStringContainsString('Unduh Brosur (PDF)', $spmbMarkup);
+        $this->assertStringContainsString('href="'.$brochureUrl.'"', $spmbMarkup);
+        $this->assertStringContainsString('target="_blank"', $spmbMarkup);
+        $this->assertStringContainsString('download', $spmbMarkup);
+
+        // Verify in SPMB welcome popup modal
+        $popupStart = strpos($html, 'data-spmb-welcome-modal');
+        $this->assertNotFalse($popupStart);
+        $popupMarkup = substr($html, $popupStart);
+
+        $this->assertStringContainsString('Unduh Brosur (PDF)', $popupMarkup);
+        $this->assertStringContainsString('href="'.$brochureUrl.'"', $popupMarkup);
+        $this->assertStringContainsString('target="_blank"', $popupMarkup);
+        $this->assertStringContainsString('download', $popupMarkup);
+    }
 }

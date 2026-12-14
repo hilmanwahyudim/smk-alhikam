@@ -52,6 +52,26 @@ class SpmbRegistrationTest extends TestCase
         }
     }
 
+    public function test_public_spmb_form_displays_brochure_download_button_when_configured(): void
+    {
+        $this->get(route('spmb.create'))
+            ->assertOk()
+            ->assertDontSee('Unduh Brosur SPMB (PDF)');
+
+        $setting = SchoolSetting::current();
+        $setting->update([
+            'spmb_brochure_path' => '/uploads/settings/spmb-brosur-2027.pdf',
+        ]);
+
+        $brochureUrl = asset('uploads/settings/spmb-brosur-2027.pdf');
+
+        $this->get(route('spmb.create'))
+            ->assertOk()
+            ->assertSee('Unduh Brosur SPMB (PDF)')
+            ->assertSee('href="'.$brochureUrl.'"', false)
+            ->assertSee('download', false);
+    }
+
     public function test_public_spmb_form_renders_faq_spmb_accordion_section(): void
     {
         $schoolSetting = SchoolSetting::current();

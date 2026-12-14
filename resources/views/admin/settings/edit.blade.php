@@ -60,6 +60,29 @@
                     <img src="{{ $schoolSetting->logo_path }}" alt="Logo saat ini" class="mt-3 h-14 rounded-xl border border-slate-200/80 bg-white p-1.5 object-contain shadow-2xs">
                 @endif
             </div>
+            <div class="md:col-span-2">
+                <label for="hero_image" class="block text-xs font-semibold uppercase tracking-wider text-slate-700">Foto Hero Beranda (Opsional — JPG, PNG, WebP, maks 8MB)</label>
+                <input id="hero_image" type="file" name="hero_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2 text-sm">
+                @if ($schoolSetting->hero_image_path)
+                    <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+                        <img
+                            src="{{ asset(ltrim($schoolSetting->hero_image_path, '/')) }}"
+                            alt="Foto hero beranda saat ini"
+                            class="h-36 w-full max-w-sm rounded-2xl border border-slate-200/80 bg-white object-cover shadow-2xs"
+                        >
+                        <label class="inline-flex items-center gap-2 rounded-xl border border-rose-200/80 bg-rose-50/75 px-3.5 py-2 text-xs font-semibold text-rose-800 cursor-pointer hover:bg-rose-100/75 transition">
+                            <input
+                                type="checkbox"
+                                name="remove_hero_image"
+                                value="1"
+                                @checked(old('remove_hero_image'))
+                                class="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
+                            >
+                            <span>Hapus foto hero saat ini</span>
+                        </label>
+                    </div>
+                @endif
+            </div>
         </div>
 
         <!-- Pengaturan SPMB (White Glassmorphism Accent Section) -->
@@ -202,6 +225,42 @@
                         placeholder="0813-1862-7177"
                         class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2.5 text-sm"
                     >
+                </div>
+
+                <div class="md:col-span-2 border-t border-sky-200/70 pt-4">
+                    <label for="spmb_brochure" class="block text-xs font-semibold uppercase tracking-wider text-slate-700">Brosur SPMB (PDF) (Opsional — format PDF, maks 10MB)</label>
+                    <input
+                        id="spmb_brochure"
+                        type="file"
+                        name="spmb_brochure"
+                        accept="application/pdf"
+                        class="glass-v22-input mt-1.5 w-full rounded-xl px-4 py-2 text-sm"
+                    >
+                    @if ($schoolSetting->spmb_brochure_path)
+                        <div class="mt-3 flex flex-wrap items-center gap-3">
+                            <a
+                                href="{{ asset(ltrim($schoolSetting->spmb_brochure_path, '/')) }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-3.5 py-2 text-xs font-bold text-sky-900 shadow-2xs transition hover:border-sky-400 hover:bg-sky-50"
+                            >
+                                <svg class="h-4 w-4 shrink-0 text-sky-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                <span>Lihat / Unduh Brosur PDF Saat Ini</span>
+                            </a>
+                            <label class="inline-flex items-center gap-2 rounded-xl border border-rose-200/80 bg-rose-50/75 px-3.5 py-2 text-xs font-semibold text-rose-800 cursor-pointer hover:bg-rose-100/75 transition">
+                                <input
+                                    type="checkbox"
+                                    name="remove_spmb_brochure"
+                                    value="1"
+                                    @checked(old('remove_spmb_brochure'))
+                                    class="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
+                                >
+                                <span>Hapus brosur saat ini</span>
+                            </label>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>

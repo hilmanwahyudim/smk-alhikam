@@ -17,6 +17,7 @@ class SchoolSetting extends Model
         'phone',
         'email',
         'logo_path',
+        'hero_image_path',
         'cbt_url',
         'elearning_url',
         'spmb_title',
@@ -30,6 +31,7 @@ class SchoolSetting extends Model
         'spmb_wa_1_number',
         'spmb_wa_2_name',
         'spmb_wa_2_number',
+        'spmb_brochure_path',
     ];
 
     protected function casts(): array

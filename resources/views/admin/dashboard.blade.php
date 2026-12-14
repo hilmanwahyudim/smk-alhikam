@@ -88,12 +88,25 @@
             </div>
         </div>
 
-        <!-- Row 1: 5 Stat Cards -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <!-- Row 1: 6 Stat Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             <a href="{{ route('admin.spmb.index') }}" class="v22-bento-card rounded-3xl p-5 transition hover:-translate-y-0.5 ring-1 ring-sky-300/60">
                 <p class="text-xs font-bold text-sky-700">Pendaftar SPMB</p>
                 <p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{{ $stats['spmb_registrations'] }}</p>
                 <p class="mt-1 text-[11px] text-slate-500">{{ $stats['spmb_pending'] }} menunggu verifikasi</p>
+            </a>
+
+            <a href="{{ route('admin.messages.index') }}" class="v22-bento-card rounded-3xl p-5 transition hover:-translate-y-0.5 {{ $unreadMessagesCount > 0 ? 'ring-1 ring-amber-300/80' : '' }}">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs font-bold {{ $unreadMessagesCount > 0 ? 'text-amber-700' : 'text-slate-600' }}">Kotak Pesan</p>
+                    @if ($unreadMessagesCount > 0)
+                        <span class="rounded-full bg-rose-500 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white">
+                            {{ $unreadMessagesCount }} baru
+                        </span>
+                    @endif
+                </div>
+                <p class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{{ $totalMessagesCount }}</p>
+                <p class="mt-1 text-[11px] text-slate-500">{{ $unreadMessagesCount }} belum dibaca</p>
             </a>
 
             <a href="{{ route('admin.news.index') }}" class="v22-bento-card rounded-3xl p-5 transition hover:-translate-y-0.5">

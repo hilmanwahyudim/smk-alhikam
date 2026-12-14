@@ -13,6 +13,7 @@
         ['label' => 'Karya Siswa', 'href' => route('works.index'), 'active' => request()->routeIs('works.*')],
         ['label' => 'Berita & Info SPMB', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
         ['label' => 'Guru', 'href' => route('teachers.index'), 'active' => request()->routeIs('teachers.index')],
+        ['label' => 'Kontak', 'href' => route('contact.create'), 'active' => request()->routeIs('contact.*')],
     ];
 @endphp
 <!DOCTYPE html>
@@ -194,6 +195,7 @@
                     <li><a href="{{ route('showcase.index') }}" class="hover:text-white transition">Prestasi &amp; Galeri</a></li>
                     <li><a href="{{ route('works.index') }}" class="hover:text-white transition">Etalase Karya Siswa</a></li>
                     <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita &amp; Pengumuman</a></li>
+                    <li><a href="{{ route('contact.create') }}" class="hover:text-white transition">Kontak &amp; Kotak Saran</a></li>
                     <li><a href="{{ $schoolSetting->cbt_url }}" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">Portal Ujian CBT</a></li>
                     <li><a href="{{ $schoolSetting->elearning_url }}" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">Portal E-Learning</a></li>
                 </ul>

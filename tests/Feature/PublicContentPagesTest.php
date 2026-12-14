@@ -271,4 +271,17 @@ class PublicContentPagesTest extends TestCase
         $this->assertStringContainsString('Kembali ke Beranda', $html);
         $this->assertStringContainsString('href="/"', $html);
     }
+
+    public function test_robots_txt_disallows_admin_and_declares_sitemap(): void
+    {
+        $robotsPath = public_path('robots.txt');
+
+        $this->assertFileExists($robotsPath);
+
+        $content = file_get_contents($robotsPath);
+
+        $this->assertIsString($content);
+        $this->assertStringContainsString('Disallow: /admin', $content);
+        $this->assertStringContainsString('Sitemap: https://smk-alhikam.me/sitemap.xml', $content);
+    }
 }

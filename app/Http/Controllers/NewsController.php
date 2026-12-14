@@ -11,13 +11,17 @@ class NewsController extends Controller
 {
     public function index(Request $request): View
     {
-        $type = $request->string('type')->trim()->toString();
-        $search = $request->string('q')->trim()->toString();
+        $rawType = $request->query('type', '');
+        $type = is_scalar($rawType) ? trim((string) $rawType) : '';
+        $activeType = in_array($type, ['news', 'announcement'], true) ? $type : '';
+
+        $rawSearch = $request->query('q', '');
+        $search = is_scalar($rawSearch) ? trim((string) $rawSearch) : '';
 
         $posts = NewsPost::published()
-            ->when(in_array($type, ['news', 'announcement'], true), fn ($q) => $q->where('type', $type))
-            ->when($search !== '', function ($q) use ($search) {
-                $q->where(function ($inner) use ($search) {
+            ->when($activeType !== '', fn ($query) => $query->where('type', $activeType))
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($inner) use ($search) {
                     $inner->where('title', 'like', "%{$search}%")
                         ->orWhere('excerpt', 'like', "%{$search}%")
                         ->orWhere('content', 'like', "%{$search}%");
@@ -31,7 +35,7 @@ class NewsController extends Controller
         return view('public.news.index', [
             'schoolSetting' => SchoolSetting::current(),
             'posts' => $posts,
-            'activeType' => $type,
+            'activeType' => $activeType,
             'search' => $search,
         ]);
     }

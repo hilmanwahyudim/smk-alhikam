@@ -124,4 +124,126 @@ class PublicContentPagesTest extends TestCase
         $this->assertStringStartsWith('<'.'?xml version="1.0" encoding="UTF-8"?'.">\n", $response->getContent());
         $this->assertNotFalse(simplexml_load_string($response->getContent()));
     }
+
+    public function test_news_index_filters_published_posts_by_search_query(): void
+    {
+        $this->seed();
+
+        $matchingTitle = NewsPost::create([
+            'title' => 'Workshop Robotika Nasional Al-Hikam',
+            'slug' => 'workshop-robotika-nasional-al-hikam',
+            'type' => 'news',
+            'excerpt' => 'Pelatihan perakitan robot berbasis mikrokontroler.',
+            'content' => 'Siswa jurusan TKJ mengikuti pelatihan intensif di laboratorium.',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $matchingContent = NewsPost::create([
+            'title' => 'Kunjungan Industri Semester Genap',
+            'slug' => 'kunjungan-industri-semester-genap',
+            'type' => 'news',
+            'excerpt' => 'Agenda tahunan pengenalan dunia kerja.',
+            'content' => 'Peserta melihat langsung lini otomasi dan robotika modern.',
+            'status' => 'published',
+            'published_at' => now()->subHour(),
+        ]);
+
+        $nonMatching = NewsPost::create([
+            'title' => 'Lomba Kaligrafi Santri Putra',
+            'slug' => 'lomba-kaligrafi-santri-putra',
+            'type' => 'news',
+            'excerpt' => 'Kompetisi seni tulis Arab antar kelas.',
+            'content' => 'Kegiatan berlangsung di aula pondok pesantren.',
+            'status' => 'published',
+            'published_at' => now()->subHours(2),
+        ]);
+
+        $draftMatching = NewsPost::create([
+            'title' => 'Draft Robotika Rahasia',
+            'slug' => 'draft-robotika-rahasia',
+            'type' => 'news',
+            'excerpt' => 'Belum dipublikasikan.',
+            'content' => 'Konten robotika yang masih berstatus draft.',
+            'status' => 'draft',
+        ]);
+
+        $this->get('/berita?q=Robotika')
+            ->assertOk()
+            ->assertSee($matchingTitle->title)
+            ->assertSee($matchingContent->title)
+            ->assertDontSee($nonMatching->title)
+            ->assertDontSee($draftMatching->title)
+            ->assertSee('value="Robotika"', false)
+            ->assertSee('Reset');
+    }
+
+    public function test_news_index_combines_type_filter_and_search_query(): void
+    {
+        $this->seed();
+
+        $matchingAnnouncement = NewsPost::create([
+            'title' => 'Pengumuman Beasiswa Prestasi Tahfidz',
+            'slug' => 'pengumuman-beasiswa-prestasi-tahfidz',
+            'type' => 'announcement',
+            'excerpt' => 'Syarat dan jadwal pengajuan beasiswa semester baru.',
+            'content' => 'Informasi resmi panitia beasiswa SMK Plus Al-Hikam.',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $newsWithSameKeyword = NewsPost::create([
+            'title' => 'Liputan Penerima Beasiswa Tahun Lalu',
+            'slug' => 'liputan-penerima-beasiswa-tahun-lalu',
+            'type' => 'news',
+            'excerpt' => 'Cerita inspiratif siswa berprestasi.',
+            'content' => 'Para penerima beasiswa berhasil menjuarai lomba tingkat provinsi.',
+            'status' => 'published',
+            'published_at' => now()->subHour(),
+        ]);
+
+        $otherAnnouncement = NewsPost::create([
+            'title' => 'Pengumuman Jadwal Pembagian Rapor',
+            'slug' => 'pengumuman-jadwal-pembagian-rapor',
+            'type' => 'announcement',
+            'excerpt' => 'Wali murid diundang hadir pada hari Sabtu.',
+            'content' => 'Pengambilan rapor dilakukan di ruang kelas masing-masing.',
+            'status' => 'published',
+            'published_at' => now()->subHours(2),
+        ]);
+
+        $this->get('/berita?type=announcement&q=Beasiswa')
+            ->assertOk()
+            ->assertSee($matchingAnnouncement->title)
+            ->assertDontSee($newsWithSameKeyword->title)
+            ->assertDontSee($otherAnnouncement->title)
+            ->assertSee('<input type="hidden" name="type" value="announcement">', false)
+            ->assertSee(route('news.index', ['type' => 'announcement']), false);
+    }
+
+    public function test_news_show_renders_whatsapp_share_and_copy_link_buttons(): void
+    {
+        $this->seed();
+
+        $post = NewsPost::create([
+            'title' => 'Peluncuran Laboratorium Jaringan Fiber Optik',
+            'slug' => 'peluncuran-laboratorium-jaringan-fiber-optik',
+            'type' => 'news',
+            'excerpt' => 'Fasilitas praktik terbaru bagi siswa TJKT.',
+            'content' => 'SMK Plus Al-Hikam meresmikan laboratorium jaringan fiber optik modern.',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $postUrl = route('news.show', $post->slug);
+        $expectedWhatsAppUrl = 'https://wa.me/?text='.rawurlencode($post->title.' — '.$postUrl);
+
+        $this->get('/berita/'.$post->slug)
+            ->assertOk()
+            ->assertSee('href="'.$expectedWhatsAppUrl.'"', false)
+            ->assertSee('Bagikan ke WhatsApp')
+            ->assertSee('Salin Link')
+            ->assertSee('Link Tersalin!')
+            ->assertSee('data-copy-url="'.$postUrl.'"', false);
+    }
 }

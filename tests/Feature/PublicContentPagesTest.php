@@ -246,4 +246,29 @@ class PublicContentPagesTest extends TestCase
             ->assertSee('Link Tersalin!')
             ->assertSee('data-copy-url="'.$postUrl.'"', false);
     }
+
+    public function test_custom_404_error_page_renders_school_branded_content_and_ctas(): void
+    {
+        $this->seed();
+
+        $this->get('/halaman-yang-tidak-ada-xyz')
+            ->assertNotFound()
+            ->assertSee('404 • HALAMAN TIDAK DITEMUKAN')
+            ->assertSee('Halaman Tidak Ditemukan')
+            ->assertSee('Kembali ke Beranda')
+            ->assertSee('Pendaftaran SPMB')
+            ->assertSee('Berita &amp; Pengumuman', false)
+            ->assertSee('href="'.route('home').'"', false)
+            ->assertSee('href="'.route('spmb.create').'"', false)
+            ->assertSee('href="'.route('news.index').'"', false);
+    }
+
+    public function test_custom_500_error_view_renders_standalone_without_database_dependency(): void
+    {
+        $html = view('errors.500')->render();
+
+        $this->assertStringContainsString('500 • Terjadi Gangguan Sementara', $html);
+        $this->assertStringContainsString('Kembali ke Beranda', $html);
+        $this->assertStringContainsString('href="/"', $html);
+    }
 }
